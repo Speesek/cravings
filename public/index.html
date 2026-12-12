@@ -31,7 +31,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;ove
 .sub{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:13.5px;letter-spacing:.01em;margin:0 0 8px}
 .link{background:none;border:0;color:var(--clay);font:600 15px "DM Sans",sans-serif;padding:10px 4px;cursor:pointer;min-height:44px;white-space:nowrap}
 .host{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.host.center{justify-content:center}
-.host svg{flex:none;width:34px;height:34px}
+.host svg{flex:none;width:44px;height:44px}
 .bubble{position:relative;color:var(--mute);font:italic 400 17px/1.4 Fraunces,Georgia,serif;margin:0}
 .hop{animation:breathe 2.4s ease-in-out infinite}.wait .host svg{animation:breathe 1.6s ease-in-out infinite}
 .qt{font-weight:600;font-size:clamp(25px,6.6vw,30px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance;font-variation-settings:"SOFT" 100,"opsz" 72}
@@ -86,6 +86,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;ove
 .why b{display:block;font:600 16px/1.2 Fraunces,Georgia,serif;margin-bottom:4px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.prize>.pills{justify-content:center}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--edge);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;background:var(--paper);cursor:pointer;transition:background .15s}
+.pills.sw{margin-top:8px}.pill.tg[aria-pressed="true"]{background:var(--sage-t);border-color:var(--sage);color:var(--sage)}
 .pill:hover{background:var(--chip)}.pill:active{transform:scale(.98)}
 .pill.red{background:var(--sage);border-color:var(--sage);color:var(--ons)}
 .pill.duo{background:var(--clay-t);border-color:transparent;color:var(--clay)}
@@ -228,6 +229,7 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="m-donut" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="18.6" cy="27" r="1.9" fill="#24324a"/><circle cx="29.4" cy="27" r="1.9" fill="#24324a"/><circle cx="19.2" cy="26.4" r=".6" fill="#fff"/><circle cx="30" cy="26.4" r=".6" fill="#fff"/><path d="M21 31.2 q3 3 6 0" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-happy" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><path d="M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M20.3 30.6 q3.7 5 7.4 0 z" fill="#24324a"/><path d="M22.4 33 q1.6 1 3.2 0" stroke="#f0786a" stroke-width="1.3" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-tease" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="19.7" cy="27.6" r="1.7" fill="#24324a"/><circle cx="30.5" cy="27.6" r="1.7" fill="#24324a"/><path d="M16.6 26.1 h4.4 M27.4 26.1 h4.4" stroke="#24324a" stroke-width="1.7" stroke-linecap="round"/><path d="M27.6 23.4 q2-1.3 4-.3" stroke="#24324a" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M21 32.4 q3.2 .9 6.2-1.6" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="m-orb" viewBox="0 0 48 48"><defs><radialGradient id="orbg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e8b9a9"/><stop offset="1" stop-color="#5f7f63"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#orbg)"/><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(95,127,99,.35)" stroke-width="1.5"/><path d="M33 9l1.2 3 3 1.2-3 1.2L33 17.4l-1.2-3-3-1.2 3-1.2z" fill="#fff" opacity=".9"/></symbol>
 <symbol id="m-chomp" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="76" r="34" fill="#ffc93c" stroke="#6b584b" stroke-width="2.6"/><path d="M40 44c-11 1-15-14-5-18 1-11 15-13 21-6 6-9 21-6 23 4 11-2 16 13 5 20z" fill="#fff" stroke="#6b584b" stroke-width="2.6" stroke-linejoin="round"/><rect x="39" y="38" width="42" height="11" rx="3" fill="#fff" stroke="#6b584b" stroke-width="2.6"/><ellipse cx="47" cy="70" rx="7" ry="9" fill="#fff" stroke="#6b584b" stroke-width="2.2"/><circle cx="48.5" cy="72" r="3.6" fill="#1d1a2b"/><ellipse cx="73" cy="70" rx="7" ry="9" fill="#fff" stroke="#6b584b" stroke-width="2.2"/><circle cx="74.5" cy="72" r="3.6" fill="#1d1a2b"/><ellipse cx="37" cy="85" rx="5.5" ry="3.2" fill="#ff8a7a"/><ellipse cx="83" cy="85" rx="5.5" ry="3.2" fill="#ff8a7a"/><path d="M49 86q11 15 22 0z" fill="#8f1a14" stroke="#6b584b" stroke-width="2.2" stroke-linejoin="round"/><path d="M55 93q5-4 10 0q-5 4-10 0z" fill="#ff6b6b"/></symbol>
 <symbol id="m-happy" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="76" r="34" fill="#ffc93c" stroke="#6b584b" stroke-width="2.6"/><path d="M40 44c-11 1-15-14-5-18 1-11 15-13 21-6 6-9 21-6 23 4 11-2 16 13 5 20z" fill="#fff" stroke="#6b584b" stroke-width="2.6" stroke-linejoin="round"/><rect x="39" y="38" width="42" height="11" rx="3" fill="#fff" stroke="#6b584b" stroke-width="2.6"/><path d="M40 72q7-9 14 0M66 72q7-9 14 0" fill="none" stroke="#6b584b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="37" cy="84" rx="5.5" ry="3.2" fill="#ff8a7a"/><ellipse cx="83" cy="84" rx="5.5" ry="3.2" fill="#ff8a7a"/><path d="M44 82q16 24 32 0z" fill="#8f1a14" stroke="#6b584b" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 92q8-6 16 0q-8 7-16 0z" fill="#ff6b6b"/></symbol>
@@ -267,20 +269,63 @@ home:{n:"Your kitchen",a:"",lat:35.3079,lng:-78.6091,p:1,rt:5,ph:"",pid:"",h:[""
 store:{n:"Any gas station, grocery or dollar store",a:"",lat:35.3079,lng:-78.6091,p:1,rt:5,ph:"",pid:"",h:["","","","","","",""],kind:"store"}
 };
 const I=[
-["store","Kettle-Cooked Potato Chips","Thick, extra-crunchy chips from the snack aisle.","salty crispy crunchy savory snack familiar hands veg","snack",{}],
-["store","Spicy Chili-Lime Tortilla Chips","Bold, spicy, tangy rolled tortilla chips.","spicy tangy salty crunchy crispy snack different hands veg","snack",{}],
-["store","Cheese Crackers","Classic cheesy, salty crackers.","cheese salty crunchy savory snack familiar hands veg","snack",{}],
-["store","Peanut Butter-Filled Pretzels","Salty pretzel bites with a creamy peanut butter center.","salty savory crunchy creamy snack familiar hands veg nutty","snack",{}],
-["store","Beef Jerky","Smoky, savory dried beef.","beef smoky savory salty snack different hands","snack",{}],
-["store","Popcorn","Light, salty, crunchy popcorn.","salty crunchy light snack familiar hands veg","snack",{}],
-["store","Trail Mix","Peanuts and other nuts, raisins and chocolate bits.","sweet salty crunchy light snack familiar hands veg chocolate nutty","snack",{}],
-["store","Granola Bar","A chewy or crunchy oat bar.","sweet crunchy light fresh snack familiar hands veg","snack",{}],
-["store","Peanut Butter Cups","Chocolate cups with a creamy peanut butter center.","sweet creamy soft snack dessert indulgent familiar hands veg chocolate nutty","snack",{}],
-["store","Caramel Chocolate Bar","A chocolate bar with caramel (some contain nuts).","sweet soft snack dessert indulgent familiar hands veg chocolate nutty","snack",{}],
-["store","Sour Gummy Candy","Tangy, chewy gummies.","sweet tangy soft snack dessert different hands veg fruity","snack",{}],
-["store","Ice Cream Sandwich","From the freezer case.","sweet cold creamy soft snack dessert indulgent familiar hands veg chocolate","snack",{}],
-["store","Frozen Fruit Bar","A cold, fruity frozen bar.","sweet cold fresh light snack dessert hands veg fruity","snack",{}],
+["store","Takis Fuego","Rolled tortilla chips with hot chili pepper and lime.","spicy tangy salty crunchy crispy snack different hands veg","snack",{}],
+["store","Flamin' Hot Cheetos","Crunchy cheese puffs with fiery hot seasoning.","spicy cheese salty crunchy snack different hands","snack",{}],
+["store","Cool Ranch Doritos","Tortilla chips with tangy ranch seasoning.","tangy salty crunchy crispy savory snack familiar hands","snack",{}],
+["store","Nacho Cheese Doritos","Tortilla chips with bold nacho cheese seasoning.","cheese salty crunchy crispy savory snack familiar hands","snack",{}],
+["store","Cheez-It","Baked, crunchy cheese crackers.","cheese salty crunchy savory snack familiar hands","snack",{}],
+["store","Pringles Sour Cream & Onion","Stacked crisps with sour cream and onion flavor.","tangy salty crispy crunchy savory snack familiar hands","snack",{}],
+["store","Funyuns","Crunchy onion-flavored rings.","salty crunchy savory snack different hands","snack",{}],
+["store","Lay's Classic","Thin, salty potato chips.","salty crispy crunchy snack familiar hands veg","snack",{}],
+["store","Lay's Salt & Vinegar","Potato chips with a sharp vinegar tang.","tangy salty crispy crunchy snack different hands veg","snack",{}],
+["store","Kettle Brand Sea Salt","Thick, extra-crunchy kettle chips.","salty crispy crunchy savory snack familiar hands veg","snack",{}],
+["store","Ruffles Cheddar & Sour Cream","Ridged chips with cheddar and sour cream flavor.","cheese tangy salty crunchy crispy savory snack familiar hands","snack",{}],
+["store","Fritos Original","Thick, salty corn chips.","salty crunchy savory snack familiar hands veg","snack",{}],
+["store","SunChips Harvest Cheddar","Wavy whole-grain chips with cheddar flavor.","cheese salty crunchy savory light snack familiar hands","snack",{}],
+["store","Goldfish Cheddar","Little cheddar cracker fish.","cheese salty crunchy light snack familiar hands","snack",{}],
+["store","Chex Mix Traditional","A savory mix of cereal, pretzels and crackers.","salty crunchy savory snack familiar hands","snack",{}],
+["store","Combos Cheddar Cheese Pretzel","Pretzel tubes filled with cheddar cheese.","cheese salty crunchy savory snack familiar hands","snack",{}],
+["store","Smartfood White Cheddar Popcorn","Popcorn coated in white cheddar.","cheese salty crunchy light snack familiar hands","snack",{}],
+["store","Snyder's Honey Mustard & Onion Pretzel Pieces","Crunchy pretzel chunks with honey mustard and onion.","tangy salty crunchy savory snack different hands","snack",{}],
+["store","Planters Salted Peanuts","Roasted, salted peanuts.","salty crunchy nutty savory snack familiar hands veg","snack",{}],
+["store","Reese's Peanut Butter Cups","Milk chocolate cups with a peanut butter center.","sweet creamy soft chocolate nutty snack dessert indulgent familiar hands veg","snack",{}],
+["store","Snickers","Nougat, caramel and peanuts in milk chocolate.","sweet chocolate nutty soft filling snack dessert indulgent familiar hands veg","snack",{}],
+["store","Twix","Cookie bars with caramel in milk chocolate.","sweet chocolate crunchy soft snack dessert indulgent familiar hands veg","snack",{}],
+["store","Kit Kat","Crispy wafer bars in milk chocolate.","sweet chocolate crunchy crispy snack dessert familiar hands veg","snack",{}],
+["store","Peanut M&M's","Peanuts in milk chocolate with a candy shell.","sweet chocolate nutty crunchy snack dessert familiar hands veg","snack",{}],
+["store","Butterfinger","A crispy, peanut-buttery center in chocolate.","sweet chocolate nutty crunchy snack dessert indulgent familiar hands veg","snack",{}],
+["store","Hershey's Cookies 'n' Creme","A creamy white bar with chocolate cookie bits.","sweet creamy crunchy chocolate snack dessert familiar hands veg","snack",{}],
+["store","Sour Patch Kids","Sour, then sweet, chewy candy.","sweet tangy soft fruity snack dessert different hands veg","snack",{}],
+["store","Skittles Original","Chewy fruit-flavored candies.","sweet fruity soft snack dessert familiar hands veg","snack",{}],
+["store","Swedish Fish","Soft, chewy red fish candy.","sweet fruity soft snack dessert familiar hands veg","snack",{}],
+["store","Twizzlers Twists","Chewy strawberry licorice twists.","sweet fruity soft snack dessert familiar hands veg","snack",{}],
+["store","Hi-Chew","Soft, extra-chewy fruit candy.","sweet fruity soft snack dessert different hands","snack",{}],
+["store","Nerds Gummy Clusters","Gummy centers coated in crunchy Nerds.","sweet fruity tangy crunchy soft snack dessert different hands","snack",{}],
+["store","Little Debbie Honey Bun","A soft, glazed honey bun.","sweet soft indulgent filling snack dessert familiar hands","snack",{}],
+["store","Oreo","Chocolate sandwich cookies with creme filling.","sweet chocolate crunchy creamy snack dessert familiar hands veg","snack",{}],
+["store","Frosted Strawberry Pop-Tarts","Toaster pastries with strawberry filling and frosting.","sweet fruity soft snack dessert familiar hands","snack",{}],
+["store","Little Debbie Zebra Cakes","Yellow cakes with creme filling and stripes.","sweet creamy soft snack dessert indulgent familiar hands","snack",{}],
+["store","Little Debbie Oatmeal Creme Pies","Soft oatmeal cookies with creme in the middle.","sweet creamy soft snack dessert indulgent familiar hands","snack",{}],
+["store","Little Debbie Cosmic Brownies","Fudgy brownies with candy-coated chocolate chips.","sweet chocolate soft snack dessert indulgent familiar hands","snack",{}],
+["store","Hostess Twinkies","Golden sponge cakes with creamy filling.","sweet creamy soft snack dessert indulgent familiar hands","snack",{}],
+["store","Hostess Powdered Donettes","Mini donuts dusted in powdered sugar.","sweet soft snack dessert indulgent familiar hands","snack",{}],
+["store","Nutter Butter","Peanut-shaped peanut butter sandwich cookies.","sweet nutty crunchy creamy snack dessert familiar hands veg","snack",{}],
+["store","Chips Ahoy!","Crunchy chocolate chip cookies.","sweet chocolate crunchy snack dessert familiar hands veg","snack",{}],
+["store","Rice Krispies Treats","Chewy marshmallow and crispy rice bars.","sweet soft crunchy snack dessert familiar hands","snack",{}],
+["store","Ben & Jerry's Half Baked","Ice cream with cookie dough and brownie pieces.","sweet cold creamy chocolate snack dessert indulgent different veg","snack",{}],
+["store","Drumstick","A frozen cone with chocolate and peanuts on top.","sweet cold creamy chocolate nutty crunchy snack dessert indulgent familiar hands veg","snack",{}],
+["store","Slim Jim Original","A smoky, savory meat stick.","beef pork smoky salty savory snack familiar hands","snack",{}],
+["store","Jack Link's Original Beef Jerky","Smoky, savory dried beef.","beef smoky salty savory filling snack familiar hands","snack",{}],
+["store","Chomps Original Beef Stick","A lean, savory beef stick.","beef salty savory light snack different hands","snack",{}],
+["store","Smucker's Uncrustables","A crustless peanut butter and jelly sandwich.","sweet nutty soft fruity filling snack familiar hands veg","snack",{}],
+["store","Lunchables Turkey & Cheddar","Crackers to stack with turkey and cheddar.","chicken cheese salty savory filling snack familiar hands","snack",{}],
+["store","Clif Bar Chocolate Chip","A chewy oat energy bar.","sweet chocolate soft filling light snack familiar hands veg","snack",{}],
+["store","Quest Protein Bar","A high-protein bar, chewy with a sweet coating.","sweet chocolate soft filling light snack different hands","snack",{}],
+["store","Nature Valley Oats 'n Honey","Crunchy granola bars.","sweet crunchy light snack familiar hands veg","snack",{}],
+["store","Hard-Boiled Eggs","Peeled eggs from the cooler.","savory light filling snack different hands veg","snack",{}],
+["store","Trail Mix","Nuts, raisins and a few chocolate bits.","nutty light snack familiar hands veg","snack",{}],
 ["store","Fresh Fruit","A banana, an apple or a fruit cup.","sweet fresh light cold snack familiar hands veg fruity","snack",{}],
+["store","Frozen Fruit Bar","A cold, fruity frozen bar.","sweet cold fresh light snack dessert hands veg fruity","snack",{}],
 ["home","Smash Burgers","Crispy-edged, diner-style burgers on toasted buns.","beef cheese juicy crispy savory salty hot filling indulgent comfort familiar hands grilled","burger",{rec:{time:"20 min",ing:["1 lb ground beef (80/20)","4 slices American cheese","4 burger buns","Salt and pepper","Pickles, onion, ketchup and mustard","1 tbsp butter"],st:["Heat a cast-iron skillet very hot. Butter and toast the buns, then set aside.","Roll the beef into 4 loose balls.","Drop a ball in the pan, smash it thin with a spatula and season with salt and pepper.","Cook 2 to 3 minutes until the edges are crispy, flip, add cheese and cook 1 more minute.","Stack on the buns with your toppings."]}}],
 ["home","Sheet-Pan Chicken Fajitas","Seasoned chicken and peppers roasted on one pan.","chicken spicy savory juicy hot filling fresh hands baked","mexican",{rec:{time:"30 min",ing:["1.5 lb chicken breast, sliced thin","2 bell peppers, sliced","1 onion, sliced","2 tbsp oil","Fajita seasoning (or chili powder, cumin, garlic powder and salt)","Tortillas","Lime, sour cream and salsa"],st:["Heat the oven to 425°F.","Toss the chicken, peppers and onion with oil and seasoning on a sheet pan.","Roast 20 to 25 minutes, until the chicken is cooked through.","Squeeze lime over the top.","Serve in warm tortillas with sour cream and salsa."]}}],
 ["home","Garlic Butter Shrimp & Rice","Buttery, garlicky shrimp over rice.","seafood shellfish savory soft hot filling fork","seafood",{rec:{time:"20 min",ing:["1 lb shrimp, peeled","3 tbsp butter","4 cloves garlic, minced","Juice of 1 lemon","Pinch of red pepper flakes","Salt and pepper","Cooked rice"],st:["Start your rice.","Pat the shrimp dry and season with salt and pepper.","Melt the butter in a skillet over medium-high heat and cook the garlic for 30 seconds.","Add the shrimp and cook 1 to 2 minutes per side, until pink.","Stir in the lemon juice and pepper flakes, then serve over rice."]}}],
@@ -427,7 +472,7 @@ const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 const RAYS='<svg class="rays" viewBox="0 0 190 190" aria-hidden="true">'+Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,b=(i*30+15)*Math.PI/180;return '<polygon points="95,95 '+(95+94*Math.cos(a)).toFixed(1)+','+(95+94*Math.sin(a)).toFixed(1)+' '+(95+94*Math.cos(b)).toFixed(1)+','+(95+94*Math.sin(b)).toFixed(1)+'" fill="#ffd166" opacity=".7"/>';}).join('')+'</svg>';
 function hud(reask){const done=ORDER.length,tot=Math.min(16,done+remaining());let segs='';for(let i=0;i<tot;i++)segs+='<i class="'+(i<done?'on':(i===done&&!reask?'cur':''))+'"></i>';
  return '<div class="hud"><span class="lvl">'+(reask?'Bonus':'Lv '+(done+1))+'</span><div class="meter" aria-hidden="true">'+segs+'</div><span class="pts" aria-label="'+SCORE+' flavor points">★ '+SCORE+(GAIN?'<span class="plus">+'+GAIN+'</span>':'')+'</span></div>';}
-function host(text,mood){return '<div class="host"><svg class="hop" aria-hidden="true"><use href="#m-orb"/></svg><div class="bubble">'+esc(text)+'</div></div>';}
+function host(text,mood){const m=mood==="happy"?"m-donut-happy":mood==="tease"||(TEASEQ&&text===TEASEQ)?"m-donut-tease":"m-donut";return '<div class="host"><svg class="hop" role="img" aria-label="Donut"><use href="#'+m+'"/></svg><div class="bubble">'+esc(text)+'</div></div>';}
 function confetti(){return;if(RM())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d");
  const cols=["#ffd166","#f26b5b","#5cc8bd","#ffb8a6","#24324a"];const P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.35,y:H*.32,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:7+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
  let t=0;const fr=()=>{t++;g.clearRect(0,0,W,H);for(const q of P){q.vy+=.34;q.x+=q.vx;q.y+=q.vy;q.vx*=.99;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore();}if(t<130)requestAnimationFrame(fr);else c.remove();};requestAnimationFrame(fr);}
@@ -460,7 +505,8 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
   if(P0.tags&&typeof P0.tags==="object")for(const k in P0.tags){const v=+P0.tags[k];if((LEARN.has(k)||/^f:[a-z]+$/.test(k))&&isFinite(v))pt[k]=clamp(v,-4,4);}
   if(P0.dish&&typeof P0.dish==="object")for(const k in P0.dish){const v=+P0.dish[k];if(v>=1&&v<=5&&Object.keys(pdsh).length<300)pdsh[k.slice(0,140)]=Math.round(v);}
   pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa};}
+ const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain}:{noFast:false,noChain:false};
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
@@ -600,7 +646,7 @@ function dunnBoard(q){NOW=new Date();const toks=String(q).toLowerCase().split(/[
    if(nm.includes(sg)||ws.some(w=>nm.includes(w)))return 3;if(hay.includes(sg)||ws.some(w=>hay.includes(w)))return 2;
    if((syn&&(((syn.f||[]).includes(it.f))||(syn.t||[]).some(x=>it.T.has(x))))||it.f===sg)return 1;return 0;};});
  const dt=dislikeTerms(),out=[];
- for(const it of ITEMS){if(R[it.r].kind)continue;if(it.days&&!it.days.includes(NOW.getDay()))continue;const mt=Math.max(...tests.map(f=>f(it)));if(!mt)continue;if(myRating(it.key)===1)continue;
+ for(const it of ITEMS){if(R[it.r].kind||filteredOut(R[it.r]))continue;if(it.days&&!it.days.includes(NOW.getDay()))continue;const mt=Math.max(...tests.map(f=>f(it)));if(!mt)continue;if(myRating(it.key)===1)continue;
   if(dt.tags.some(t=>it.T.has(t))||dt.words.some(w=>it.hay.includes(w)))continue;
   const r=R[it.r],st=openStatus(r),cm=commOf(it.key),my=myRating(it.key),tb=tasteBoost(it.T,it.f),buzz=!!it.say,rv=it.rv||[0,0];
   const score=(cm?cm.bayes:3.8)*2+clamp((rv[0]-1.5*rv[1])*.6,-2.5,2.5)+mt*.5+tb*.4+(my?(my-3)*.6:0)+(st.open?.4:-.8)-it.mi*.05;
@@ -677,9 +723,11 @@ function mo(o,it){
  if(o.f){if(o.f.includes(it.f))return o.fr&&!it.T.has(o.fr)?.5:1;let b=0;if(o.fp)for(const t in o.fp)if(it.T.has(t))b=Math.max(b,o.fp[t]);return b;}
  let P=0,g=0,n=0;for(const k in o.w){const w=o.w[k];if(w>0){if(o.any){P=Math.max(P,w);if(it.T.has(k))g=Math.max(g,w);}else{P+=w;if(it.T.has(k))g+=w;}}else if(it.T.has(k))n+=-w;}
  if(!P)return n?-Math.min(1,n/3):1;return Math.max(-1,Math.min(1,(g-n)/P));}
-let SURP=false;
+let SURP=false,NOFILTER=false;
+function filters(){return (MEM.taste&&MEM.taste.filters)||{};}
+function filteredOut(r){if(!r||r.kind||NOFILTER)return false;const f=filters();return !!((f.noFast&&r.fast)||(f.noChain&&r.chain));}
 function scoreItem(it){
- const r=R[it.r];let ex=!!r.closedPerm,num=0,den=0,adj=0,pen=0;const warn=[],hit=new Set();
+ const r=R[it.r];let ex=!!r.closedPerm||filteredOut(r),num=0,den=0,adj=0,pen=0;const warn=[],hit=new Set();
  if(it.days&&!it.days.includes(NOW.getDay()))ex=true;
  if(REJ.items.has(it.id)||REJ.rest.has(it.r))ex=true;
  const mq=pick("meal");if(mq>=0&&mq<6&&!mealOK(it,mq))ex=true;
@@ -715,7 +763,7 @@ function scoreItem(it){
  const my=myRating(it.key);if(my===1)ex=true;const tb=tasteBoost(it.T,it.f),cm=commOf(it.key);
  const fit=den?num/den:.5;
  const q=clamp(rq*.02,-.06,.06)+clamp(tb*.015,-.08,.08)+(my?(my-3)*.04:0)+(cm?clamp((cm.bayes-3.6)*.03,-.05,.05):0)-(rec?.04:0);
- let sc=fit+adj+q;if(!st.open)sc-=.5;{const hh=CURI===1?(partner()||{}).heat:(MEM.taste.me||{}).heat;if(hh===2&&it.T.has("spicy"))sc+=.04;}if(SURP)sc+=Math.random()*.25;
+ if(!st.open)ex=true;let sc=fit+adj+q;{const hh=CURI===1?(partner()||{}).heat:(MEM.taste.me||{}).heat;if(hh===2&&it.T.has("spicy"))sc+=.04;}if(SURP)sc+=Math.random()*.25;
  let pct=den?27+68*fit:64;pct+=q*50+Math.min(0,adj)*40;if(!st.open)pct-=15;
  pct=Math.round(Math.max(35,Math.min(99,pct)));
  return {it,s:sc,fit,pct,ex,st,warn:[...new Set(warn)],hit,tb,my,cm,rq};}
@@ -779,7 +827,19 @@ function duelOpts(){const rk=rank();if(rk.length<2)return null;const r=DUELS.len
 function duelMore(){const fl=flowFor();if(!fl.dmax)return false;const r=DUELS.length;if(r>=fl.dmax)return false;
  const rk=rank(),out=shownOut();if(rk.filter(x=>!out.has(x.it.id)).length<2)return false;if(r<fl.dmin)return true;
  const a=rk[0],alt=rk.slice(1).find(x=>simIt(x.it,a.it)<.85);if(!alt)return false;return a.s-alt.s<TUNE.gap;}
-let EXTRA=0,MINX=0,NEXTG=null;
+let EXTRA=0,MINX=0,NEXTG=null,TEASEQ="",TAPS=0,LASTTEASE=-9;
+const TEASE=["Really? Are you sure?","You don't even like that. …Do you?","Bold. I'm not judging. Okay, a little.","Your stomach just raised an eyebrow.","Hmm. Interesting choice.","Are you hungry, or just indecisive?","Wow. Okay. Noted, I guess.","I'd have picked the other one. Just saying.","Final answer? No take-backs.","I'll allow it.","My sprinkles are tingling.","Sure about that? I'm watching you."];
+const STRONGT=new Set(["spicy","sweet","seafood","beef","pork","chicken","cheese","fried","smoky","creamy","crunchy","chocolate","fruity","tangy"]);
+function teaseFor(o,it){const rated=(MEM.taste&&MEM.taste.rated)||[];
+ const hit=x=>it?(x.k===it.key||(x.f&&x.f===it.f&&!["snack","sweets","coffee","bfast"].includes(x.f))):!!o&&((o.f&&x.f&&o.f.includes(x.f))||Object.keys(o.w||{}).some(t=>o.w[t]>=2&&STRONGT.has(t)&&(x.tags||[]).includes(t)));
+ const lo=rated.find(x=>x.r<=2&&hit(x));if(lo)return "Really? You gave the "+lo.n+" "+lo.r+" star"+(lo.r>1?"s":"")+" last time.";
+ const hi=rated.find(x=>x.r>=5&&hit(x));if(hi&&Math.random()<.5)return "Ooh, like the "+hi.n+" you gave 5 stars? Fine. Respect.";
+ return TEASE[Math.floor(Math.random()*TEASE.length)];}
+window.CRAVINGS_T={teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
+function maybeTease(quip,o,it){TAPS++;const since=TAPS-LASTTEASE,rated=(MEM.taste&&MEM.taste.rated)||[];
+ const lowHit=rated.some(x=>x.r<=2)&&since>=2&&/^Really\?/.test(teaseFor(o,it));
+ if(!lowHit&&!(since>=3&&Math.random()<.75))return quip;
+ const t=lowHit?teaseFor(o,it):teaseFor(o,it);LASTTEASE=TAPS;TEASEQ=t;return t;}
 function isSure(rk){const a=rk[0],alt=rk.slice(1).find(x=>simIt(x.it,a.it)<.85);return !alt||a.s-alt.s>=TUNE.gap;}
 function sinceDuel(){let n=0;for(let i=ORDER.length-1;i>=0;i--){if(ORDER[i]==="duel")break;if(Q[ORDER[i]]&&(Q[ORDER[i]].bin||ORDER[i]==="b_last"))n++;}return n;}
 function canDuel(rk){const out=shownOut();return rk.filter(x=>!out.has(x.it.id)).length>=2;}
@@ -816,6 +876,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
  '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
  '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':'')+'</div>'+
+ '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
  (msg||'')+
  '<div class="or">or</div><p class="qt sm">Already know what you want?</p><p class="hint">Search a food. I’ll rank every matching dish nearby using player ratings and your taste.</p>'+
  '<form class="field" id="srchf"><input id="srch" maxlength="60" autocomplete="off" placeholder="e.g. tacos, wings, shrimp" aria-label="Food to search"><button class="btn red" type="submit">Find the best</button></form>'+
@@ -842,10 +903,10 @@ function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]
  const me=MEM.taste.me,sp=Q.dislike.o.findIndex(o=>o.l==="Spicy food");if(me&&me.heat===0&&sp>=0&&!idx.includes(sp)){idx.push(sp);const ni=idx.findIndex(i=>Q.dislike.o[i].ns);if(ni>=0)idx.splice(ni,1);}if(idx.length||ng.txt){ANS.dislike=idx;TXT.dislike=ng.txt||"";NOGO=true;}}
 function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(l=>l!=="I'm not sure");const txt=String(TXT.dislike||"").slice(0,80);if(!sel.length&&!txt)return;MEM.taste.nogo={sel,txt};saveTaste();}
 function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);return a.join(", ");}
-function resetGame(){SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
+function resetGame(){NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
 function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
-function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
+function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
 
 /* ---------- questions ---------- */
 const MQ=["Hmm… I'm getting a signal…","Don't tell me… let me guess.","Interesting…","It's getting clearer…","Ooh, that narrows it down.","I can almost taste it…"];
@@ -859,7 +920,7 @@ function renderBin(id){document.onkeydown=null;SCREEN="quiz";const q=Q[id],os=q.
  '<div class="swhint" aria-hidden="true"><span>← '+esc(os[0].l)+'</span><span>'+esc(os[1].l)+' →</span></div></div>'+
  '<div class="row center">'+(nei>=0?'<button class="btn ghost" id="neither" type="button">Neither</button>':'')+'<button class="link" id="either" type="button">Either one</button></div></div>';
  const card=document.getElementById("scard"),sides=[...card.querySelectorAll(".side")];let locked=false,dragged=false;
- const go=(i,dir)=>{if(locked)return;locked=true;ANS[id]=[i];ORDER.push(id);GAIN=i===ns?0:i===nei?5:10;SCORE+=GAIN;QUIP=i===nei?NQ[Math.floor(Math.random()*NQ.length)]:QBY[q.o[i].l]||MQ[Math.floor(Math.random()*MQ.length)];
+ const go=(i,dir)=>{if(locked)return;locked=true;ANS[id]=[i];ORDER.push(id);GAIN=i===ns?0:i===nei?5:10;SCORE+=GAIN;QUIP=i===nei?NQ[Math.floor(Math.random()*NQ.length)]:QBY[q.o[i].l]||MQ[Math.floor(Math.random()*MQ.length)];if(i!==nei&&i!==ns&&!COUPLE)QUIP=maybeTease(QUIP,q.o[i],null);
   if(dir&&!RM()){card.style.transform="translateX("+(dir*110)+"%) rotate("+(dir*10)+"deg)";card.style.opacity="0";setTimeout(advance,200);}else setTimeout(advance,120);};
  sides.forEach((b,k)=>b.addEventListener("click",()=>{if(dragged){dragged=false;return;}b.setAttribute("aria-pressed","true");go(+b.dataset.i,0);}));
  let x0=null,dx=0;
@@ -915,7 +976,7 @@ function renderDuel(){document.onkeydown=null;SCREEN="quiz";const ids=duelOpts()
  '<p class="qt">'+(two?"Which one sounds better right now?":"Which sounds best right now?")+'</p><p class="hint">'+(r===0?"Go with your gut. Each pick sharpens my guess.":"Tap the one you'd eat right now.")+'</p>'+
  '<div class="duel d'+os.length+'" role="group">'+os.map((it,i)=>'<button class="dcard" type="button" data-i="'+i+'"><svg aria-hidden="true"><use href="#i-'+(ICON[it.f]||"pot")+'"/></svg><span class="tx"><b>'+esc(it.n)+'</b><small>'+esc(it.d)+'</small>'+(at(it)?'<span class="at">'+esc(at(it))+'</span>':'')+'</span></button>').join('')+'</div>'+
  '<div class="row"><button class="btn ghost" id="dnone" type="button">'+(two?"Neither":"None of these")+'</button></div></div>';
- let locked=false;const pickIt=i=>{if(locked)return;locked=true;DUELS.push({ids,pick:i});ORDER.push("duel");GAIN=10;SCORE+=GAIN;QUIP=i<0?"Tough crowd! Let's try different stuff.":DQ[Math.floor(Math.random()*DQ.length)];setTimeout(advance,i<0?0:160);};
+ let locked=false;const pickIt=i=>{if(locked)return;locked=true;DUELS.push({ids,pick:i});ORDER.push("duel");GAIN=10;SCORE+=GAIN;QUIP=i<0?"Tough crowd! Let's try different stuff.":DQ[Math.floor(Math.random()*DQ.length)];if(i>=0&&!COUPLE)QUIP=maybeTease(QUIP,null,IBY[ids[i]]);setTimeout(advance,i<0?0:160);};
  app.querySelectorAll(".dcard").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed","true");pickIt(+b.dataset.i);}));
  document.getElementById("dnone").addEventListener("click",()=>pickIt(-1));
  const bk=document.getElementById("back");if(bk)bk.addEventListener("click",goBack);
@@ -939,8 +1000,8 @@ function dunnCard(x,reason){const r=R[x.it.r],min=Math.round(x.it.mi/30*60+2),q=
  let why=reason||whyText(x);if(r.perk)why+=" "+r.perk+".";if(x.warn.length)why+=" "+x.warn.join(" ");
  return {key:x.it.key,buzz:x.it.say,bl:"Google reviewers say",name:x.it.n,rest:(r.gn&&!r.gnOnly&&r.gn!==r.n?r.n+" ("+r.gn+")":r.n),desc:x.it.d,pct:x.pct,icon:ICON[x.it.f],chips,why,price:"Price: "+(x.it.pn||"check the menu link for prices"+(r.p?"; "+"$".repeat(r.p)+" is Google Maps' price level":""))+".",links,phone:r.ph,src:x};}
 function showResults(){NOW=new Date();const rk=rank();
- if(!rk.length){app.innerHTML='<div class="print">'+host("Whoa, you ruled out everything!")+'<p class="qt">Hmm, nothing fit everything.</p><p class="note">Between your never-eat list and your answers, nothing’s left, or the spots that fit are closed right now. Let’s try again.</p><div class="row"><button class="btn" id="loosen">Ignore my filters this time</button><button class="btn ghost" id="again">Start over</button></div></div>';
-  document.getElementById("loosen").addEventListener("click",()=>{delete ANS.dislike;TXT.dislike="";ADJ=[];REJ.rest.clear();REJ.items.clear();showResults();});document.getElementById("again").addEventListener("click",startQuiz);return;}
+ if(!rk.length){app.innerHTML='<div class="print">'+host("Whoa, you ruled out everything!")+'<p class="qt">Hmm, nothing fit everything.</p><p class="note">Between your never-eat list, your switches and your answers, nothing’s left, or the spots that fit are closed right now. Let’s try again.</p><div class="row"><button class="btn" id="loosen">Ignore my filters this time</button><button class="btn ghost" id="again">Start over</button></div></div>';
+  document.getElementById("loosen").addEventListener("click",()=>{NOFILTER=true;delete ANS.dislike;TXT.dislike="";ADJ=[];REJ.rest.clear();REJ.items.clear();showResults();});document.getElementById("again").addEventListener("click",startQuiz);return;}
  const seen=new Set();TOP=[];for(const x of rk){if(seen.has(x.it.r)&&!R[x.it.r].kind)continue;seen.add(x.it.r);TOP.push(x);if(TOP.length===5)break;}
  CL=null;RES="dunn";CARDS=TOP.map(x=>dunnCard(x));if(COUPLE)CARDS.forEach((c,i)=>{c.duo=[TOP[i].p0,TOP[i].p1];});reveal();}
 
@@ -1443,7 +1504,7 @@ CRV.loadArea=async function(a){CRV.goNow=false;let r;
  CRV.apply(r,a);return true;};
 CRV.apply=function(r,a){
  for(const k of Object.keys(R))if(!R[k].kind)delete R[k];
- for(const [id,p] of Object.entries(r.places))R[id]={n:p.n||("A local "+String(FAMNAME[p.f]||"food").replace(/ spots?$/,"")+" spot"),gnOnly:!p.n,a:"",lat:p.lat,lng:p.lng,p:p.p||0,rt:0,ph:"",pid:p.gp||id,h:null,f:p.f,chain:p.chain||null,demo:p.demo||null};
+ for(const [id,p] of Object.entries(r.places))R[id]={n:p.n||("A local "+String(FAMNAME[p.f]||"food").replace(/ spots?$/,"")+" spot"),gnOnly:!p.n,a:"",lat:p.lat,lng:p.lng,p:p.p||0,rt:0,ph:"",pid:p.gp||id,h:null,f:p.f,chain:p.chain||null,fast:!!p.fast,demo:p.demo||null};
  I.length=0;I.push(...BASE_I,...r.dishes.filter(d=>R[d[0]]));
  ORIGIN[0]=a.lat;ORIGIN[1]=a.lng;
  CRV.area={label:a.label==="you"?"you":a.label,lat:a.lat,lng:a.lng,at:Date.now(),n:Object.keys(r.places).length};
@@ -1487,7 +1548,7 @@ CRV.hydrateSolo=async function(){
  waitScreen("Ooh, I’ve got it narrowed down…","Checking hours for your top spots.");
  let r=await CRV.hydrate(CRV.topIds(rank(),6));
  if(r&&r.error){if(r.status===429){CRV.limitScreen(r.error);return false;}toast(r.error);return true;}
- for(let k=0;k<2;k++){NOW=new Date();const more=CRV.topIds(rank(),5).filter(id=>!R[id].hyd);if(!more.length)break;r=await CRV.hydrate(more);if(r&&r.error)break;}
+ for(let k=0;k<4;k++){NOW=new Date();const more=CRV.topIds(rank(),5).filter(id=>!R[id].hyd);if(!more.length)break;r=await CRV.hydrate(more);if(r&&r.error)break;}
  return true;};
 CRV.hydrateDuo=async function(next){
  if(CRV.area){waitScreen("Finding your overlap…","Checking hours for your top spots.");
@@ -1507,7 +1568,9 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
  return '<div id="trend" class="trend"><p class="qt sm">🔥 Trending near '+esc(a.label==="you"?"you":a.label)+'</p><ol>'+CRV.trend.slice(0,5).map(x=>'<li><b>'+esc(x.name)+'</b>'+(x.rest?' · '+esc(x.rest):'')+' <small>'+x.count+' player'+(x.count>1?'s':'')+' loved it lately</small></li>').join('')+'</ol></div>';};
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
-CRV.afterHome=function(){const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
+CRV.afterHome=function(){
+ const flip=key=>{const f=Object.assign({noFast:false,noChain:false},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
+ const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
  const s=document.getElementById("sout");if(s)s.addEventListener("click",()=>CRV.signOut());if(!CRV.trend.length)CRV.loadTrending();};
 CRV.statusLine=()=>CRV.area?"Ready: "+CRV.area.n+" places near "+(CRV.area.label==="you"?"you":CRV.area.label)+" with menus online.":"";
 

@@ -28,6 +28,11 @@ await t("nearby scans the area, reads menus, and reaches ready", async () => {
   assert.ok(Object.keys(cat.places).length >= 44, "places " + Object.keys(cat.places).length);
   assert.ok(cat.dishes.length >= 180, "dishes " + cat.dishes.length);
   assert.equal(cat.remaining, 5);
+  const byName = n => Object.values(cat.places).find(p => p.n && p.n.includes(n)) || Object.entries(cat.places).find(([id]) => false);
+  const capri = Object.values(cat.places).find(p => p.chain === "capriottis"), grotto = Object.values(cat.places).find(p => p.chain === "grotto-pizza");
+  assert.ok(capri && capri.fast === 1, "Capriotti's counts as fast food: " + JSON.stringify(capri));
+  assert.ok(grotto && grotto.fast === 0, "Grotto Pizza is a chain, not fast food: " + JSON.stringify(grotto));
+  assert.ok(Object.values(cat.places).some(p => !p.chain && p.fast === 0), "local spots are neither");
 });
 await t("never keeps invented items", async () => { assert.ok(!cat.dishes.some(d => /Thermidor/.test(d[1]))); });
 await t("site names come from the restaurant's own page", async () => {

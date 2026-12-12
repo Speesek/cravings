@@ -28,6 +28,7 @@ create table if not exists places (
   built_at    timestamptz,
   created_at  timestamptz default now()
 );
+alter table places add column if not exists fast boolean default false; -- fast food (Google type or a fast-food chain)
 create index if not exists places_cell on places(cell);
 create index if not exists places_status on places(status);
 
