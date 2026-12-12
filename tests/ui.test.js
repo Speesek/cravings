@@ -32,7 +32,9 @@ async function play(maxSteps = 45) {
 await t("sign-in screen first", async () => {
   await pg.goto(B); await pg.waitForSelector("#signf");
   assert.match(await pg.textContent("h1.logo"), /Cravings/); await shot("1signin");
-  await pg.fill("#em", "titan@example.com"); await pg.click("#signf button");
+  await pg.click('[data-sm="up"]'); assert.match(await pg.textContent("#app"), /Create your account/);
+  await pg.click('[data-sm="in"]'); assert.match(await pg.textContent("#app"), /Sign in with your email and password/);
+  await pg.fill("#em", "titan@example.com"); await pg.fill("#pw", "pizza123"); await pg.click("#signf button");
   await pg.waitForSelector("#locf"); assert.match(await pg.textContent(".note.who"), /5<\/b>|5 free picks|5 free pick/i);
   await shot("2home");
 });

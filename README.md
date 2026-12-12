@@ -14,8 +14,8 @@ You'll create four free accounts, paste keys into one place, and deploy. Do the 
 3. Go to **Project Settings → API Keys** and copy three values: the **Project URL**, the **publishable** key (older projects call it *anon public*), and the **secret** key (or *service_role*). The secret key stays secret, so never put it in the website code.
 4. Go to **Authentication → URL Configuration**. Set **Site URL** to your website address (you'll get it in step 4; come back then). Add the same address to **Redirect URLs**.
 5. Go to **Authentication → Providers**:
-   - **Email**: leave it on. Magic links work out of the box. For real launch volume, add your own email sender under **SMTP Settings**, because the built-in one is rate-limited.
-   - **Google**: turn it on. It needs a Google OAuth client ID and secret. Follow the link on that page: Google Cloud → APIs & Services → Credentials → Create OAuth client (Web). Paste Supabase's callback URL into Google's **Authorized redirect URIs**.
+   - **Email**: leave it on and turn **Confirm email** off, so people sign in with email + password right away with no email needed. "Forgot password?" still sends an email, so add your own sender under **Authentication → Emails → SMTP Settings** before launch (the built-in one sends only 2 emails an hour, only to your own team).
+   - **Google** (optional): turn it on, then set `GOOGLE_SIGNIN=1` in Vercel so the button shows. It needs a Google OAuth client ID and secret. Follow the link on that page: Google Cloud → APIs & Services → Credentials → Create OAuth client (Web). Paste Supabase's callback URL into Google's **Authorized redirect URIs**.
 
 ### 2. Google Maps Platform: places
 1. Go to console.cloud.google.com and create a project. Add a billing account (required, even for the free tier).

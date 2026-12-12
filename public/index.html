@@ -53,7 +53,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;ove
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.row.center{justify-content:center}
 .field{display:flex;flex-wrap:wrap;gap:10px}
 .field input,.tin{min-height:52px;font:16.5px "DM Sans",sans-serif;padding:12px 16px;border:1.5px solid var(--edge);border-radius:16px;background:var(--paper);color:var(--ink)}
-.field input{flex:1 1 220px}.tin{width:100%;margin-top:6px}
+.field input{flex:1 1 220px}.field.stack{flex-direction:column}.field.stack input,.field.stack .btn{flex:none;width:100%}.tin{width:100%;margin-top:6px}
 .field input:focus-visible,.tin:focus-visible{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
 .tl{display:block;margin-top:18px;font-weight:600;font-size:15px}
 .status{margin:16px 0 8px;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:14.5px}
@@ -793,7 +793,7 @@ function remaining(){if(!asked("meal"))return 8;const fl=flowFor();let n=0;for(c
 /* ---------- location ---------- */
 function statusText(){return CRV.statusLine();}
 function updateStatus(){const el=document.getElementById("lstat");if(el)el.textContent=statusText();}
-function renderLocation(msg){if(CRV.needSignIn()){CRV.signInScreen();return;}renderLocation0(msg);CRV.afterHome();}
+function renderLocation(msg){if(CRV.needSignIn()){CRV.signInScreen();return;}if(CRV.recovery){CRV.signInScreen("","newpw");return;}renderLocation0(msg);CRV.afterHome();}
 function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const last=store.get("craving-loc")||"";
  const nr=MEM.taste.rated.length;
@@ -1286,6 +1286,7 @@ CRV.boot=async function(){
 };
 CRV.readSession=function(){
  const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get("type")==="recovery")CRV.recovery=true;
  if(h.get("access_token")){CRV.saveSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")||"",expires_at:Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600)});history.replaceState(null,"",location.pathname+location.search);}
  const qs=new URLSearchParams(location.search);if(qs.get("error_description")&&!h.get("error_description"))h.set("error_description",qs.get("error_description"));
  if(h.get("error_description")){CRV.authMsg="Sign-in problem: "+h.get("error_description");history.replaceState(null,"",location.pathname+location.search);}
@@ -1313,27 +1314,71 @@ CRV.signOut=function(silent){
 };
 CRV.needSignIn=()=>!CRV.user;
 function fakeUid(s){let h=[0x811c9dc5,0x1000193,0x2545f491,0x9e3779b9];for(const ch of s)for(let i=0;i<4;i++)h[i]=Math.imul(h[i]^ch.charCodeAt(0),16777619+i*2)>>>0;const x=h.map(v=>v.toString(16).padStart(8,"0")).join("");return x.slice(0,8)+"-"+x.slice(8,12)+"-4"+x.slice(13,16)+"-8"+x.slice(17,20)+"-"+x.slice(20,32);}
-CRV.signInScreen=function(msg){document.onkeydown=null;SCREEN="signin";const free=CRV.cfg.free;
- app.innerHTML='<div class="print">'+host("Hi! I’m your craving guesser. Sign in so I can learn your taste and give you "+free+" free picks a day.")+
- '<p class="qt">Welcome to Cravings</p><p class="hint">No password needed.</p>'+
- '<form class="field" id="signf"><input id="em" type="email" required maxlength="120" autocomplete="email" placeholder="you@email.com" aria-label="Your email"><button class="btn" type="submit">Email me a sign-in link</button></form>'+
- (CRV.cfg.google||CRV.cfg.mock||CRV.mode==="demo"?'<div class="or">or</div><button class="btn ghost" id="gsign" type="button">Continue with Google</button>':'')+
- (msg?'<p class="status">'+esc(msg)+'</p>':'')+(CRV.authMsg?'<p class="status">'+esc(CRV.authMsg)+'</p>':'')+
- '<p class="note">By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a>, including Google’s Terms of Service, and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.'+(CRV.mode==="demo"?' Preview: sign-in is simulated here.':'')+'</p></div>';
- document.getElementById("signf").addEventListener("submit",async e=>{e.preventDefault();const em=document.getElementById("em").value.trim().slice(0,120);if(!/^\S+@\S+\.\S+$/.test(em))return;
-  if(CRV.mode==="demo"){LS.set("cravings-demo-user",em);location.reload();return;}
-  if(CRV.cfg.mock){CRV.saveSession({access_token:"test-"+fakeUid(em.toLowerCase()),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
-  const b=e.target.querySelector("button");b.disabled=true;b.textContent="Sending…";
-  try{const r=await fetch(CRV.cfg.supabaseUrl+"/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+"/"),{method:"POST",headers:{apikey:CRV.cfg.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({email:em,create_user:true})});
-   if(!r.ok){let j={};try{j=await r.json();}catch(_){}
-    const c=String(j.error_code||j.code||""),m=String(j.msg||j.message||j.error_description||j.error||""),t=c+" "+m;
-    const why=/seconds?/i.test(m)&&/security|only request/i.test(m)?"You just asked for a link. Wait a minute, then try again."
-     :r.status===429||/rate.?limit/i.test(t)?"Too many sign-in emails went out in the last hour. Wait a bit, then try again."
-     :/not.?authori[sz]ed/i.test(t)?"Cravings can’t email that address yet. Its email sender isn’t set up for everyone."
-     :"That didn’t send"+(m?" ("+m.slice(0,140)+")":" (error "+r.status+")")+". Check the address and try again.";
-    CRV.signInScreen(why);return;}
-   CRV.signInScreen("Check your email. Tap the link from Cravings to sign in. You can close this tab.");}
-  catch(err){CRV.signInScreen("That didn’t send. Check your internet and try again.");}});
+CRV.authCall=async function(path,body,tok){
+ const r=await fetch(CRV.cfg.supabaseUrl+"/auth/v1/"+path,{method:tok?"PUT":"POST",headers:Object.assign({apikey:CRV.cfg.supabaseAnonKey,"Content-Type":"application/json"},tok?{Authorization:"Bearer "+tok}:{}),body:JSON.stringify(body)});
+ let j={};try{j=await r.json();}catch(_){}
+ return {ok:r.ok,status:r.status,j:j||{}};
+};
+CRV.authWhy=function(r,fallback){const j=r.j||{},c=String(j.error_code||j.code||""),m=String(j.msg||j.message||j.error_description||j.error||""),t=c+" "+m;
+ if(/invalid_credentials|invalid login/i.test(t))return "That email and password don’t match. Try again, or tap “Forgot password?”.";
+ if(/user_already_exists|already registered|already been registered/i.test(t))return "That email already has an account. Sign in instead.";
+ if(/email_not_confirmed|not confirmed/i.test(t))return "Confirm your email first: tap the link we sent you, then sign in.";
+ if(/weak_password|password should|password is too/i.test(t))return m?"Pick a stronger password. "+m.slice(0,140):"Pick a longer password (at least 6 characters).";
+ if(/same_password|different from the old/i.test(t))return "That’s your current password. Pick a new one.";
+ if(/seconds?/i.test(m)&&/security|only request/i.test(m))return "You just asked. Wait a minute, then try again.";
+ if(r.status===429||/rate.?limit/i.test(t))return /email/i.test(t)?"Too many emails went out in the last hour. Wait a bit, then try again.":"Too many tries. Wait a few minutes, then try again.";
+ if(/not.?authori[sz]ed/i.test(t))return "Cravings can’t email that address yet. Its email sender isn’t set up for everyone.";
+ if(/signups? not allowed|signup.*disabled/i.test(t))return "New accounts are turned off right now.";
+ return fallback+(m?" ("+m.slice(0,140)+")":" (error "+r.status+")")+".";
+};
+CRV.useSession=function(j){CRV.saveSession({access_token:j.access_token,refresh_token:j.refresh_token||"",expires_at:j.expires_at||Math.floor(Date.now()/1000)+(+j.expires_in||3600)});};
+CRV.signInScreen=function(msg,mode){document.onkeydown=null;SCREEN="signin";const free=CRV.cfg.free;
+ mode=mode||CRV.signMode||"in";CRV.signMode=mode;
+ const T={in:["Welcome to Cravings","Sign in with your email and password.","Sign in"],
+  up:["Create your account","Pick a password with at least 6 characters.","Create account"],
+  forgot:["Reset your password","We’ll email you a link to set a new one.","Email me a reset link"],
+  newpw:["Set a new password","Pick a password with at least 6 characters.","Save password"]}[mode];
+ const emIn='<input id="em" type="email" required maxlength="120" autocomplete="email" placeholder="you@email.com" aria-label="Your email">';
+ const pwIn='<input id="pw" type="password" required minlength="6" maxlength="72" autocomplete="'+(mode==="in"?"current-password":"new-password")+'" placeholder="Password" aria-label="Password">';
+ const fields=mode==="forgot"?emIn:mode==="newpw"?pwIn:emIn+pwIn;
+ const links=mode==="in"?'<button class="link" type="button" data-sm="up">New here? Create an account</button><button class="link" type="button" data-sm="forgot">Forgot password?</button>'
+  :mode==="newpw"?'<button class="link" type="button" id="skippw">Not now</button>'
+  :'<button class="link" type="button" data-sm="in">'+(mode==="up"?"Already have an account? Sign in":"Back to sign in")+'</button>';
+ app.innerHTML='<div class="print">'+host(mode==="newpw"?"Almost there! Pick your new password.":"Hi! I’m your craving guesser. Sign in so I can learn your taste and give you "+free+" free picks a day.")+
+ '<p class="qt">'+T[0]+'</p><p class="hint">'+T[1]+'</p>'+
+ '<form class="field stack" id="signf">'+fields+'<button class="btn" type="submit">'+T[2]+'</button></form>'+
+ '<div class="row">'+links+'</div>'+
+ (mode==="in"&&(CRV.cfg.google||CRV.cfg.mock||CRV.mode==="demo")?'<div class="or">or</div><button class="btn ghost" id="gsign" type="button">Continue with Google</button>':'')+
+ (msg?'<p class="status">'+esc(msg)+'</p>':'')+(CRV.authMsg&&mode!=="newpw"?'<p class="status">'+esc(CRV.authMsg)+'</p>':'')+
+ (mode==="newpw"?'':'<p class="note">By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a>, including Google’s Terms of Service, and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.'+(CRV.mode==="demo"?' Preview: sign-in is simulated here.':'')+'</p>')+'</div>';
+ app.querySelectorAll("[data-sm]").forEach(b=>b.addEventListener("click",()=>{CRV.authMsg="";CRV.signInScreen("",b.dataset.sm);}));
+ const sk=document.getElementById("skippw");if(sk)sk.addEventListener("click",()=>{CRV.recovery=false;CRV.signMode="in";renderLocation();});
+ document.getElementById("signf").addEventListener("submit",async e=>{e.preventDefault();
+  const emEl=document.getElementById("em"),pwEl=document.getElementById("pw");
+  const em=emEl?emEl.value.trim().slice(0,120):"",pw=pwEl?pwEl.value:"";
+  if(emEl&&!/^\S+@\S+\.\S+$/.test(em)){CRV.signInScreen("Check the email address.",mode);return;}
+  if(pwEl&&pw.length<6){CRV.signInScreen("Your password needs at least 6 characters.",mode);return;}
+  if(CRV.mode==="demo"){LS.set("cravings-demo-user",em||"preview");location.reload();return;}
+  if(CRV.cfg.mock){if(mode==="forgot"){CRV.signInScreen("If that email has an account, we sent a reset link.","in");return;}
+   if(mode==="newpw"){CRV.recovery=false;CRV.signMode="in";renderLocation();return;}
+   CRV.saveSession({access_token:"test-"+fakeUid(em.toLowerCase()),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
+  const b=e.target.querySelector("button");b.disabled=true;b.textContent=mode==="forgot"?"Sending…":"One moment…";
+  try{
+   if(mode==="in"){const r=await CRV.authCall("token?grant_type=password",{email:em,password:pw});
+    if(r.ok&&r.j.access_token){CRV.authMsg="";CRV.useSession(r.j);location.reload();return;}
+    CRV.signInScreen(CRV.authWhy(r,"Couldn’t sign in"),mode);return;}
+   if(mode==="up"){const r=await CRV.authCall("signup",{email:em,password:pw});
+    if(r.ok&&r.j.access_token){CRV.authMsg="";CRV.useSession(r.j);location.reload();return;}
+    if(r.ok){CRV.signInScreen("Check your email and tap the link to confirm your account. Then sign in here.","in");return;}
+    CRV.signInScreen(CRV.authWhy(r,"Couldn’t create your account"),mode);return;}
+   if(mode==="forgot"){const r=await CRV.authCall("recover?redirect_to="+encodeURIComponent(location.origin+"/"),{email:em});
+    if(r.ok){CRV.signInScreen("If that email has an account, we sent a reset link. Tap it to set a new password.","in");return;}
+    CRV.signInScreen(CRV.authWhy(r,"That didn’t send"),mode);return;}
+   if(mode==="newpw"){if(CRV.sess&&CRV.sess.expires_at&&CRV.sess.expires_at*1000<Date.now()+60e3)await CRV.refresh();
+    const r=await CRV.authCall("user",{password:pw},CRV.tok);
+    if(r.ok){CRV.recovery=false;CRV.signMode="in";CRV.homeMsg="Your new password is saved.";renderLocation();return;}
+    CRV.signInScreen(CRV.authWhy(r,"Couldn’t save your password"),mode);return;}
+  }catch(err){CRV.signInScreen("That didn’t go through. Check your internet and try again.",mode);}});
  const gs=document.getElementById("gsign");if(gs)gs.addEventListener("click",()=>{
   if(CRV.mode==="demo"){LS.set("cravings-demo-user","google-preview");location.reload();return;}
   if(CRV.cfg.mock){CRV.saveSession({access_token:"test-"+fakeUid("google"),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
