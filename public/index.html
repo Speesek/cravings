@@ -1325,8 +1325,15 @@ CRV.signInScreen=function(msg){document.onkeydown=null;SCREEN="signin";const fre
   if(CRV.cfg.mock){CRV.saveSession({access_token:"test-"+fakeUid(em.toLowerCase()),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
   const b=e.target.querySelector("button");b.disabled=true;b.textContent="Sending…";
   try{const r=await fetch(CRV.cfg.supabaseUrl+"/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+"/"),{method:"POST",headers:{apikey:CRV.cfg.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({email:em,create_user:true})});
-   if(!r.ok)throw new Error();CRV.signInScreen("Check your email. Tap the link from Cravings to sign in. You can close this tab.");}
-  catch(err){CRV.signInScreen("That didn’t send. Check the address and try again.");}});
+   if(!r.ok){let j={};try{j=await r.json();}catch(_){}
+    const c=String(j.error_code||j.code||""),m=String(j.msg||j.message||j.error_description||j.error||""),t=c+" "+m;
+    const why=/seconds?/i.test(m)&&/security|only request/i.test(m)?"You just asked for a link. Wait a minute, then try again."
+     :r.status===429||/rate.?limit/i.test(t)?"Too many sign-in emails went out in the last hour. Wait a bit, then try again."
+     :/not.?authori[sz]ed/i.test(t)?"Cravings can’t email that address yet. Its email sender isn’t set up for everyone."
+     :"That didn’t send"+(m?" ("+m.slice(0,140)+")":" (error "+r.status+")")+". Check the address and try again.";
+    CRV.signInScreen(why);return;}
+   CRV.signInScreen("Check your email. Tap the link from Cravings to sign in. You can close this tab.");}
+  catch(err){CRV.signInScreen("That didn’t send. Check your internet and try again.");}});
  const gs=document.getElementById("gsign");if(gs)gs.addEventListener("click",()=>{
   if(CRV.mode==="demo"){LS.set("cravings-demo-user","google-preview");location.reload();return;}
   if(CRV.cfg.mock){CRV.saveSession({access_token:"test-"+fakeUid("google"),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
