@@ -95,3 +95,13 @@ MOCK=1 node tests/ui.test.js     # 8 browser checks (needs Playwright + Chrome)
 - Dish photos are turned off.
 - Money: delivery affiliate links, labeled "featured" spots, or a paid tier with more picks.
 - App Store / Google Play: wrap the site with Capacitor ($99/year Apple, $25 one-time Google).
+
+## Background search
+
+Every 15 minutes Supabase pokes `/api/cron` (set up by `supabase/background.sql`). Each run:
+
+1. Searches, for free, the 1.7-mile boxes nobody has searched yet around Dunn, Long Neck and every area people use (plus 10 extra miles), nearest first.
+2. Reads menus on its own only if `SWEEP_MENUS_PER_DAY` is set in Vercel (default `0`, free only: menus get read when someone visits). Each menu read costs about 3–5 cents.
+3. If Claude credit runs out or Google says no, it pauses without marking any place as bad.
+
+Settings (Vercel → Environment Variables, then Redeploy): `SWEEP_MENUS_PER_DAY` (default 0), `SWEEP_EXTRA_MILES` (default 10), `SWEEP_SEEDS` (`lat,lng,miles;...`).
