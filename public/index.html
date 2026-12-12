@@ -1306,7 +1306,7 @@ CRV.api=async function(path,opt){opt=opt||{};
  if(r.status===401){CRV.signOut(true);}
  return {ok:r.ok,status:r.status,j:j||{}};
 };
-CRV.loadMe=async function(){const r=await CRV.api("/api/me");if(r.ok){CRV.user=r.j;CRV.remaining=r.j.remaining;if(r.j.dbProblem)CRV.homeMsg="Signed in, but Cravings can’t reach its database yet. In Vercel, check SUPABASE_SERVICE_KEY is the Supabase secret key, then redeploy.";}else{CRV.user=null;CRV.authMsg=r.status===401?"That sign-in link didn’t work (it may have expired or already been used). Send yourself a new one.":"Cravings couldn’t load your account (error "+r.status+"). Try again in a minute.";}};
+CRV.loadMe=async function(){const r=await CRV.api("/api/me");if(r.ok){CRV.user=r.j;CRV.remaining=r.j.remaining;if(r.j.dbProblem)CRV.homeMsg="Signed in, but Cravings can’t reach its database: "+(typeof r.j.dbProblem==="string"?r.j.dbProblem:"check SUPABASE_SERVICE_KEY in Vercel, then redeploy.");}else{CRV.user=null;CRV.authMsg=r.status===401?"You’ve been signed out. Sign in again.":"Cravings couldn’t load your account (error "+r.status+"). Try again in a minute.";}};
 CRV.signOut=function(silent){
  if(CRV.mode==="demo"){LS.del("cravings-demo-user");location.reload();return;}
  if(!silent&&CRV.tok&&!CRV.cfg.mock)fetch(CRV.cfg.supabaseUrl+"/auth/v1/logout",{method:"POST",headers:{apikey:CRV.cfg.supabaseAnonKey,Authorization:"Bearer "+CRV.tok}}).catch(()=>{});

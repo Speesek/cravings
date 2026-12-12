@@ -82,3 +82,9 @@ alter table dishes   enable row level security;
 alter table docs     enable row level security;
 alter table counters enable row level security;
 -- No policies: only the server (service key) can read or write.
+
+-- The server's secret key needs these. Some projects don't grant them automatically.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on function bump(text, int) to service_role;
