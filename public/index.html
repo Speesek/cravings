@@ -1317,7 +1317,7 @@ CRV.signInScreen=function(msg){document.onkeydown=null;SCREEN="signin";const fre
  app.innerHTML='<div class="print">'+host("Hi! I’m your craving guesser. Sign in so I can learn your taste and give you "+free+" free picks a day.")+
  '<p class="qt">Welcome to Cravings</p><p class="hint">No password needed.</p>'+
  '<form class="field" id="signf"><input id="em" type="email" required maxlength="120" autocomplete="email" placeholder="you@email.com" aria-label="Your email"><button class="btn" type="submit">Email me a sign-in link</button></form>'+
- '<div class="or">or</div><button class="btn ghost" id="gsign" type="button">Continue with Google</button>'+
+ (CRV.cfg.google||CRV.cfg.mock||CRV.mode==="demo"?'<div class="or">or</div><button class="btn ghost" id="gsign" type="button">Continue with Google</button>':'')+
  (msg?'<p class="status">'+esc(msg)+'</p>':'')+(CRV.authMsg?'<p class="status">'+esc(CRV.authMsg)+'</p>':'')+
  '<p class="note">By continuing you agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms</a>, including Google’s Terms of Service, and the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.'+(CRV.mode==="demo"?' Preview: sign-in is simulated here.':'')+'</p></div>';
  document.getElementById("signf").addEventListener("submit",async e=>{e.preventDefault();const em=document.getElementById("em").value.trim().slice(0,120);if(!/^\S+@\S+\.\S+$/.test(em))return;
@@ -1327,7 +1327,7 @@ CRV.signInScreen=function(msg){document.onkeydown=null;SCREEN="signin";const fre
   try{const r=await fetch(CRV.cfg.supabaseUrl+"/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+"/"),{method:"POST",headers:{apikey:CRV.cfg.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({email:em,create_user:true})});
    if(!r.ok)throw new Error();CRV.signInScreen("Check your email. Tap the link from Cravings to sign in. You can close this tab.");}
   catch(err){CRV.signInScreen("That didn’t send. Check the address and try again.");}});
- document.getElementById("gsign").addEventListener("click",()=>{
+ const gs=document.getElementById("gsign");if(gs)gs.addEventListener("click",()=>{
   if(CRV.mode==="demo"){LS.set("cravings-demo-user","google-preview");location.reload();return;}
   if(CRV.cfg.mock){CRV.saveSession({access_token:"test-"+fakeUid("google"),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
   location.href=CRV.cfg.supabaseUrl+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+"/");});
