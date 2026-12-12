@@ -1287,7 +1287,8 @@ CRV.boot=async function(){
 CRV.readSession=function(){
  const h=new URLSearchParams(location.hash.slice(1));
  if(h.get("access_token")){CRV.saveSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")||"",expires_at:Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600)});history.replaceState(null,"",location.pathname+location.search);}
- if(h.get("error_description")){CRV.authMsg=h.get("error_description");history.replaceState(null,"",location.pathname+location.search);}
+ const qs=new URLSearchParams(location.search);if(qs.get("error_description")&&!h.get("error_description"))h.set("error_description",qs.get("error_description"));
+ if(h.get("error_description")){CRV.authMsg="Sign-in problem: "+h.get("error_description");history.replaceState(null,"",location.pathname+location.search);}
  try{const s=JSON.parse(LS.get("cravings-session")||"null");if(s&&s.access_token){CRV.sess=s;CRV.tok=s.access_token;}}catch(e){}
 };
 CRV.saveSession=function(s){CRV.sess=s;CRV.tok=s.access_token;LS.set("cravings-session",JSON.stringify(s));};
@@ -1304,7 +1305,7 @@ CRV.api=async function(path,opt){opt=opt||{};
  if(r.status===401){CRV.signOut(true);}
  return {ok:r.ok,status:r.status,j:j||{}};
 };
-CRV.loadMe=async function(){const r=await CRV.api("/api/me");if(r.ok){CRV.user=r.j;CRV.remaining=r.j.remaining;}else CRV.user=null;};
+CRV.loadMe=async function(){const r=await CRV.api("/api/me");if(r.ok){CRV.user=r.j;CRV.remaining=r.j.remaining;if(r.j.dbProblem)CRV.homeMsg="Signed in, but Cravings can’t reach its database yet. In Vercel, check SUPABASE_SERVICE_KEY is the Supabase secret key, then redeploy.";}else{CRV.user=null;CRV.authMsg=r.status===401?"That sign-in link didn’t work (it may have expired or already been used). Send yourself a new one.":"Cravings couldn’t load your account (error "+r.status+"). Try again in a minute.";}};
 CRV.signOut=function(silent){
  if(CRV.mode==="demo"){LS.del("cravings-demo-user");location.reload();return;}
  if(!silent&&CRV.tok&&!CRV.cfg.mock)fetch(CRV.cfg.supabaseUrl+"/auth/v1/logout",{method:"POST",headers:{apikey:CRV.cfg.supabaseAnonKey,Authorization:"Bearer "+CRV.tok}}).catch(()=>{});
@@ -1436,7 +1437,7 @@ CRV.loadTrending=async function(){const a=CRV.area&&CRV.area.label!=="you"?CRV.a
 CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a)return '<div id="trend"></div>';
  return '<div id="trend" class="trend"><p class="qt sm">🔥 Trending near '+esc(a.label==="you"?"you":a.label)+'</p><ol>'+CRV.trend.slice(0,5).map(x=>'<li><b>'+esc(x.name)+'</b>'+(x.rest?' · '+esc(x.rest):'')+' <small>'+x.count+' player'+(x.count>1?'s':'')+' loved it lately</small></li>').join('')+'</ol></div>';};
 CRV.homeExtras=function(){const left=CRV.remaining;
- return CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
+ return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
  const s=document.getElementById("sout");if(s)s.addEventListener("click",()=>CRV.signOut());if(!CRV.trend.length)CRV.loadTrending();};
 CRV.statusLine=()=>CRV.area?"Ready: "+CRV.area.n+" places near "+(CRV.area.label==="you"?"you":CRV.area.label)+" with menus online.":"";
