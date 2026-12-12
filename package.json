@@ -1,0 +1,11 @@
+{
+  "name": "cravings",
+  "private": true,
+  "type": "module",
+  "description": "Cravings: answer a few gut questions, get the exact dish you're craving from everything nearby.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "MOCK=1 node dev/server.js",
+    "test": "MOCK=1 node tests/api.test.js"
+  }
+}
