@@ -101,7 +101,8 @@ MOCK=1 node tests/ui.test.js     # 8 browser checks (needs Playwright + Chrome)
 Every 15 minutes Supabase pokes `/api/cron` (set up by `supabase/background.sql`). Each run:
 
 1. Searches, for free, the 1.7-mile boxes nobody has searched yet, spreading ring by ring: first each area's own radius, then 10 more miles around each, then 10 more, out to 50 miles. Busiest areas go first, Dunn and Long Neck after those; inside a ring, nearest boxes first.
-2. Reads menus on its own only if `SWEEP_MENUS_PER_DAY` is set in Vercel (default `0`, free only: menus get read when someone visits). Each menu read costs about 3–5 cents.
-3. If Claude credit runs out or Google says no, it pauses without marking any place as bad.
+2. Finishes every town someone opened, even if they closed the app halfway: it searches their radius and reads the menus there (the same work as if they'd waited). Most recently opened first.
+3. Reads menus in towns nobody opened yet only if `SWEEP_MENUS_PER_DAY` is set in Vercel (default `0`, free only). Each menu read costs about 3–5 cents.
+4. If Claude credit runs out or Google says no, it pauses without marking any place as bad.
 
 Settings (Vercel → Environment Variables, then Redeploy): `SWEEP_MENUS_PER_DAY` (default 0), `SWEEP_RING_MILES` (default 10), `SWEEP_MAX_MILES` (default 50), `SWEEP_SEEDS` (`lat,lng,miles;...`).
