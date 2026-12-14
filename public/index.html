@@ -147,7 +147,6 @@ details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5p
 .steps{list-style:none;padding:0;margin:8px auto 14px;display:grid;gap:8px;text-align:left;max-width:380px}
 .steps li::before{content:"✓";color:var(--sage);font-weight:700;margin-right:8px}.steps li.now::before{content:"•";animation:pulse 1s infinite}
 textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px;border-radius:14px;border:1.5px solid var(--edge);background:var(--paper);color:var(--ink)}
-.confetti{display:none}
 .stars{display:flex;gap:6px;margin:10px 0;justify-content:center;flex-wrap:wrap}
 .board .stars,.ru .stars{justify-content:flex-start}
 .star{width:44px;height:44px;border:1.5px solid var(--edge);border-radius:50%;background:var(--paper);font:400 20px/1 "DM Sans",sans-serif;color:var(--edge);cursor:pointer;transition:transform .1s,background .15s}
@@ -264,7 +263,41 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 @keyframes fill{from{width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 @media(max-width:520px){.ruh{grid-template-columns:28px 40px minmax(0,1fr)}.ruh .rp{grid-column:3}.mini{width:40px;height:40px}.rk{width:28px;height:28px}.side{min-height:170px}}
-.trend{margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--clay-t)}.trend ol{margin:6px 0 0;padding-left:20px}.trend li{margin:4px 0}.trend small{color:var(--mute)}.note.who{margin-top:10px}.foot a{color:inherit}</style>
+.trend{margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--clay-t)}.trend ol{margin:6px 0 0;padding-left:20px}.trend li{margin:4px 0}.trend small{color:var(--mute)}.note.who{margin-top:10px}.foot a{color:inherit}
+/* ---- fun look: chunkier type, puffy bouncy buttons, pop-in cards, food doodles, stickers (same palette) ---- */
+.logo{font-weight:800;display:flex;align-items:center;gap:10px}.logo .lmasc{width:58px;height:56px;flex:none;margin:-8px -4px -6px -6px}
+.qt{font-weight:750}.wn{font-weight:800}
+.card{border-radius:32px;box-shadow:0 2px 0 var(--edge),0 18px 40px rgba(212,71,47,.10)}
+.btn{min-height:56px;font-weight:700;box-shadow:0 4px 0 rgba(36,50,74,.16);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,filter .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 rgba(36,50,74,.16)}
+.btn.ghost{box-shadow:0 3px 0 var(--edge)}.btn[disabled]{box-shadow:none}
+.pill,.opt,.segb{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s}.pill:active,.opt:active{transform:scale(.95)}
+.opts .opt{animation:popin .42s cubic-bezier(.34,1.56,.64,1) both}.opts .opt:nth-child(2){animation-delay:.04s}.opts .opt:nth-child(3){animation-delay:.08s}.opts .opt:nth-child(4){animation-delay:.12s}.opts .opt:nth-child(5){animation-delay:.16s}.opts .opt:nth-child(n+6){animation-delay:.2s}
+.print{animation:popin .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.side .emo{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 5px #fff,0 6px 16px rgba(36,50,74,.14);font-size:52px;transform:rotate(-6deg)}
+.side:nth-child(2) .emo{transform:rotate(6deg)}.side:hover .emo{transform:rotate(0) scale(1.08)}
+.doodles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.doodles svg{position:absolute;width:70px;height:70px;opacity:.16;animation:floaty 9s ease-in-out infinite}
+.doodles svg:nth-child(2n){animation-duration:11s;animation-delay:-3s}.doodles svg:nth-child(3n){animation-duration:13s;animation-delay:-6s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 6deg))}}
+/* level + streak card on the home screen */
+.lvcard{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin:4px 0 14px;padding:12px 14px;border-radius:20px;background:var(--soft);border:1px solid var(--edge);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.lvcard .lvn{font-weight:800;font-size:15px}.lvcard .lvt{font-size:13px;color:var(--mute)}.lvcard .lvb{grid-column:1/-1;height:9px;border-radius:9px;background:#fff;overflow:hidden}.lvcard .lvb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blush),var(--clay))}
+.lvcard .lvm{display:grid;gap:1px}.lvcard .lvi{font-size:30px}.lvcard .lvs{display:grid;justify-items:end;gap:2px;font-weight:800;font-size:13px;color:var(--clay);white-space:nowrap}.lvcard .lvs span{color:var(--ink);font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:8px 0 14px}.badge{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:var(--paper);border:1.5px solid var(--edge);text-align:center;font-size:12.5px;font-weight:700}
+.badge .bi{font-size:30px}.badge em{font-style:normal;font-weight:400;color:var(--mute);font-size:11.5px}.badge.locked{opacity:.38;filter:grayscale(1)}.badge.new{border-color:var(--clay);animation:popin .5s cubic-bezier(.34,1.56,.64,1)}
+/* the big reveal */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:9px;height:16px;border-radius:5px;animation:fall var(--d,2.4s) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x,0),110vh) rotate(var(--rot,540deg));opacity:.9}}
+.prize .wn{animation:tada .8s cubic-bezier(.34,1.56,.64,1) .15s both}@keyframes tada{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.reel span{animation:drum .42s ease}@keyframes drum{0%{transform:scale(.8);opacity:0}50%{transform:scale(1.06)}}
+.reelbox .drumline{font-size:13px;letter-spacing:.2em;color:var(--clay);font-weight:800;animation:pulse .6s infinite}
+.xpgain{display:inline-block;margin:6px auto 0;padding:6px 14px;border-radius:999px;background:var(--sage-t);color:var(--sage);font-weight:800;font-size:14px;animation:popin .5s cubic-bezier(.34,1.56,.64,1) .6s both}
+.sharebtn{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.doodles svg,.confetti{display:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -292,8 +325,9 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 <symbol id="i-southern" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="28" ry="14" fill="#efe7dc"/><ellipse cx="32" cy="38" rx="20" ry="9" fill="#fff"/><path d="M17 39c2-9 10-13 15-13s13 4 15 13z" fill="#c98a44"/><path d="M20 36c6-3 18-3 24 0" stroke="#8a4f22" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
+<div class="doodles" aria-hidden="true"><svg viewBox="0 0 68 68" style="left:-3%;top:16%;--r:-10deg"><path d="M10 14 L56 14 L33 62 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M10 14 Q33 4 56 14" fill="none" stroke="#d4472f" stroke-width="3"/><circle cx="26" cy="24" r="4" fill="#d4472f"/><circle cx="40" cy="28" r="4" fill="#d4472f"/><circle cx="33" cy="42" r="3.5" fill="#d4472f"/></svg><svg viewBox="0 0 68 68" style="left:90%;top:3%;--r:12deg"><path d="M8 46 A26 26 0 0 1 60 46 Z" fill="none" stroke="#16756d" stroke-width="3" stroke-linejoin="round"/><path d="M14 38 q6-8 12 0 q6-8 12 0 q6-8 12 0" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:-4%;top:48%;--r:8deg"><path d="M14 22 H48 L44 58 H18 Z" fill="none" stroke="#24324a" stroke-width="3" stroke-linejoin="round"/><path d="M48 30 q10 0 10 9 t-12 9" fill="none" stroke="#24324a" stroke-width="3"/><path d="M24 8 q4 5 0 10 M34 8 q4 5 0 10" fill="none" stroke="#24324a" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:92%;top:44%;--r:-8deg"><ellipse cx="34" cy="40" rx="24" ry="14" fill="none" stroke="#d4472f" stroke-width="3"/><path d="M12 36 q22 -18 44 0" fill="none" stroke="#d4472f" stroke-width="3"/><path d="M30 26 v28 M38 26 v28" stroke="#16756d" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-3%;top:80%;--r:-14deg"><path d="M10 30 Q34 4 58 30 Z" fill="none" stroke="#16756d" stroke-width="3" stroke-linejoin="round"/><path d="M8 38 q6 5 13 0 q7 5 13 0 q7 5 13 0 q7 5 13 0" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/><rect x="10" y="44" width="48" height="12" rx="6" fill="none" stroke="#16756d" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:91%;top:76%;--r:10deg"><path d="M16 30 H52 L46 62 H22 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M22 30 V8 M30 30 V4 M38 30 V8 M46 30 V12" stroke="#d4472f" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:46%;top:96%;--r:6deg"><path d="M20 30 L34 64 L48 30" fill="none" stroke="#24324a" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="22" r="14" fill="none" stroke="#24324a" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-5%;top:31%;--r:16deg"><path d="M20 20 Q50 14 52 40 Q54 60 30 58 Q40 46 34 34 Q28 24 20 20 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M20 20 q-4-8 4-12" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:93%;top:22%;--r:-6deg"><circle cx="34" cy="34" r="24" fill="none" stroke="#16756d" stroke-width="3"/><circle cx="34" cy="34" r="8" fill="none" stroke="#16756d" stroke-width="3"/><path d="M22 20 l4 3 M44 18 l-2 5 M48 34 l5 1 M20 40 l-4 2" stroke="#d4472f" stroke-width="3" stroke-linecap="round"/></svg></div>
 <header class="top">
-  <h1 class="logo">Cravings</h1>
+  <h1 class="logo"><span class="lmasc" id="lmasc" aria-hidden="true"></span>Cravings</h1>
   <p>Hungry but can’t decide? Answer a few fun questions and I’ll find the exact dish you’re craving from everything nearby. Just you, or with your favorite person.</p>
 </header>
 <main class="card" id="app" aria-live="polite"><p>Warming up the grill…</p></main>
@@ -521,12 +555,9 @@ function mascot(face,pose,cls){return '<svg class="masc face-'+(face||"n")+' p-'
 function host(text,mood,pose){const tease=mood==="tease"||(TEASEQ&&text===TEASEQ),shrug=(typeof NQ!=="undefined"&&NQ.includes(text))||/^Tough crowd/.test(text||"");
  const face=tease?"t":mood==="happy"||pose==="cheer"||pose==="wave"?"h":"n",ps=pose||(tease?"point":shrug?"shrug":"idle");
  return '<div class="host">'+mascot(face,ps,"hop")+'<div class="bubble">'+esc(text)+'</div></div>';}
-function confetti(){return;if(RM())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d");
- const cols=["#ffd166","#f26b5b","#5cc8bd","#ffb8a6","#24324a"];const P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.35,y:H*.32,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:7+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
- let t=0;const fr=()=>{t++;g.clearRect(0,0,W,H);for(const q of P){q.vy+=.34;q.x+=q.vx;q.y+=q.vy;q.vx*=.99;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore();}if(t<130)requestAnimationFrame(fr);else c.remove();};requestAnimationFrame(fr);}
 function reveal(){document.onkeydown=null;if(RM()){renderCards(true);return;}
  const win=CARDS[0].name,pool=CARDS.slice(1).map(c=>c.name).filter(n=>n!==win).slice(0,3);
- app.innerHTML='<div class="wait print"><div class="dwait" aria-hidden="true">'+mascot("n","think")+'</div><p class="qt sm">'+(COUPLE?"Finding your overlap…":"Reading your mind…")+'</p><div class="reelbox"><div class="reel" id="reel" aria-live="polite"></div></div></div>';
+ app.innerHTML='<div class="wait print"><div class="dwait" aria-hidden="true">'+mascot("n","think")+'</div><p class="qt sm">'+(COUPLE?"Finding your overlap…":"Reading your mind…")+'</p><div class="reelbox"><p class="drumline">DRUMROLL PLEASE</p><div class="reel" id="reel" aria-live="polite"></div></div></div>';
  let i=0;const tick=()=>{const reel=document.getElementById("reel");if(!reel)return;if(i>=pool.length){renderCards(true);return;}reel.innerHTML='<span>'+esc(pool[i++])+'…?</span>';setTimeout(tick,420);};setTimeout(tick,250);}
 /* ---------- ratings, taste learning, community ----------
    Each person's taste profile lives at data/users/<id>/taste (private to them).
@@ -556,8 +587,10 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
   if(P0.dish&&typeof P0.dish==="object")for(const k in P0.dish){const v=+P0.dish[k];if(v>=1&&v<=5&&Object.keys(pdsh).length<300)pdsh[k.slice(0,140)]=Math.round(v);}
   pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),heat5:h5(P0),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
  const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain,mi:[5,10,20].includes(+t.filters.mi)?+t.filters.mi:10}:{noFast:false,noChain:false,mi:10};
+ const sk=t.streak&&typeof t.streak==="object"?{d:/^\d{4}-\d{2}-\d{2}$/.test(String(t.streak.d))?String(t.streak.d):"",n:Math.max(0,Math.min(9999,Math.round(+t.streak.n||0))),best:Math.max(0,Math.min(9999,Math.round(+t.streak.best||0)))}:{d:"",n:0,best:0};
+ const seen=(Array.isArray(t.seen)?t.seen:[]).filter(x=>typeof x==="string"&&/^[a-z0-9_]{2,20}$/.test(x)).slice(0,40),hosted=Math.max(0,Math.round(+t.hosted||0));
  const em=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,fr=(Array.isArray(t.friends)?t.friends:[]).filter(f=>f&&typeof f==="object"&&em.test(String(f.email||""))).slice(0,20).map(f=>({name:str(f.name).slice(0,24)||String(f.email).split("@")[0],email:String(f.email).toLowerCase().slice(0,254),partner:!!f.partner}));
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr};}
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
@@ -587,7 +620,7 @@ function rateDish(k,r,extra){const m=META[k];if(!m)return;const prev=myRating(k)
  if(MEM.taste.pending&&MEM.taste.pending.k===k)MEM.taste.pending=null;
  saveTaste();
  MEM.votes[k]={r,n:String(m.n).slice(0,80),rest:String(m.rest).slice(0,80),f:m.f||"",loc:String(m.loc||"").slice(0,60),w,at:Date.now()};saveVotes();
- toast(extra?"Saved. I learned from your take.":r>=4?"I learned you love this! +5 points":r<=2?"Got it. I'll steer you away from this.":"Noted! I'm learning your taste.");}
+ toast(extra?"Saved. I learned from your take.":r>=4?"I learned you love this! +25 XP":r<=2?"Got it. I'll steer you away from this.":"Noted! I'm learning your taste. +25 XP");checkBadges();}
 function guessMeta(d){const tags=new Set();let f="";for(const w0 of String(d).toLowerCase().split(/[^a-z']+/)){const w=w0.replace(/s$/,""),syn=QSYN[w0]||QSYN[w];if(syn){if(!f&&syn.f)f=syn.f[0];(syn.t||[]).forEach(t=>tags.add(t));}if(LEARN.has(w))tags.add(w);}return {tags:[...tags],f};}
 let RF=null,SCREEN="home";
 function startRate(k,r,back){if(!META[k])return;const pe=MEM.taste.rated.find(x=>x.k===k)||{};RF={k,r:r||myRating(k)||0,w:Array.isArray(pe.w)?pe.w.slice(0,4):[-1,-1,-1,-1],note:pe.note||"",step:r?1:0,back:back||SCREEN};renderRate();}
@@ -734,19 +767,19 @@ function renderProfile(){document.onkeydown=null;SCREEN="profile";const t=MEM.ta
  const ent=Object.entries(t.tags).map(e=>[e[0],+e[1]||0]);
  const loves=ent.filter(e=>e[1]>=.5).sort((a,b)=>b[1]-a[1]).slice(0,10),nopes=ent.filter(e=>e[1]<=-.5).sort((a,b)=>a[1]-b[1]).slice(0,8);
  app.innerHTML='<div class="print">'+host(t.rated.length?"Here's what I've learned about you so far!":"Rate a few dishes and I'll start learning your taste.","happy")+
- '<p class="qt">Your taste profile</p><div class="statrow"><span class="lvl">'+t.games+' game'+(t.games===1?'':'s')+'</span><span class="pts">★ '+t.rated.length+' rated</span></div>'+
+ '<p class="qt">Your taste profile</p><div class="statrow"><span class="lvl">'+t.games+' game'+(t.games===1?'':'s')+'</span><span class="pts">★ '+t.rated.length+' rated</span></div>'+levelCard()+'<p class="sh">Badges</p>'+badgesHtml()+
  '<p class="sh">Foods you never eat</p><div class="chips">'+(nogoText()?nogoText().split(", ").map(v=>'<span class="chip off">'+esc(v)+'</span>').join(''):'<span class="note">Not set yet. You\'ll be asked once in the quiz.</span>')+'</div><button class="link" id="pnogo" type="button">Edit never-eat list</button>'+
  '<p class="sh">Loves</p><div class="chips">'+(loves.length?loves.map(e=>'<span class="chip">'+esc(lab(e[0]))+'</span>').join(''):'<span class="note">Nothing yet. Rate a dish you loved 4 or 5 stars.</span>')+'</div>'+
  '<p class="sh">Not a fan</p><div class="chips">'+(nopes.length?nopes.map(e=>'<span class="chip off">'+esc(lab(e[0]))+'</span>').join(''):'<span class="note">Nothing yet.</span>')+'</div>'+
  '<p class="sh">Your ratings</p>'+(t.rated.length?'<ul class="board">'+t.rated.map(x=>{regMeta(x);const d=whyDesc(x.w);return '<li><h3 style="margin:0;font-size:17px">'+esc(x.n)+'</h3><p class="note" style="margin:0">'+esc(x.rest)+'</p>'+starsHtml(x.k)+(d||x.note?'<p class="desc" style="margin:4px 0">'+esc(d)+(x.note?' Note: '+esc(x.note):'')+'</p>':'')+'<button class="link" type="button" data-ew="'+esc(x.k)+'">'+(d?'Edit why':'Add why (3 quick taps)')+'</button></li>';}).join('')+'</ul>':'<p class="note">No ratings yet. After you eat, come back and rate your pick!</p>')+
- '<p class="sh">Food profiles</p><div class="row"><button class="btn ghost" id="fpme" type="button">Edit your food profile</button><button class="btn ghost" id="fppa" type="button">'+(partner()?'Edit '+esc(partner().name)+'\'s profile':'Add your person')+'</button></div>'+
+ '<p class="sh">Food profiles</p><div class="row"><button class="btn ghost" id="fpme" type="button">Edit your food profile</button></div>'+(friends().length?'<p class="sh">Friends</p><div class="pills">'+friends().map(f=>'<span class="fchip"><span class="pill">'+(f.partner?"💞 ":"")+esc(f.name)+'</span><button type="button" class="fx" data-px="'+esc(f.email)+'" aria-label="Remove '+esc(f.name)+'">×</button></span>').join('')+'</div>':'')+
  '<p class="sh">Optional questions</p><label class="toggle"><input type="checkbox" id="cyc"'+(cycleOn()?' checked':'')+'><span><b>Ask about period cravings</b><br><span class="note">Adds a "🌸 Period cravings" choice to the body check. Your answer is used for that one game and never saved. This setting stays on this device.</span></span></label>'+
- '<p class="note">'+(MEM.mode==="db"?"Saved with your Claude account, so it follows you to any device. Your star ratings count toward the app's rankings anonymously, without your name.":"Saved in this browser only on this device.")+' One-star dishes never come up again.</p>'+
+ '<p class="note">'+(MEM.mode==="db"?"Saved to your Cravings account, so it follows you to any device. Your star ratings count toward the app's rankings anonymously, without your name.":"Saved in this browser only on this device.")+' One-star dishes never come up again.</p>'+
  '<div class="row"><button class="btn" id="pback">Back</button><button class="btn ghost" id="prate">Rate a dish you\'ve tried</button><button class="btn ghost" id="preset">Reset my taste profile</button></div></div>';
  document.getElementById("pnogo").addEventListener("click",()=>{ANS={};TXT={};applyNogo();renderQ("dislike",{edit:1,back:"profile"});});
  document.getElementById("prate").addEventListener("click",renderRatePick);
  document.getElementById("fpme").addEventListener("click",()=>renderFoodSetup(0,renderProfile));
- document.getElementById("fppa").addEventListener("click",()=>renderFoodSetup(1,renderProfile));
+ app.querySelectorAll("[data-px]").forEach(b=>b.addEventListener("click",()=>{MEM.taste.friends=friends().filter(f=>f.email!==b.dataset.px);saveTaste();renderProfile();}));
  document.getElementById("cyc").addEventListener("change",e=>{MEM.taste.me=Object.assign({set:true,heat:1},MEM.taste.me||{},{cycle:e.target.checked});saveTaste();store.set("craving-cycle",e.target.checked?"1":"0");toast(e.target.checked?"Got it. I'll offer it in the body check.":"Turned off.");});
  app.querySelectorAll("[data-ew]").forEach(b=>b.addEventListener("click",()=>startRate(b.dataset.ew,myRating(b.dataset.ew),"profile")));
  document.getElementById("pback").addEventListener("click",()=>renderLocation());
@@ -774,7 +807,7 @@ function mo(o,it){
  if(o.f){if(o.f.includes(it.f))return o.fr&&!it.T.has(o.fr)?.5:1;let b=0;if(o.fp)for(const t in o.fp)if(it.T.has(t))b=Math.max(b,o.fp[t]);return b;}
  let P=0,g=0,n=0;for(const k in o.w){const w=o.w[k];if(w>0){if(o.any){P=Math.max(P,w);if(it.T.has(k))g=Math.max(g,w);}else{P+=w;if(it.T.has(k))g+=w;}}else if(it.T.has(k))n+=-w;}
  if(!P)return n?-Math.min(1,n/3):1;return Math.max(-1,Math.min(1,(g-n)/P));}
-let SURP=false,NOFILTER=false,GROUP=null;
+let SURP=false,NOFILTER=false,GROUP=null,CELEB=false;
 const QSTOP=new Set(["the","and","with","our","house","special","plate","platter","combo","basket","meal","order","side","large","small","regular","famous","original","classic","homemade","fresh","style","served","your","choice"]),
  QGENERIC=new Set(["chicken","beef","pork","shrimp","fish","steak","salad","soup","sandwich","bowl","rice","fries","sauce","cheese","pizza","burger","coffee","drink","dessert"]);
 function dishQuotes(name,revs){if(!revs||!revs.length)return [];const full=String(name).toLowerCase().replace(/[^a-z0-9' &-]+/g," ").trim();
@@ -964,7 +997,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const last=store.get("craving-loc")||"";
  const nr=MEM.taste.rated.length;
  app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.","","wave")+
- '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
+ levelCard()+'<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
  '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg seg3" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 '+esc(myPerson()?myPerson().name:"My person")+'</button><button type="button" class="segb" data-who="group" aria-pressed="'+(who()==="group")+'">👥 Friends</button></div><button class="btn" type="submit">'+(who()==="solo"?"Read my mind":"Read our minds")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button><button class="btn ghost" type="button" id="coffee">☕ Just coffee</button>'+'</form><div id="ginv"></div>'+
  '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':(LS.get("cravings-near")?'<button class="pill" type="button" data-near="1" data-loc="'+esc(LS.get("cravings-near"))+'">'+esc(LS.get("cravings-near"))+'?</button>':''))+'</div>'+
  '<div class="farrow"><span class="farl">How far?</span><div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div></div>'+
@@ -995,12 +1028,12 @@ function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]
  const me=MEM.taste.me,sp=Q.dislike.o.findIndex(o=>o.l==="Spicy food");if(me&&me.heat===0&&sp>=0&&!idx.includes(sp)){idx.push(sp);const ni=idx.findIndex(i=>Q.dislike.o[i].ns);if(ni>=0)idx.splice(ni,1);}if(idx.length||ng.txt){ANS.dislike=idx;TXT.dislike=ng.txt||"";NOGO=true;}}
 function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(l=>l!=="I'm not sure");const txt=String(TXT.dislike||"").slice(0,80);if(!sel.length&&!txt)return;const old=MEM.taste.nogo||{};MEM.taste.nogo={sel,txt,al:old.al||[],atxt:old.atxt||""};saveTaste();}
 function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);const al=((ng.al||[]).filter(k=>ALGBY[k]).map(k=>ALGBY[k].n)).concat(ng.atxt?[ng.atxt]:[]);if(al.length)a.push("allergies: "+al.join(", "));return a.join(", ");}
-function resetGame(){GROUP=null;CRV.miOverride=0;NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
+function resetGame(){CELEB=false;GROUP=null;CRV.miOverride=0;NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
 function startCoffee(){if(!MEM.ready){whenReady(startCoffee);return;}if(CRV.blockStart(startCoffee))return;if(!profileSet()){renderFoodSetup(0,startCoffee);return;}
  resetGame();ANS.meal=[5];QUIP="Coffee run! Quick ones, I promise.";advance();}
 function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
-function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}GROUP=null;CRV.miOverride=0;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
+function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}GROUP=null;CELEB=false;CRV.miOverride=0;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
 
 /* ---------- questions ---------- */
 const MQ=["Hmm… I'm getting a signal…","Don't tell me… let me guess.","Interesting…","It's getting clearer…","Ooh, that narrows it down.","I can almost taste it…"];
@@ -1150,6 +1183,62 @@ function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const is
    When everyone's done (or the host taps Pick now), one phone finds the spot where everyone has a great dish,
    checks it's open, and posts the result for the whole group. It counts as one of the host's free picks. */
 const MEALS=["Breakfast","Lunch","Dinner","A snack","Dessert","Coffee"],EMAILRE=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+/* ---------- fun: levels, streaks, badges, confetti, share card ---------- */
+const LEVELS=[[0,"Snack Rookie","🥨"],[60,"Taste Tester","🥄"],[160,"Flavor Scout","🧭"],[320,"Menu Master","👨‍🍳"],[600,"Craving Legend","👑"]];
+const BADGES=[
+ ["first","First Bite","🍽️","Finish your first pick",t=>t.games>=1],
+ ["roll3","On a Roll","🔥","3-day craving streak",t=>(t.streak.best||0)>=3],
+ ["roll7","Week of Cravings","📅","7-day streak",t=>(t.streak.best||0)>=7],
+ ["critic","Taste Critic","⭐","Rate 5 dishes",t=>t.rated.length>=5],
+ ["spice","Spice Seeker","🌶️","Love 3 spicy dishes",t=>t.rated.filter(x=>x.r>=4&&(x.tags||[]).includes("spicy")).length>=3],
+ ["taco","Taco Scout","🌮","Rate 3 Mexican dishes",t=>t.rated.filter(x=>x.f==="mexican"||x.f==="latin").length>=3],
+ ["wing","Wing Boss","🍗","Rate 3 wing or chicken spots",t=>t.rated.filter(x=>x.f==="wings"||x.f==="chicken").length>=3],
+ ["sushi","Roll Model","🍣","Rate 3 sushi or Asian dishes",t=>t.rated.filter(x=>x.f==="asian").length>=3],
+ ["sweet","Sweet Tooth","🍰","Rate 3 desserts",t=>t.rated.filter(x=>x.f==="sweets"||(x.tags||[]).includes("dessert")).length>=3],
+ ["bean","Bean Scene","☕","Rate 3 coffee drinks",t=>t.rated.filter(x=>x.f==="coffee").length>=3],
+ ["explore","Explorer","🗺️","Rate dishes from 6 kinds of food",t=>new Set(t.rated.map(x=>x.f).filter(Boolean)).size>=6],
+ ["squad","Squad Leader","👥","Host a group pick",t=>(t.hosted||0)>=1]];
+function xpOf(t){return (t.games||0)*10+t.rated.length*25+(t.streak.best||0)*5+(t.hosted||0)*15;}
+function levelOf(t){const xp=xpOf(t);let i=0;while(i+1<LEVELS.length&&xp>=LEVELS[i+1][0])i++;const nx=LEVELS[i+1];return {i,xp,name:LEVELS[i][1],icon:LEVELS[i][2],lo:LEVELS[i][0],hi:nx?nx[0]:null,next:nx?nx[1]:""};}
+function earned(){const t=MEM.taste;if(!t.streak)t.streak={d:"",n:0,best:0};return BADGES.filter(b=>{try{return b[4](t);}catch(e){return false;}}).map(b=>b[0]);}
+function checkBadges(){const t=MEM.taste,seen=new Set(t.seen||[]),fresh=earned().filter(id=>!seen.has(id));if(!fresh.length)return;
+ t.seen=[...seen,...fresh].slice(0,40);saveTaste();const b=BADGES.find(x=>x[0]===fresh[0]);setTimeout(()=>{toast("🏅 New badge: "+b[2]+" "+b[1]+"!");confetti(40);},900);}
+function dayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function bumpStreak(){const t=MEM.taste;if(!t.streak)t.streak={d:"",n:0,best:0};const today=dayStr(),y=new Date();y.setDate(y.getDate()-1);
+ if(t.streak.d===today)return false;t.streak.n=t.streak.d===dayStr(y)?t.streak.n+1:1;t.streak.d=today;t.streak.best=Math.max(t.streak.best||0,t.streak.n);return true;}
+function streakNow(){const t=MEM.taste,s=t.streak||{};const y=new Date();y.setDate(y.getDate()-1);return s.d===dayStr()||s.d===dayStr(y)?s.n||0:0;}
+function levelCard(){if(!MEM.ready||CRV.mode==="demo")return "";const t=MEM.taste;if(!t.streak)return "";const L=levelOf(t),st=streakNow(),pct=L.hi?Math.round(100*(L.xp-L.lo)/(L.hi-L.lo)):100,nb=earned().length;
+ return '<button type="button" class="lvcard" id="lvcard"><span class="lvi" aria-hidden="true">'+L.icon+'</span><span class="lvm"><span class="lvn">Level '+(L.i+1)+' · '+esc(L.name)+'</span><span class="lvt">'+(L.hi?(L.hi-L.xp)+' XP to '+esc(L.next):'Max level. Legend!')+'</span></span>'+
+  '<span class="lvs">'+(st?'🔥 '+st+' day'+(st===1?'':'s'):'')+'<span>🏅 '+nb+'</span></span><span class="lvb" aria-hidden="true"><i style="width:'+pct+'%"></i></span></button>';}
+function badgesHtml(){const have=new Set(earned());return '<div class="badges">'+BADGES.map(b=>'<div class="badge'+(have.has(b[0])?'':' locked')+'"><span class="bi" aria-hidden="true">'+b[2]+'</span>'+esc(b[1])+'<em>'+esc(b[3])+'</em></div>').join('')+'</div>';}
+function confetti(n){if(RM())return;const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+ const cols=["#d4472f","#16756d","#ffb8a6","#24324a","#ffffff","#f3c48f"];let h="";for(let i=0;i<(n||90);i++){const c=cols[i%cols.length];
+  h+='<i style="left:'+(Math.random()*100)+'%;background:'+c+';'+(c==="#ffffff"?"box-shadow:0 0 0 1px #f0dcd0;":"")+'--x:'+((Math.random()-.5)*160)+'px;--rot:'+(360+Math.random()*720)+'deg;--d:'+(1.8+Math.random()*1.6)+'s;animation-delay:'+(Math.random()*.4)+'s;width:'+(6+Math.random()*5)+'px;height:'+(12+Math.random()*8)+'px"></i>';}
+ box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),4200);}
+// a cute card image of your pick to text or post
+async function shareCard(dish,rest,where){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ g.fillStyle="#fffaf5";g.fillRect(0,0,W,H);const bl=(x,y,r,col)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,"rgba(255,250,245,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);};
+ bl(W*1.05,-60,700,"rgba(255,184,166,.75)");bl(-80,H*.55,560,"rgba(22,117,109,.14)");
+ g.fillStyle="#fff";g.strokeStyle="#f0dcd0";g.lineWidth=4;const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+ rr(70,330,W-140,640,60);g.fill();g.stroke();
+ try{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -16 68 66" width="680" height="660">'+MASC_SVG.replace(/class="fc fc-[nt]"/g,'style="display:none"')+'</svg>';
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});g.drawImage(img,W/2-170,70,340,330);}catch(e){}
+ const fit=(txt,max,size,font)=>{let z=size;g.font=font.replace("{z}",z);while(g.measureText(txt).width>max&&z>40){z-=4;g.font=font.replace("{z}",z);}return z;};
+ const wrap=(txt,max,font,size,y,col,lh)=>{g.font=font.replace("{z}",size);g.fillStyle=col;const ws=String(txt).split(" ");let line="",lines=[];for(const w of ws){const t=line?line+" "+w:w;if(g.measureText(t).width>max&&line){lines.push(line);line=w;}else line=t;}lines.push(line);lines=lines.slice(0,3);lines.forEach((l,i)=>g.fillText(l,W/2,y+i*lh));return y+lines.length*lh;};
+ g.textAlign="center";g.fillStyle="#d4472f";g.font="italic 600 48px Fraunces, Georgia, serif";g.fillText("I’m craving…",W/2,460);
+ const dz=fit(dish,W-240,104,'800 {z}px Fraunces, Georgia, serif');g.font='800 '+dz+'px Fraunces, Georgia, serif';const dl=Math.min(3,Math.ceil(g.measureText(dish).width/(W-240))),top=650-((dl-1)*dz*1.08)/2;
+ let y=wrap(dish,W-240,'800 {z}px Fraunces, Georgia, serif',dz,top,"#24324a",Math.round(dz*1.08));
+ if(rest)y=wrap("at "+rest,W-240,'600 {z}px "DM Sans", Arial, sans-serif',46,y+6,"#5a6679",58);
+ if(where){g.font='500 36px "DM Sans", Arial, sans-serif';g.fillStyle="#16756d";g.fillText("📍 "+where,W/2,Math.min(y+50,930));}
+ g.fillStyle="#d4472f";g.font='800 62px "DM Sans", Arial, sans-serif';g.fillText("What’s yours? 🍩",W/2,1110);
+ g.fillStyle="#24324a";g.font='600 40px "DM Sans", Arial, sans-serif';g.fillText("Find yours at "+location.host,W/2,1190);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],"my-craving.png",{type:"image/png"});
+ const text="I’m craving "+dish+(rest?" at "+rest:"")+". What’s yours? "+location.origin;
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return "shared";}}catch(e){if(e&&e.name==="AbortError")return "cancel";}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-craving.png";document.body.appendChild(a);a.click();a.remove();
+ try{await navigator.clipboard.writeText(text);toast("Card saved. Caption copied too.");}catch(e){toast("Card saved to your downloads.");}return "saved";}
+
 function friends(){return ((MEM.taste&&MEM.taste.friends)||[]).slice();}
 function myPerson(){return friends().find(f=>f.partner)||null;}
 function myName(){const n=(MEM.taste.me&&MEM.taste.me.name)||((CRV.user&&CRV.user.email)||"Me").split("@")[0].replace(/[._-]+/g," ").slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1);}
@@ -1238,8 +1327,10 @@ const GRP={
    '<p class="wn">'+esc(res.rest)+'</p>'+(res.status?'<p class="rest">'+esc(res.status)+(res.addr?' · '+esc(res.addr):'')+'</p>':'')+
    '<ul class="gdish">'+res.dishes.map(d=>'<li class="'+(myName0&&d.who===myName0?"me":"")+'"><b>'+esc(myName0&&d.who===myName0?"You":d.who)+'</b><span>'+esc(d.name)+'</span>'+(d.pct?'<em>'+d.pct+'% match</em>':'')+'</li>').join('')+'</ul>'+
    '<p class="note">We rate the dish, not the restaurant: after you eat, rate yours and Cravings learns.</p>'+
-   '<div class="row center"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&destination_place_id='+encodeURIComponent((R[res.rid]&&R[res.rid].pid)||res.rid)+'" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="ghome" type="button">Home</button></div>'+
+   '<div class="row center"><button class="btn ghost" id="gshare2" type="button">📤 Share</button><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&destination_place_id='+encodeURIComponent((R[res.rid]&&R[res.rid].pid)||res.rid)+'" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="ghome" type="button">Home</button></div>'+
    (res.alts&&res.alts.length?'<p class="note">Also works for everyone: '+res.alts.map(x=>esc(x.rest)).join(" · ")+'</p>':'')+'</div>';
+  {const sp=document.getElementById("gshare2");if(sp)sp.addEventListener("click",async()=>{sp.disabled=true;await shareCard(mine?mine.name:res.rest,mine?res.rest:"","With "+(res.dishes.length-1)+" friend"+(res.dishes.length>2?"s":""));sp.disabled=false;});}
+  confetti();if(v.isHost&&!(MEM.taste.seen||[]).includes("squad")){MEM.taste.hosted=(MEM.taste.hosted||0)+1;saveTaste();}checkBadges();
   document.getElementById("ghome").addEventListener("click",()=>{LS.set("cravings-group","");renderLocation();});window.scrollTo({top:0});}
 };
 // "Me + my person" / "Me + friends": pick the meal and who's coming, send invites, then play your part
@@ -1393,7 +1484,7 @@ function showSpot(sp){document.onkeydown=null;SCREEN="results";const C=COUPLE,r=
 function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w=CARDS[0],live=RES==="live";
  const verdict=live?LIVE.verdict:(CL&&CL.verdict);
  const kd0=w.src?R[w.src.it.r].kind:"",nr=MEM.taste.rated.length,where=(live?"Near "+(LIVE.location||LOC):w.recipe?"In your kitchen":kd0==="store"?"Grab-and-go":"Near "+(CRV.area&&CRV.area.label!=="you"?CRV.area.label:"you"))+(nr&&!COUPLE?" · tuned by your "+nr+" rating"+(nr>1?"s":""):"");
- if(celebrate){if(!COUNTED){COUNTED=true;MEM.taste.games=(+MEM.taste.games||0)+1;}const m=META[w.key]||{};MEM.taste.pending={k:w.key,n:w.name,rest:(m.rest!==undefined?m.rest:w.rest),tags:m.tags||[],f:m.f||"",loc:m.loc||LOC,at:Date.now()};saveTaste();}
+ let gained=0,stNew=false;if(celebrate){if(!COUNTED){COUNTED=true;MEM.taste.games=(+MEM.taste.games||0)+1;gained=10;stNew=bumpStreak();}const m=META[w.key]||{};MEM.taste.pending={k:w.key,n:w.name,rest:(m.rest!==undefined?m.rest:w.rest),tags:m.tags||[],f:m.f||"",loc:m.loc||LOC,at:Date.now()};saveTaste();}
  const kdw=w.src?R[w.src.it.r].kind:"",mindAsk=!COUPLE&&!live&&!CL&&!SURP&&!w.custom&&w.src&&ORDER.some(id=>id==="duel"||(Q[id]&&Q[id].bin));
  app.innerHTML='<div class="prize pop"><div class="ribbon">'+(COUPLE?"Where to eat":CL?"Claude's pick":w.recipe?"Cook this tonight":kdw==="store"?"Snack time":"Your craving, revealed")+'</div><p class="where">'+esc(where)+'</p>'+
  '<div class="stage">'+RAYS+'<div class="plate"><svg aria-hidden="true"><use href="#i-'+w.icon+'"/></svg></div>'+(celebrate?'<div class="cheer" aria-hidden="true">'+mascot("h","cheer")+'</div>':'')+'</div>'+
@@ -1403,6 +1494,8 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  '<div class="xp"><div class="xpbar"><i style="width:'+w.pct+'%"></i></div><span class="xpn">'+w.pct+'%</span></div><p class="score">craving match</p>'+
  (verdict?'<p class="verdict">'+esc(verdict)+'</p>':'')+
  '<p class="desc">'+esc(w.desc)+'</p>'+recipeHtml(w.recipe)+(w.src&&!R[w.src.it.r].kind&&!live?'<div class="why"><b>How players rate the food here</b>'+spotReport(w.src.it.r)+'</div>':'')+photoStrip(w.key)+pairing(w)+'<div class="chips">'+w.chips.map(chipHtml).join('')+'</div>'+
+ (gained?'<p><span class="xpgain">+'+gained+' XP'+(stNew&&streakNow()>1?' · 🔥 '+streakNow()+'-day streak!':stNew?' · 🔥 streak started':'')+'</span></p>':'')+
+ '<div class="row center"><button class="btn ghost sharebtn" id="sharepick" type="button">📤 Share my pick</button></div>'+
  '<div class="why"><b>Why you\'ll love it</b>'+esc(w.why)+'</div>'+quotesHtml(w)+(w.buzz?'<p class="buzz"><b>'+esc(w.bl||"Reviewers say")+':</b> '+esc(w.buzz)+'</p>':'')+yourTake(w.key)+'<p class="note">'+esc(w.price)+'</p>'+
  '<div class="pills">'+linkHtml(w)+'</div>'+telHtml(w.phone)+
  '<div class="rate"><b>Tried it? Rate it and I’ll learn what you love</b>'+starsHtml(w.key)+commLine(w.key)+'</div>'+
@@ -1416,6 +1509,8 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  (live?'<button class="btn" id="again2">Search again</button>':'')+
  (COUPLE?'<button class="btn" id="duoagain" type="button">Pick together again</button>':'')+'<button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="tosearch">Search a food</button><button class="btn ghost" id="torate">Rate a dish you\'ve tried</button><button class="btn ghost" id="toprof">Your taste profile</button><button class="btn ghost" id="chloc">Change location</button><button class="btn ghost" id="copy">Copy my craving profile</button></div>'+
  '<p class="note" id="msg">'+(live?"Picks come from live Yelp, Cash App and Uber Eats data. Double-check hours before you go.":"Somewhere else? Tap Change location to play anywhere.")+'</p>';
+ if(celebrate&&!CELEB){CELEB=true;confetti();checkBadges();}
+ {const sp=document.getElementById("sharepick");if(sp)sp.addEventListener("click",async()=>{sp.disabled=true;await shareCard(w.name,w.noat?"":w.rest,where.split(" · ")[0]);sp.disabled=false;});}
  document.getElementById("nope").addEventListener("click",showReject);
  document.getElementById("again").addEventListener("click",startQuiz);
  document.getElementById("tosearch").addEventListener("click",()=>{renderLocation();const si=document.getElementById("srch");if(si){si.scrollIntoView({block:"center"});si.focus();}});
@@ -1430,7 +1525,7 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  const cr=document.getElementById("crec");if(cr)cr.addEventListener("click",customRecipe);
  const gl=document.getElementById("golive");if(gl)gl.addEventListener("click",liveSearch);
  const a2=document.getElementById("again2");if(a2)a2.addEventListener("click",liveSearch);
- window.scrollTo({top:0,behavior:RM()?"auto":"smooth"});if(celebrate)confetti();}
+ window.scrollTo({top:0,behavior:RM()?"auto":"smooth"});}
 
 const REASONS=[{l:"Wrong flavor or style",k:"flavor"},{l:"Too heavy",w:{light:2.5,indulgent:-2.5,fried:-1.5}},{l:"Not filling enough",w:{filling:2.5,indulgent:1,snack:-3,light:-1}},{l:"Too far",k:"far"},{l:"Too pricey",x:{price:"low"}},{l:"Had something like it recently",k:"fam"},{l:"Has something I don't like",k:"dislike"},{l:"Not that restaurant",k:"rest"},{l:"I'm not sure",k:"ns"}];
 function showReject(){const w=CARDS[0],box=document.getElementById("rej");
@@ -1594,6 +1689,7 @@ CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
  const ws=document.getElementById("wsub");if(ws)ws.textContent=msg;};
 
 CRV.boot=async function(){
+ {const lm=document.getElementById("lmasc");if(lm)lm.innerHTML=mascot("h","wave");}
  try{const a=JSON.parse(LS.get("cravings-area")||"null");if(a&&a.label&&Number.isFinite(a.lat))CRV.lastArea=a;}catch(e){}
  if(!CRV.lastArea&&!window.CRAVINGS_DEMO&&!LS.get("cravings-warm")){LS.set("cravings-warm","1");fetch("/api/warm").then(r=>r.json()).then(j=>{if(j&&j.ok&&j.label){LS.set("cravings-near",j.label);if(SCREEN==="home"&&document.getElementById("locf")&&!document.querySelector("[data-near]"))renderLocation();}}).catch(()=>{});}
  if(window.CRAVINGS_DEMO){CRV.mode="demo";CRV.demo=window.CRAVINGS_DEMO;CRV.cfg={free:5,demo:true};CRV.user=LS.get("cravings-demo-user")?{email:LS.get("cravings-demo-user")}:null;CRV.remaining=CRV.demoLeft();if(CRV.user&&CRV.lastArea)CRV.warm();return;}
@@ -1814,7 +1910,7 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){
- GRP.home();
+ GRP.home();const lv=document.getElementById("lvcard");if(lv)lv.addEventListener("click",renderProfile);
  const flip=key=>{const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
  document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f.mi=m;MEM.taste.filters=f;saveTaste();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. The sweet spot.");}));
  const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
