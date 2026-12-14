@@ -45,7 +45,26 @@ await t("sign in: one screen, in order, starting at 5 miles and My location", as
 await t("a dine-in game never asks 'How do you want to get it?'", async () => {
   await pg.click("#go"); const titles = await play(".wn");
   assert.ok(!titles.some(x => /get it\?/.test(x)), titles.join(" | "));
+  assert.ok(!titles.some(x => /body feeling/.test(x)), "no body check when answers are landing");
   assert.ok(api.some(u => /\/api\/nearby\?.*mi=5/.test(u)), "loaded 5 miles");
+});
+await t("keep saying Neither and it asks how your body feels (once)", async () => {
+  await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click('[data-how="dine"]'); await pg.click("#go");
+  let seen = false;
+  for (let i = 0; i < 40 && !seen; i++) {
+    await pg.waitForTimeout(250);
+    const qt = await pg.textContent(".qt").catch(() => "");
+    if (/body feeling/.test(qt)) { seen = true; break; }
+    if (await pg.$("#fps")) { await pg.click("#fps"); continue; }
+    if (await pg.$("#neither")) { await pg.click("#neither"); continue; }
+    const o = await pg.$$(".opt"); if (o.length) { await o[Math.min(1, o.length - 1)].click(); const nx = await pg.$("#next"); if (nx) await nx.click(); }
+  }
+  assert.ok(seen, "body question shows up after Neither, Neither");
+  const opts = await pg.$$eval(".opt", b => b.map(x => x.textContent));
+  for (const w of ["Stressed", "Tired", "Bummy", "Gross", "Happy / celebrating", "Hangry", "Hungover", "Just fine"]) assert.ok(opts.some(o => o.includes(w)), "has " + w + ": " + opts.join(","));
+  assert.ok(!opts.some(o => /Period/.test(o)), "period choice only when that switch is on");
+  await pg.click('.opt:has-text("Hangry")'); const nx = await pg.$("#next"); if (nx) await nx.click();
+  const titles = await play(".wn"); assert.ok(!titles.some(x => /body feeling/.test(x)), "asked only once");
 });
 await t("Cook it hides How far and Where, needs no location, and gives a recipe", async () => {
   await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click('[data-how="cook"]');
