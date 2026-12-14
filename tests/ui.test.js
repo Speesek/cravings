@@ -65,7 +65,7 @@ await t("rating asks about the wait and saves to the server", async () => {
   await shot("5rate");
   await pg.click("#rsave"); await pg.waitForTimeout(1200);
   const tok = await pg.evaluate(() => JSON.parse(localStorage.getItem("cravings-session")).access_token);
-  const uid = tok.slice(5);
+  const uid = tok.slice(5).split(".")[0];
   const r = await (await fetch(B + "/api/doc?path=votes/" + uid, { headers: { Authorization: "Bearer " + tok } })).json();
   const v = Object.values(r.data.r)[0]; assert.equal(v.r, 5); assert.equal(v.w[3], 1); assert.ok(v.at > 0);
 });
@@ -73,26 +73,12 @@ await t("trending shows up on the home screen", async () => {
   await pg.goto(B); await pg.waitForSelector("#locf"); await pg.waitForTimeout(1500);
   assert.match(await pg.textContent("#trend"), /Trending near/); await shot("6trend");
 });
-await t("couple mode picks one spot with a dish for each", async () => {
-  await pg.click('[data-who="duo"]'); await pg.waitForTimeout(400);
-  if (await pg.$("#locf button[type=submit]")) await pg.click("#locf button[type=submit]");
-  for (let i = 0; i < 6; i++) {
-    const txt = await pg.$eval(".qt", e => e.textContent).catch(() => "");
-    if (!/food profile/i.test(txt)) break;
-    const nm = await pg.$('input[placeholder="Their name"]'); if (nm) await nm.fill("Ashley");
-    await pg.click('button:has-text("Save")'); await pg.waitForTimeout(500);
-  }
-  if (await pg.$("#locf button[type=submit]")) await pg.click("#locf button[type=submit]");
-  await pg.waitForTimeout(500);
-  for (let i = 0; i < 60 && !(await pg.$(".wn")); i++) {
-    if (await pg.$(".prow")) { const rows = await pg.$$(".prow"); for (const r of rows) { const c = await r.$$(".pchip"); await c[0].click(); } if (await pg.$("#dnext")) await pg.click("#dnext"); await pg.waitForTimeout(400); continue; }
-    if (await pg.$(".dc2")) { const b0 = await pg.$$('.wbtn[data-p="0"]'), b1 = await pg.$$('.wbtn[data-p="1"]'); if (b0[0]) await b0[0].click(); if (b1[1] || b1[0]) await (b1[1] || b1[0]).click(); await pg.waitForTimeout(450); continue; }
-    if (/Final round/.test(await pg.$eval(".sub span", e => e.textContent).catch(() => ""))) { await shot("7duofinal"); await (await pg.$$(".dcard"))[0].click(); await pg.waitForTimeout(500); continue; }
-    if (await pg.$(".opts")) { const o = await pg.$$(".opts .opt"); await o[0].click(); if (await pg.$("#next")) await pg.click("#next"); await pg.waitForTimeout(320); continue; }
-    await pg.waitForTimeout(400);
-  }
-  await pg.waitForTimeout(800); await shot("7duo");
-  assert.ok(await pg.$(".wn"), "couple reached a result");
+await t("My person starts the invite flow (they answer on their own phone; see group.ui.test.js)", async () => {
+  await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click('[data-who="duo"]'); await pg.waitForTimeout(400);
+  await pg.click("#locf button[type=submit]");
+  for (let i = 0; i < 60 && !(await pg.$("#gadd")); i++) { if (await pg.$("#fps")) await pg.click("#fps"); await pg.waitForTimeout(400); }
+  assert.ok(await pg.$("#gadd"), "asks who your person is"); assert.match(await pg.textContent(".qt"), /Pick together/);
+  await pg.click("#gx"); await pg.click('[data-who="solo"]');
 });
 await t("after 5 picks the app asks to come back tomorrow", async () => {
   const tok = await pg.evaluate(() => JSON.parse(localStorage.getItem("cravings-session")).access_token);

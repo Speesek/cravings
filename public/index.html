@@ -130,6 +130,11 @@ details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5p
 .wbar span{display:block;height:100%;width:3%;border-radius:999px;background:linear-gradient(90deg,var(--blush),var(--clay));transition:width .8s ease}
 .wjoke{min-height:2.6em;max-width:380px;margin:6px auto;font-family:Fraunces,Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;color:var(--ink);animation:fadein .4s ease}
 .wait.fun .note.sm2{font-size:13px;margin-top:4px}
+.seg3 .segb{padding-left:6px;padding-right:6px;font-size:14px}
+.gcard{display:grid;gap:6px;margin:12px 0;padding:14px 16px;border:1px solid var(--edge);border-radius:18px;background:var(--sage-t)}.gcard span{font-size:14px;color:var(--mute)}.gcard .btn{justify-self:start}
+.fchip{display:inline-flex;align-items:center}.fchip .fx{border:0;background:none;color:var(--mute);font-size:18px;padding:0 6px;cursor:pointer}
+.gpeople{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.gpeople li{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)}.gpeople li.ok{background:var(--sage-t)}.gpeople em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.gdish{list-style:none;padding:0;margin:14px auto;max-width:420px;display:grid;gap:8px;text-align:left}.gdish li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)}.gdish li.me{border-color:var(--clay);background:var(--clay-t)}.gdish em{font-style:normal;font-size:13px;color:var(--sage)}
 .farrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:12px}.farl{flex:none;font-size:14px;font-weight:600;color:var(--mute)}.seg.far{flex:1 1 auto;max-width:300px;width:auto;margin:0}
 @media (prefers-reduced-motion:reduce){.dwait{animation:none}.wbar span{transition:none}}
 .orbwait{width:96px;height:96px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 45%,var(--sage) 100%);box-shadow:0 0 0 10px var(--sage-t),0 0 60px rgba(242,107,91,.35);animation:breathe 1.3s ease-in-out infinite}
@@ -448,7 +453,7 @@ for(const k in Q){const q=Q[k];if(!q.bin)continue;if(q.nei){q.o.push({l:q.nei,ne
 let CURI=null;
 function partner(){return MEM.taste.partner||null;}
 function profileSet(){return !!(MEM.taste.me&&MEM.taste.me.set)||!!MEM.taste.nogo;}
-function who(){return store.get("craving-who")==="duo"?"duo":"solo";}
+function who(){const w=store.get("craving-who");return w==="duo"||w==="group"?w:"solo";}
 function cycleOn(){if(CURI===1){const q=partner();return !!(q&&q.cycle);}const m=MEM.taste.me;return m?!!m.cycle:store.get("craving-cycle")==="1";}
 function withPerson(i,fn){const sv=CURI;CURI=i;try{return fn();}finally{CURI=sv;}}
 const QW={c_temp:3,c_frozen:2,c_cream:2,c_kind:2,c_flav:2.5,k_bp:3,k_ts:3,k_wb:3,k_ps:3,k_ss:3,k_sh:3,body:1.2,b_meat:2.5,b_sea:2.5,b_beef:2.5,b_sweet:2.5,b_hungry:1.5,b_heavy:2,b_comfort:2,b_spicy:2,b_fried:2,b_cheese:2,b_sauce:1.5,b_crunch:2,b_hands:1.2,b_new:1.2,b_smoky:2,b_hot:2,b_choc:2,b_creamy:2,b_strong:2.5,b_last:1.2,kind:4,flavor:2.5,protein:2.5,bstyle:3,snackk:3,sweetk:3,ctemp:3,cstyle:3,sweetf:2,texture:2,temp:2,heft:1.5,hunger:1.5,bite:1.5,cheese:1.5,cook:1.5,sauce:1.2,style:1.2,hands:1,novelty:1,mood:1};
@@ -541,13 +546,15 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
  const ng=t.nogo&&typeof t.nogo==="object"?{sel:(Array.isArray(t.nogo.sel)?t.nogo.sel:[]).filter(v=>typeof v==="string").slice(0,20).map(v=>v.slice(0,40)),txt:str(t.nogo.txt).slice(0,80),al:alk(t.nogo.al),atxt:str(t.nogo.atxt).slice(0,60)}:null;
  const ngx=v=>v&&typeof v==="object"?{sel:(Array.isArray(v.sel)?v.sel:[]).filter(x=>typeof x==="string").slice(0,20).map(x=>x.slice(0,40)),txt:str(v.txt).slice(0,80),al:alk(v.al),atxt:str(v.atxt).slice(0,60)}:null;
  const hv=v=>[0,1,2].includes(+v)?+v:1;
- const me=t.me&&typeof t.me==="object"?{set:!!t.me.set,heat:hv(t.me.heat),cycle:!!t.me.cycle,name:str(t.me.name).slice(0,20)}:null;
+ const h5=v=>[0,1,2,3,4].includes(+v.heat5)&&v.heat5!==null&&v.heat5!==""?+v.heat5:[0,2,3][hv(v.heat)];
+ const me=t.me&&typeof t.me==="object"?{set:!!t.me.set,heat:hv(t.me.heat),heat5:h5(t.me),cycle:!!t.me.cycle,name:str(t.me.name).slice(0,20)}:null;
  let pa=null;if(t.partner&&typeof t.partner==="object"){const pt={},pdsh={};const P0=t.partner;
   if(P0.tags&&typeof P0.tags==="object")for(const k in P0.tags){const v=+P0.tags[k];if((LEARN.has(k)||/^f:[a-z]+$/.test(k))&&isFinite(v))pt[k]=clamp(v,-4,4);}
   if(P0.dish&&typeof P0.dish==="object")for(const k in P0.dish){const v=+P0.dish[k];if(v>=1&&v<=5&&Object.keys(pdsh).length<300)pdsh[k.slice(0,140)]=Math.round(v);}
-  pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
+  pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),heat5:h5(P0),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
  const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain,mi:[5,10,20].includes(+t.filters.mi)?+t.filters.mi:10}:{noFast:false,noChain:false,mi:10};
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl};}
+ const em=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,fr=(Array.isArray(t.friends)?t.friends:[]).filter(f=>f&&typeof f==="object"&&em.test(String(f.email||""))).slice(0,20).map(f=>({name:str(f.name).slice(0,24)||String(f.email).split("@")[0],email:String(f.email).toLowerCase().slice(0,254),partner:!!f.partner}));
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
@@ -764,7 +771,9 @@ function mo(o,it){
  if(o.f){if(o.f.includes(it.f))return o.fr&&!it.T.has(o.fr)?.5:1;let b=0;if(o.fp)for(const t in o.fp)if(it.T.has(t))b=Math.max(b,o.fp[t]);return b;}
  let P=0,g=0,n=0;for(const k in o.w){const w=o.w[k];if(w>0){if(o.any){P=Math.max(P,w);if(it.T.has(k))g=Math.max(g,w);}else{P+=w;if(it.T.has(k))g+=w;}}else if(it.T.has(k))n+=-w;}
  if(!P)return n?-Math.min(1,n/3):1;return Math.max(-1,Math.min(1,(g-n)/P));}
-let SURP=false,NOFILTER=false;
+let SURP=false,NOFILTER=false,GROUP=null;
+const HEAT5=["🥛 No heat at all","🌶️ Mild","🌶️🌶️ Medium","🌶️🌶️🌶️ Hot","🔥 Extra hot, bring it"];
+const VERYHOT=/ghost pepper|habanero|carolina reaper|\breaper\b|scorpion|nashville hot|extra hot|xxx|inferno|atomic|blazin|diablo|vindaloo|phaal|thai hot|suicide|insane|fire (wings|chicken)/i;
 // Allergies: "list" = the dish says it (hidden); "risk" = it often has it (warned). Menus online don't list everything.
 const ALG=[
  {k:"peanut",l:"🥜 Peanuts",n:"peanut",list:/peanut|satay|goober/,risk:/pad thai|thai|kung pao|szechuan|sichuan|mole\b|chili crisp|egg roll|african|nutty|\bnuts?\b|trail mix|granola|candy bar|praline/},
@@ -797,6 +806,7 @@ function scoreItem(it){
  const kd=r.kind,hm=goHome(),ss=snackSrc();
  if(kd==="home"?!hm:hm)ex=true;
  if(kd==="store"){if(!(mq===3&&ss!=="rest"))ex=true;}else if(mq===3&&ss==="store")ex=true;
+ if(GROUP&&kd)ex=true;
  const hard=x=>{
   if(x.fam&&(x.fam.includes(it.f)||(x.tag||[]).some(t=>it.T.has(t))))ex=true;
   if(x.ban&&x.ban.some(t=>it.T.has(t)))ex=true;
@@ -829,7 +839,8 @@ function scoreItem(it){
  const my=myRating(it.key);if(my===1)ex=true;const tb=tasteBoost(it.T,it.f),cm=commOf(it.key);
  const fit=den?num/den:.5;
  const q=clamp(rq*.02,-.06,.06)+clamp(tb*.015,-.08,.08)+(my?(my-3)*.04:0)+(cm?clamp((cm.bayes-3.6)*.03,-.05,.05):0)-(rec?.04:0);
- if(!st.open)ex=true;let sc=fit+adj+q;{const hh=CURI===1?(partner()||{}).heat:(MEM.taste.me||{}).heat;if(hh===2&&it.T.has("spicy"))sc+=.04;}if(SURP)sc+=Math.random()*.25;
+ if(!st.open)ex=true;let sc=fit+adj+q;{const P=CURI===1?(partner()||{}):(MEM.taste.me||{}),h5=[0,1,2,3,4].includes(P.heat5)?P.heat5:[0,2,3][[0,1,2].includes(P.heat)?P.heat:1],sp=it.T.has("spicy"),vh=VERYHOT.test(it.hay);
+  if(h5===1){if(vh)ex=true;else if(sp)sc-=.08;}else if(h5===2){if(vh)sc-=.05;}else if(h5===3){if(sp)sc+=.04;}else if(h5===4){if(sp)sc+=.08;if(vh)sc+=.06;}}if(SURP)sc+=Math.random()*.25;
  let pct=den?27+68*fit:64;pct+=q*50+Math.min(0,adj)*40;if(!st.open)pct-=15;
  pct=Math.round(Math.max(35,Math.min(99,pct)));
  return {it,s:sc,fit,pct,ex,st,warn:[...new Set(warn)],hit,tb,my,cm,rq};}
@@ -869,7 +880,7 @@ function info(q,top,wt){const os=q.o.filter(o=>!o.ns&&!o.nei&&(o.f||Object.keys(
 function confPct(rk){const P=post(rk,.22);if(!P.N.length)return 0;const a=P.N[0];let m=0;P.N.forEach((x,i)=>{if(simIt(x.it,a.it)>=.85)m+=P.w[i];});return Math.round(Math.min(.99,m)*100);}
 function bestOf(ids,top,wt){let best=null,bi=-1;for(const id of ids){const v=info(Q[id],top,wt);if(v>bi){bi=v;best=id;}}return [best,bi];}
 function flowFor(){const m=pick("meal");return FLOWS[m>=0&&m<6?m:1];}
-function skipped(id){return !!(Q[id].skip&&Q[id].skip());}
+function skipped(id){if(GROUP&&id==="go")return true;return !!(Q[id].skip&&Q[id].skip());}
 function contenders(rk){if(!rk.length)return [];const t=rk[0].s;return rk.filter(x=>x.s>=t-TUNE.win).slice(0,16);}
 function vagueKind(){const k=ANS.kind;return !!(k&&k.every(i=>Q.kind.o[i].ns));}
 function poolNext(){const fl=flowFor(),done=fl.pool.filter(asked).length,vg=vagueKind(),mx=fl.max+(vg?2:0),mn=fl.min+(vg?1:0);if(done>=mx)return null;
@@ -940,8 +951,8 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const nr=MEM.taste.rated.length;
  app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.","","wave")+
  '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
- '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button><button class="btn ghost" type="button" id="coffee">☕ Just coffee</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
- '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':'')+'</div>'+
+ '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg seg3" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 '+esc(myPerson()?myPerson().name:"My person")+'</button><button type="button" class="segb" data-who="group" aria-pressed="'+(who()==="group")+'">👥 Friends</button></div><button class="btn" type="submit">'+(who()==="solo"?"Read my mind":"Read our minds")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button><button class="btn ghost" type="button" id="coffee">☕ Just coffee</button>'+'</form><div id="ginv"></div>'+
+ '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':(LS.get("cravings-near")?'<button class="pill" type="button" data-near="1" data-loc="'+esc(LS.get("cravings-near"))+'">'+esc(LS.get("cravings-near"))+'?</button>':''))+'</div>'+
  '<div class="farrow"><span class="farl">How far?</span><div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div></div>'+
  '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
  (msg||'')+
@@ -949,7 +960,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  '<form class="field" id="srchf"><input id="srch" maxlength="60" autocomplete="off" placeholder="e.g. tacos, wings, shrimp" aria-label="Food to search"><button class="btn red" type="submit">Find the best</button></form>'+
  '<div class="pills">'+QUICK.map(q=>'<button class="pill" type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
  '<div class="row"><button class="pill" id="rated" type="button">Rate a dish you\'ve tried</button><button class="pill" id="prof" type="button">Your taste profile'+(nr?' · '+nr+' rated':'')+'</button></div>'+
- '<p class="status" id="lstat"></p><p class="note">How it works: a few gut questions and dish picks (about a minute), then I reveal your craving from every restaurant and coffee shop near you. Flip to “Me + my person” and you both answer, then I find one spot with a dish for each of you.</p>'+CRV.homeExtras()+'</div>';
+ '<p class="status" id="lstat"></p><p class="note">How it works: a few gut questions and dish picks (about a minute), then I reveal your craving from every restaurant and coffee shop near you. Pick “My person” or “Friends” (up to 5 of you): everyone answers on their own phone, then I find one spot with a great dish for each of you.</p>'+CRV.homeExtras()+'</div>';
  updateStatus();
  document.getElementById("locf").addEventListener("submit",e=>{e.preventDefault();setLoc(document.getElementById("loc").value);});
  const locOr=()=>{const v=document.getElementById("loc").value.trim();if(v)return v;if(CRV.area||CRV.lastArea)return CRV.area?" ":CRV.lastArea.label==="you"?"__me":CRV.lastArea.label;const li=document.getElementById("loc");li.focus();li.placeholder="Add your city or ZIP first";return "";};
@@ -958,25 +969,24 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  document.getElementById("prof").addEventListener("click",renderProfile);
  document.getElementById("rated").addEventListener("click",renderRatePick);
  document.getElementById("surp").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,surprise);});
- document.getElementById("coffee").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,who()==="duo"?()=>startDuo(5):startCoffee);});
- app.querySelectorAll(".segb[data-who]").forEach(b=>b.addEventListener("click",()=>{const w=b.dataset.who;store.set("craving-who",w);if(w==="duo"&&!partner()){renderFoodSetup(1,()=>renderLocation());return;}renderLocation();}));
- const ep=document.getElementById("edpa");if(ep)ep.addEventListener("click",()=>renderFoodSetup(1,()=>renderLocation()));
+ document.getElementById("coffee").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,who()==="solo"?startCoffee:()=>groupSetup(who(),5));});
+ app.querySelectorAll(".segb[data-who]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-who",b.dataset.who);renderLocation();}));
  const sk=document.getElementById("skipp");if(sk)sk.addEventListener("click",()=>{MEM.taste.pending=null;saveTaste();renderLocation();});
  app.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>setLoc(b.dataset.loc)));
  const ud=document.getElementById("useDunn");if(ud)ud.addEventListener("click",()=>setLoc("Dunn, NC"));
  const ga=document.getElementById("goAnyway");if(ga)ga.addEventListener("click",startQuiz);}
-function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.pendingFn||(who()==="duo"?startDuo:startQuiz);if(!v){if(CRV.area&&CRV.area.mi!==CRV.mi()){CRV.pendingFn=null;CRV.goTo(CRV.area.label==="you"?"__me":CRV.area.label,fn);return;}if(CRV.area){CRV.pendingFn=null;fn();}else renderLocation('<p class="status">Type your town, or tap Use my location.</p>');return;}CRV.pendingFn=null;CRV.goTo(v,fn);}
+function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.pendingFn||(who()==="solo"?startQuiz:()=>groupSetup(who()));if(!v){if(CRV.area&&CRV.area.mi!==CRV.mi()){CRV.pendingFn=null;CRV.goTo(CRV.area.label==="you"?"__me":CRV.area.label,fn);return;}if(CRV.area){CRV.pendingFn=null;fn();}else renderLocation('<p class="status">Type your town, or tap Use my location.</p>');return;}CRV.pendingFn=null;CRV.goTo(v,fn);}
 let NOGO=false;
 function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]).map(l=>Q.dislike.o.findIndex(o=>o.l===l)).filter(i=>i>=0);
  const me=MEM.taste.me,sp=Q.dislike.o.findIndex(o=>o.l==="Spicy food");if(me&&me.heat===0&&sp>=0&&!idx.includes(sp)){idx.push(sp);const ni=idx.findIndex(i=>Q.dislike.o[i].ns);if(ni>=0)idx.splice(ni,1);}if(idx.length||ng.txt){ANS.dislike=idx;TXT.dislike=ng.txt||"";NOGO=true;}}
 function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(l=>l!=="I'm not sure");const txt=String(TXT.dislike||"").slice(0,80);if(!sel.length&&!txt)return;const old=MEM.taste.nogo||{};MEM.taste.nogo={sel,txt,al:old.al||[],atxt:old.atxt||""};saveTaste();}
 function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);const al=((ng.al||[]).filter(k=>ALGBY[k]).map(k=>ALGBY[k].n)).concat(ng.atxt?[ng.atxt]:[]);if(al.length)a.push("allergies: "+al.join(", "));return a.join(", ");}
-function resetGame(){NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
+function resetGame(){GROUP=null;CRV.miOverride=0;NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
 function startCoffee(){if(!MEM.ready){whenReady(startCoffee);return;}if(CRV.blockStart(startCoffee))return;if(!profileSet()){renderFoodSetup(0,startCoffee);return;}
  resetGame();ANS.meal=[5];QUIP="Coffee run! Quick ones, I promise.";advance();}
 function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
-function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
+function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}GROUP=null;CRV.miOverride=0;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
 
 /* ---------- questions ---------- */
 const MQ=["Hmm… I'm getting a signal…","Don't tell me… let me guess.","Interesting…","It's getting clearer…","Ooh, that narrows it down.","I can almost taste it…"];
@@ -1051,7 +1061,7 @@ function renderDuel(){document.onkeydown=null;SCREEN="quiz";const ids=duelOpts()
  document.getElementById("dnone").addEventListener("click",()=>pickIt(-1));
  const bk=document.getElementById("back");if(bk)bk.addEventListener("click",goBack);
  document.onkeydown=e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase(),ix=/^[1-4]$/.test(k)?+k-1:/^[a-d]$/.test(k)?k.charCodeAt(0)-97:-1;if(ix>=0&&ix<os.length){e.preventDefault();app.querySelectorAll(".dcard")[ix].click();}};}
-function finish(){if(COUPLE){duoFinish();return;}if(MODE==="dunn"||goHome()||snackSrc()==="store")showThinking();else if(liveOK())liveSearch();else renderNoLive();}
+function finish(){if(GROUP){groupSubmit();return;}if(COUPLE){duoFinish();return;}if(MODE==="dunn"||goHome()||snackSrc()==="store")showThinking();else if(liveOK())liveSearch();else renderNoLive();}
 
 /* ---------- built-in Dunn results ---------- */
 async function showThinking(){RES="dunn";if(!(await CRV.hydrateSolo()))return;showResults();}
@@ -1096,7 +1106,7 @@ function keepGuessing(){const w=CARDS[0];if(!w||!w.src)return;const id=w.src.it.
  const fl=flowFor(),inf=fl.pool.filter(x=>asked(x)&&!ANS[x].every(i=>Q[x].o[i].ns)).length+DUELS.length;EXTRA+=3;MINX=inf+2;QUIP="Hmm, not that. Let me dig deeper…";
  const n=nextQ();if(n==="duel")renderDuel();else if(n)renderQ(n);else finish();}
 function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const isP=w===1,pa=partner(),src=isP?(pa||{}):(MEM.taste.me||{}),ng=isP?(pa&&pa.nogo):MEM.taste.nogo;
- const sel=new Set((ng&&ng.sel)||[]);let heat=[0,1,2].includes(src.heat)?src.heat:1;const opts=Q.dislike.o.filter(o=>o.l!=="I'm not sure");const alg=new Set((ng&&ng.al)||[]);
+ const sel=new Set((ng&&ng.sel)||[]);let heat=[0,1,2,3,4].includes(src.heat5)?src.heat5:[0,2,3][[0,1,2].includes(src.heat)?src.heat:1];const opts=Q.dislike.o.filter(o=>o.l!=="I'm not sure");const alg=new Set((ng&&ng.al)||[]);
  app.innerHTML='<div class="print">'+host(isP?"Set up your person's food profile once. I'll remember it.":"One-time setup: tell me what you never eat, and I'll never suggest it.")+
  '<p class="qt">'+(isP?"Your person's food profile":"Your food profile")+'</p><p class="hint">'+(isP?"Answer these with them. It's saved, so you only do this once.":"Saved to your profile, so you only do this once. Change it anytime.")+'</p>'+
  '<label class="tl" for="fpn">'+(isP?"Their name":"Your name (shows when you pick together)")+'</label><input class="tin" id="fpn" maxlength="20" autocomplete="off" placeholder="'+(isP?"Their name":"Your name")+'" value="'+esc(isP?((pa&&pa.name)||""):((MEM.taste.me&&MEM.taste.me.name)||""))+'">'+
@@ -1105,7 +1115,7 @@ function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const is
  '<p class="sh">'+(isP?"Their allergies":"Allergies")+'</p><p class="hint">I hide dishes whose menu lists it and flag ones that often have it. Menus online don’t list everything, so always tell the restaurant.</p>'+
  '<div class="opts grid" id="fpa">'+ALG.map(a=>'<button type="button" class="opt" data-a="'+a.k+'" aria-pressed="'+alg.has(a.k)+'">'+esc(a.l)+'</button>').join('')+'</div>'+
  '<label class="tl" for="fpat">Another allergy? (optional)</label><input class="tin" id="fpat" maxlength="60" autocomplete="off" placeholder="e.g. coconut, mustard" value="'+esc((ng&&ng.atxt)||"")+'">'+
- '<p class="sh">Heat level</p><div class="opts" id="fph">'+["🥛 Mild only, no spicy food","🌶️ Some heat is fine","🔥 Love it hot"].map((l,i)=>'<button type="button" class="opt" data-h="'+i+'" aria-pressed="'+(heat===i)+'">'+esc(l)+'</button>').join('')+'</div>'+
+ '<p class="sh">Heat level</p><div class="opts" id="fph">'+HEAT5.map((l,i)=>'<button type="button" class="opt" data-h="'+i+'" aria-pressed="'+(heat===i)+'">'+esc(l)+'</button>').join('')+'</div>'+
  '<label class="toggle"><input type="checkbox" id="fpc"'+(src.cycle?' checked':'')+'><span><b>Ask about period cravings</b><br><span class="note">Optional. Adds a choice to the body check; the answer is only used for that game.</span></span></label>'+
  '<div class="row"><button class="btn" id="fps" type="button">Save</button><button class="btn ghost" id="fpx" type="button">Cancel</button>'+(isP&&pa?'<button class="link" id="fpd" type="button">Remove this profile</button>':'')+'</div></div>';
  const draw=()=>{app.querySelectorAll("#fpo .opt").forEach(b=>b.setAttribute("aria-pressed",sel.has(b.dataset.l)?"true":"false"));app.querySelectorAll("#fph .opt").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===heat?"true":"false"));};
@@ -1115,12 +1125,137 @@ function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const is
  app.querySelectorAll("#fpa .opt").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.a;if(alg.has(k))alg.delete(k);else alg.add(k);b.setAttribute("aria-pressed",alg.has(k));}));
  document.getElementById("fps").addEventListener("click",()=>{const name=document.getElementById("fpn").value.trim().slice(0,20),txt=document.getElementById("fpt").value.trim().slice(0,80),cyc=document.getElementById("fpc").checked;
   const list=[...sel];if(!list.length&&!txt&&nsL)list.push(nsL);const atxt=document.getElementById("fpat").value.trim().slice(0,60),nogo={sel:list,txt,al:ALG.map(a=>a.k).filter(k=>alg.has(k)),atxt};
-  if(isP){MEM.taste.partner=Object.assign(pa||{tags:{},dish:{}},{name:name||"Partner",nogo,heat,cycle:cyc});store.set("craving-who","duo");toast("Saved "+(name||"your person")+"'s food profile.");}
-  else{MEM.taste.nogo=nogo;MEM.taste.me={set:true,heat,cycle:cyc,name};NOGO=false;toast("Saved. I'll never suggest those.");}
+  if(isP){MEM.taste.partner=Object.assign(pa||{tags:{},dish:{}},{name:name||"Partner",nogo,heat5:heat,heat:heat===0?0:heat>=3?2:1,cycle:cyc});store.set("craving-who","duo");toast("Saved "+(name||"your person")+"'s food profile.");}
+  else{MEM.taste.nogo=nogo;MEM.taste.me={set:true,heat5:heat,heat:heat===0?0:heat>=3?2:1,cycle:cyc,name};NOGO=false;toast("Saved. I'll never suggest those.");}
   saveTaste();(after||renderLocation)();});
  document.getElementById("fpx").addEventListener("click",()=>{if(isP&&!pa)store.set("craving-who","solo");if(after===renderProfile)renderProfile();else renderLocation();});
  const fd=document.getElementById("fpd");if(fd)fd.addEventListener("click",()=>{MEM.taste.partner=null;store.set("craving-who","solo");saveTaste();toast("Removed.");renderLocation();});}
-function startCouple(){startDuo();}
+
+/* ---------- group picks: up to 5 people, each on their own phone; one restaurant, a dish for each ----------
+   Everyone plays on their own phone. Only dish scores leave the phone (never answers, never-eats or allergies).
+   When everyone's done (or the host taps Pick now), one phone finds the spot where everyone has a great dish,
+   checks it's open, and posts the result for the whole group. It counts as one of the host's free picks. */
+const MEALS=["Breakfast","Lunch","Dinner","A snack","Dessert","Coffee"],EMAILRE=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+function friends(){return ((MEM.taste&&MEM.taste.friends)||[]).slice();}
+function myPerson(){return friends().find(f=>f.partner)||null;}
+function myName(){const n=(MEM.taste.me&&MEM.taste.me.name)||((CRV.user&&CRV.user.email)||"Me").split("@")[0].replace(/[._-]+/g," ").slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1);}
+function saveFriend(f,asPartner){const old=friends(),was=old.find(x=>x.email===f.email);let list=old.filter(x=>x.email!==f.email);if(asPartner)list=list.map(x=>Object.assign({},x,{partner:false}));
+ list.unshift({name:String(f.name||f.email.split("@")[0]).slice(0,24),email:f.email,partner:!!asPartner||!!(was&&was.partner)});MEM.taste.friends=list.slice(0,20);saveTaste();}
+const GRP={
+ poll:null,
+ api:(b)=>CRV.api("/api/group",{method:"POST",body:b}),
+ view:(id,t,sc)=>CRV.api("/api/group?id="+id+(t?"&t="+encodeURIComponent(t):"")+(sc?"&scores=1":"")),
+ link:(id,t)=>location.origin+"/?g="+id+"&t="+t,
+ active:()=>{try{const a=JSON.parse(LS.get("cravings-group")||"null");return a&&Date.now()<a.until?a:null;}catch(e){return null;}},
+ remember:(v,t)=>LS.set("cravings-group",JSON.stringify({id:v.id,t:t||"",until:v.expires+3*3600e3})),
+ stop(){clearInterval(GRP.poll);GRP.poll=null;},
+ async home(){const box=document.getElementById("ginv");if(!box||CRV.mode==="demo"||!CRV.user)return;
+  const j=LS.get("cravings-join");if(j){LS.set("cravings-join","");try{const o=JSON.parse(j);if(o&&o.id){GRP.open(o.id,o.t);return;}}catch(e){}}
+  const r=await CRV.api("/api/group?mine=1");if(!document.getElementById("ginv"))return;
+  const inv=r.ok?r.j.invites:[],act=GRP.active();let h="";
+  for(const v of inv)h+='<div class="gcard"><b>🍽️ '+esc(v.from)+' wants to pick '+esc((MEALS[v.meal]||"food").toLowerCase())+' together</b><span>Near '+esc(v.label)+' · answer on your phone, I’ll find a spot with a dish for each of you.</span><button class="btn" type="button" data-gopen="'+esc(v.id)+'">'+(v.joined?"Keep going":"Answer now")+'</button></div>';
+  if(act&&!inv.some(v=>v.id===act.id))h+='<div class="gcard"><b>👥 Your group pick</b><span>See who’s done, or the pick if it’s ready.</span><button class="btn ghost" type="button" data-gopen="'+esc(act.id)+'" data-gt="'+esc(act.t||"")+'">Open</button></div>';
+  box.innerHTML=h;box.querySelectorAll("[data-gopen]").forEach(b=>b.addEventListener("click",()=>GRP.open(b.dataset.gopen,b.dataset.gt||"")));},
+ // open an invite or link: join, then play, wait, or see the pick
+ async open(id,t){GRP.stop();waitScreen("Opening your group pick…","");
+  let r=await GRP.view(id,t);if(!r.ok){renderLocation('<p class="status">'+esc(r.j.error||"That group pick isn’t available.")+'</p>');return;}
+  let v=r.j;if(v.result){GRP.result(v);return;}
+  if(!v.member){if(!v.open){renderLocation('<p class="status">That group pick already closed.</p>');return;}
+   const jr=await GRP.api({action:"join",id,t,name:myName()});if(!jr.ok){renderLocation('<p class="status">'+esc(jr.j.error||"Couldn’t join.")+'</p>');return;}
+   r=await GRP.view(id,t);if(!r.ok){renderLocation();return;}v=r.j;if(v.hostEmail&&v.hostEmail!==((CRV.user&&CRV.user.email)||"").toLowerCase())saveFriend({name:v.hostName,email:v.hostEmail},v.kind==="duo"&&!myPerson());}
+  GRP.remember(v,t||v.token);
+  const me=v.people.find(p=>p.you);if(me&&me.done){GRP.wait(v);return;}
+  GRP.play(v);},
+ async play(v){if(!MEM.ready){whenReady(()=>GRP.play(v));return;}if(!profileSet()){renderFoodSetup(0,()=>GRP.play(v));return;}
+  const a=v.area;CRV.miOverride=a.mi;
+  const same=CRV.area&&CRV.area.mi===a.mi&&miles(CRV.area.lat,CRV.area.lng,a.lat,a.lng)<0.6&&Date.now()-CRV.area.at<20*60e3;
+  if(!same&&!(await CRV.loadArea({lat:a.lat,lng:a.lng,label:a.label})))return;
+  resetGame();GROUP={id:v.id,kind:v.kind,meal:v.meal,area:a,isHost:v.isHost,hostName:v.hostName};CRV.miOverride=a.mi;CRV.newGame();
+  ANS.meal=[v.meal];QUIP=v.isHost?"Invites sent! Your turn first.":v.hostName+" wants to eat with you. Quick questions!";advance();},
+ async submit(){const rk=rankSolo().filter(x=>!R[x.it.r].kind).slice(0,250);
+  const items=rk.map(x=>[x.it.key,x.it.r,x.it.n,Math.round(x.s*1000)/1000,x.pct]);
+  waitScreen("Saving your answers…","");const r=await GRP.api({action:"answers",id:GROUP.id,items});
+  if(!r.ok){toast(r.j.error||"Couldn’t save. Try again.");return;}
+  const vr=await GRP.view(GROUP.id);if(vr.ok)GRP.wait(vr.j);else renderLocation();},
+ wait(v){GRP.stop();SCREEN="gwait";document.onkeydown=null;
+  const draw=v=>{const done=v.people.filter(p=>p.done).length,all=v.people.length,t=GRP.active();
+   app.innerHTML='<div class="print">'+host(done>=all?"Everyone’s in! Finding your spot…":"Waiting on your crew… I’ll find the spot as soon as everyone’s done.","","idle")+
+   '<p class="qt">'+(v.kind==="duo"?"Picking together":"Group pick")+' · '+esc((MEALS[v.meal]||"").toLowerCase())+'</p>'+
+   '<ul class="gpeople">'+v.people.map(p=>'<li class="'+(p.done?"ok":"")+'"><span>'+(p.done?"✅":p.joined?"🍽️":"✉️")+'</span><b>'+esc(p.you?"You":p.name)+'</b><em>'+(p.done?"done":p.joined?"answering…":"invited")+'</em></li>').join('')+'</ul>'+
+   (v.isHost&&t&&t.t?'<p class="note">Not on Cravings yet? Text them the invite link. They sign up with the email you added (or any email with this link).</p><div class="row"><button class="btn ghost" id="gshare" type="button">📲 Share invite link</button></div>':'')+
+   '<div class="row">'+(v.isHost?'<button class="btn" id="gnow" type="button"'+(done<2?' disabled':'')+'>Pick now with who’s done</button>':'')+'<button class="btn ghost" id="ghome" type="button">Home</button></div>'+
+   '<p class="note sm2">This invite lasts 2 hours. You can close the app; the pick will be waiting on your home screen.</p></div>';
+   const sh=document.getElementById("gshare");if(sh)sh.addEventListener("click",async()=>{const url=GRP.link(v.id,t.t),txt=myName()+" wants to pick "+(MEALS[v.meal]||"food").toLowerCase()+" with you on Cravings:";
+    try{if(navigator.share){await navigator.share({title:"Cravings",text:txt,url});return;}}catch(e){return;}try{await navigator.clipboard.writeText(txt+" "+url);toast("Link copied. Paste it in a text.");}catch(e){prompt("Copy this link:",url);}});
+   const gn=document.getElementById("gnow");if(gn)gn.addEventListener("click",()=>GRP.pick(v.id,true));
+   document.getElementById("ghome").addEventListener("click",()=>{GRP.stop();renderLocation();});};
+  draw(v);
+  const tick=async()=>{if(SCREEN!=="gwait"){GRP.stop();return;}const r=await GRP.view(v.id);if(!r.ok)return;const nv=r.j;
+   if(nv.result){GRP.stop();GRP.result(nv);return;}
+   if(nv.people.length>=2&&nv.people.every(p=>p.done)){GRP.stop();GRP.pick(v.id,false);return;}
+   if(SCREEN==="gwait")draw(nv);};
+  GRP.poll=setInterval(tick,4000);setTimeout(tick,600);},
+ // find the restaurant where everyone has a great dish, check it's open, post it for the group
+ async pick(id,force){GRP.stop();waitScreen("Finding the spot for everyone…","Checking hours too.");
+  const r=await GRP.view(id,"",true);if(!r.ok){toast(r.j.error||"Try again.");renderLocation();return;}const v=r.j;if(v.result){GRP.result(v);return;}
+  const L=(v.scores||[]).filter(p=>p.items&&p.items.length);if(L.length<2){toast("Need at least two people done.");GRP.wait(v);return;}
+  const a=v.area;CRV.miOverride=a.mi;GROUP=GROUP&&GROUP.id===id?GROUP:{id,kind:v.kind,meal:v.meal,area:a,isHost:v.isHost,hostName:v.hostName};
+  const same=CRV.area&&CRV.area.mi===a.mi&&miles(CRV.area.lat,CRV.area.lng,a.lat,a.lng)<0.6;
+  if(!same&&!(await CRV.loadArea({lat:a.lat,lng:a.lng,label:a.label})))return;
+  const by=L.map(p=>{const m=new Map();for(const [key,rid,name,s,pct] of p.items){const c=m.get(rid);if(!c||s>c.s)m.set(rid,{key,name,s,pct});}return m;});
+  const rids=[...new Set(by.flatMap(m=>[...m.keys()]))].filter(x=>R[x]&&!R[x].kind);
+  const ranked=rids.map(x=>{const ss=by.map(m=>m.has(x)?m.get(x).s:null).filter(z=>z!=null),n=ss.length,mean=ss.reduce((p,q)=>p+q,0)/Math.max(1,n);
+   return {r:x,n,sc:n*10+mean-.25*(n?Math.max(...ss)-Math.min(...ss):0)};}).sort((p,q)=>q.sc-p.sc);
+  if(!ranked.length){renderLocation('<p class="status">I couldn’t find one spot that works for everyone. Try a bigger “How far?”</p>');return;}
+  let open=[];for(let k=0;k<3&&open.length<3;k++){const ids=ranked.slice(k*6,k*6+6).map(x=>x.r);if(!ids.length)break;
+   const hr=await CRV.hydrate(ids);if(hr&&hr.error){if(hr.status===429){renderLocation('<p class="status">'+esc(v.hostName)+' is out of free picks today, so I can’t check hours. Try again tomorrow.</p>');return;}break;}
+   NOW=new Date();open=ranked.filter(x=>R[x.r].hyd&&openStatus(R[x.r]).open).slice(0,3);}
+  const win=open[0]||null;if(!win){renderLocation('<p class="status">The spots that fit everyone are closed right now. Try again later or pick a bigger “How far?”</p>');return;}
+  const rr=R[win.r],res={rid:win.r,rest:rr.gn||rr.n,addr:rr.a||"",status:openStatus(rr).txt||"",
+   dishes:L.map((p,i)=>{const d=by[i].get(win.r);return d?{who:p.name,key:d.key,name:d.name,pct:d.pct}:{who:p.name,key:"",name:"Something that sounds good to you",pct:0};}),
+   alts:open.slice(1).map(x=>({rid:x.r,rest:R[x.r].gn||R[x.r].n}))};
+  const sr=await GRP.api({action:"result",id,result:res});const vr=await GRP.view(id);
+  if(vr.ok&&vr.j.result)GRP.result(vr.j);else if(sr.ok)GRP.result(Object.assign({},v,{result:sr.j}));else toast(sr.j.error||"Try again.");},
+ result(v){GRP.stop();SCREEN="results";document.onkeydown=null;const res=v.result,me=v.people.find(p=>p.you),myName0=me&&me.name;
+  const q=encodeURIComponent(res.rest+(res.addr?", "+res.addr:"")),mine=res.dishes.find(d=>(myName0&&d.who===myName0))||res.dishes[0];
+  if(mine&&mine.key&&!(MEM.taste.pending&&MEM.taste.pending.k===mine.key)){const m=META[mine.key]||{};MEM.taste.pending={k:mine.key,n:mine.name,rest:res.rest,tags:m.tags||[],f:m.f||"",loc:v.area.label,at:Date.now()};saveTaste();}
+  app.innerHTML='<div class="prize pop"><div class="ribbon">'+(v.kind==="duo"?"Where you two are eating":"Where your crew is eating")+'</div><p class="where">Near '+esc(v.area.label)+'</p>'+
+   '<div class="stage">'+RAYS+'<div class="plate"><svg aria-hidden="true"><use href="#i-pot"/></svg></div><div class="cheer" aria-hidden="true">'+mascot("h","cheer")+'</div></div>'+
+   '<p class="wn">'+esc(res.rest)+'</p>'+(res.status?'<p class="rest">'+esc(res.status)+(res.addr?' · '+esc(res.addr):'')+'</p>':'')+
+   '<ul class="gdish">'+res.dishes.map(d=>'<li class="'+(myName0&&d.who===myName0?"me":"")+'"><b>'+esc(myName0&&d.who===myName0?"You":d.who)+'</b><span>'+esc(d.name)+'</span>'+(d.pct?'<em>'+d.pct+'% match</em>':'')+'</li>').join('')+'</ul>'+
+   '<p class="note">We rate the dish, not the restaurant: after you eat, rate yours and Cravings learns.</p>'+
+   '<div class="row center"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination='+q+'&destination_place_id='+encodeURIComponent((R[res.rid]&&R[res.rid].pid)||res.rid)+'" target="_blank" rel="noopener">Directions</a><button class="btn ghost" id="ghome" type="button">Home</button></div>'+
+   (res.alts&&res.alts.length?'<p class="note">Also works for everyone: '+res.alts.map(x=>esc(x.rest)).join(" · ")+'</p>':'')+'</div>';
+  document.getElementById("ghome").addEventListener("click",()=>{LS.set("cravings-group","");renderLocation();});window.scrollTo({top:0});}
+};
+// "Me + my person" / "Me + friends": pick the meal and who's coming, send invites, then play your part
+function groupSetup(kind,meal){if(!MEM.ready){whenReady(()=>groupSetup(kind,meal));return;}if(CRV.blockStart(()=>groupSetup(kind,meal)))return;if(!profileSet()){renderFoodSetup(0,()=>groupSetup(kind,meal));return;}
+ SCREEN="home";document.onkeydown=null;const duo=kind==="duo",maxF=duo?1:4;let m=meal!=null?meal:mealGuess();const sel=new Set();const pp=myPerson();if(duo&&pp)sel.add(pp.email);let msg="";
+ const draw=()=>{const fr=friends();
+  app.innerHTML='<div class="print">'+host(duo?"Who’s your person? They answer on their own phone, and I find one spot with a dish for each of you.":"Who’s eating? Pick up to 4 friends. Everyone answers on their own phone.","","wave")+
+  '<p class="qt">'+(duo?"Pick together":"Group pick")+'</p>'+
+  '<p class="sh">What are we eating?</p><div class="pills" id="gmeal">'+MEALS.map((l,i)=>'<button type="button" class="pill tg" data-m="'+i+'" aria-pressed="'+(i===m)+'">'+esc(l)+'</button>').join('')+'</div>'+
+  (fr.length?'<p class="sh">'+(duo?"Your person":"Your friends ("+sel.size+" of 4)")+'</p><div class="pills" id="gfr">'+fr.map(f=>'<span class="fchip"><button type="button" class="pill tg" data-e="'+esc(f.email)+'" aria-pressed="'+sel.has(f.email)+'">'+(f.partner?"💞 ":"")+esc(f.name)+'</button><button type="button" class="fx" data-x="'+esc(f.email)+'" aria-label="Remove '+esc(f.name)+'">×</button></span>').join('')+'</div>':'')+
+  '<p class="sh">'+(duo?(pp?"Someone else?":"Add your person"):"Add a friend")+'</p><form class="field stack" id="gadd"><input class="tin" id="gname" maxlength="24" placeholder="Their name" autocomplete="off"><input class="tin" id="gmail" type="email" maxlength="120" placeholder="Their email (the one they use for Cravings)" autocomplete="off"><button class="btn ghost" type="submit">Add</button></form>'+
+  '<p class="note">They’ll see your invite on their Cravings home screen. You’ll also get a link to text anyone who isn’t on Cravings yet. Friends stay saved for next time.</p>'+
+  '<div class="row"><button class="btn" id="ggo" type="button">'+(duo?"Invite & start":"Send invites & start")+'</button><button class="btn ghost" id="gx" type="button">Cancel</button></div>'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+'</div>';
+  app.querySelectorAll("#gmeal [data-m]").forEach(b=>b.addEventListener("click",()=>{m=+b.dataset.m;draw();}));
+  app.querySelectorAll("#gfr [data-e]").forEach(b=>b.addEventListener("click",()=>{const e=b.dataset.e;msg="";if(sel.has(e))sel.delete(e);else{if(duo)sel.clear();if(sel.size>=maxF){msg="Up to 4 friends (5 people with you).";draw();return;}sel.add(e);}draw();}));
+  app.querySelectorAll("#gfr [data-x]").forEach(b=>b.addEventListener("click",()=>{const e=b.dataset.x;MEM.taste.friends=friends().filter(f=>f.email!==e);sel.delete(e);saveTaste();draw();}));
+  document.getElementById("gadd").addEventListener("submit",ev=>{ev.preventDefault();const name=document.getElementById("gname").value.trim().slice(0,24),email=document.getElementById("gmail").value.trim().toLowerCase();
+   if(!EMAILRE.test(email)){msg="Check their email address.";draw();return;}if(CRV.user&&email===String(CRV.user.email||"").toLowerCase()){msg="That’s your own email.";draw();return;}
+   saveFriend({name:name||email.split("@")[0],email},duo);if(duo)sel.clear();if(sel.size<maxF)sel.add(email);msg="";draw();});
+  document.getElementById("gx").addEventListener("click",()=>renderLocation());
+  document.getElementById("ggo").addEventListener("click",async()=>{if(!sel.size){msg=duo?"Add your person first.":"Pick or add at least one friend.";draw();return;}
+   const b=document.getElementById("ggo");b.disabled=true;b.textContent="Sending…";const a=CRV.area;
+   const r=await GRP.api({action:"create",kind,meal:m,name:myName(),area:{lat:a.lat,lng:a.lng,mi:a.mi||CRV.mi(),label:a.label==="you"?myName():a.label},invites:friends().filter(f=>sel.has(f.email)).map(f=>({email:f.email,name:f.name}))});
+   if(!r.ok){msg=r.j.error||"Couldn’t send invites. Try again.";draw();return;}
+   const v=await GRP.view(r.j.id);if(!v.ok){msg="Couldn’t open the group. Try again.";draw();return;}
+   GRP.remember(v.j,r.j.token);GRP.play(v.j);});};
+ draw();}
+function groupSubmit(){GRP.submit();}
+
+function startCouple(){groupSetup("duo");}
 function startDuo(meal){const again=meal===5?()=>startDuo(5):startDuo;if(!MEM.ready){whenReady(again);return;}if(CRV.blockStart(again))return;const pa=partner();if(!pa){renderFoodSetup(1,again);return;}if(!profileSet()){renderFoodSetup(0,again);return;}
  resetGame();SURP=false;EXTRA=0;MINX=0;COUPLE=null;
  const nsI=Q.dislike.o.findIndex(o=>o.ns),spI=Q.dislike.o.findIndex(o=>o.l==="Spicy food");
@@ -1446,6 +1581,7 @@ CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
 
 CRV.boot=async function(){
  try{const a=JSON.parse(LS.get("cravings-area")||"null");if(a&&a.label&&Number.isFinite(a.lat))CRV.lastArea=a;}catch(e){}
+ if(!CRV.lastArea&&!window.CRAVINGS_DEMO&&!LS.get("cravings-warm")){LS.set("cravings-warm","1");fetch("/api/warm").then(r=>r.json()).then(j=>{if(j&&j.ok&&j.label){LS.set("cravings-near",j.label);if(SCREEN==="home"&&document.getElementById("locf")&&!document.querySelector("[data-near]"))renderLocation();}}).catch(()=>{});}
  if(window.CRAVINGS_DEMO){CRV.mode="demo";CRV.demo=window.CRAVINGS_DEMO;CRV.cfg={free:5,demo:true};CRV.user=LS.get("cravings-demo-user")?{email:LS.get("cravings-demo-user")}:null;CRV.remaining=CRV.demoLeft();if(CRV.user&&CRV.lastArea)CRV.warm();return;}
  try{const r=await fetch("/api/config");CRV.cfg=await r.json();}catch(e){CRV.cfg=null;}
  if(!CRV.cfg||!("free" in CRV.cfg)){app.innerHTML='<div class="print"><p class="qt">Cravings can’t reach its kitchen right now.</p><p class="note">Check your connection and try again in a minute.</p></div>';throw new Error("no server");}
@@ -1455,6 +1591,7 @@ CRV.boot=async function(){
  if(CRV.user&&CRV.lastArea)CRV.warm();
 };
 CRV.readSession=function(){
+ {const q0=new URLSearchParams(location.search);if(/^[a-z0-9]{16}$/.test(q0.get("g")||"")){LS.set("cravings-join",JSON.stringify({id:q0.get("g"),t:(q0.get("t")||"").slice(0,64)}));history.replaceState(null,"",location.pathname);}}
  const h=new URLSearchParams(location.hash.slice(1));
  if(h.get("type")==="recovery")CRV.recovery=true;
  if(h.get("access_token")){CRV.saveSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token")||"",expires_at:Math.floor(Date.now()/1000)+(+h.get("expires_in")||3600)});history.replaceState(null,"",location.pathname+location.search);}
@@ -1531,7 +1668,7 @@ CRV.signInScreen=function(msg,mode){document.onkeydown=null;SCREEN="signin";cons
   if(CRV.mode==="demo"){LS.set("cravings-demo-user",em||"preview");location.reload();return;}
   if(CRV.cfg.mock){if(mode==="forgot"){CRV.signInScreen("If that email has an account, we sent a reset link.","in");return;}
    if(mode==="newpw"){CRV.recovery=false;CRV.signMode="in";renderLocation();return;}
-   CRV.saveSession({access_token:"test-"+fakeUid(em.toLowerCase()),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
+   CRV.saveSession({access_token:"test-"+fakeUid(em.toLowerCase())+"."+btoa(em.toLowerCase()).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),refresh_token:"",expires_at:Math.floor(Date.now()/1000)+86400*30});location.reload();return;}
   const b=e.target.querySelector("button");b.disabled=true;b.textContent=mode==="forgot"?"Sending…":"One moment…";
   try{
    if(mode==="in"){const r=await CRV.authCall("token?grant_type=password",{email:em,password:pw});
@@ -1569,7 +1706,7 @@ CRV.installBridge=function(){
 /* ---------- areas: everything nearby ---------- */
 CRV.warm=async function(){const a=CRV.lastArea;if(a.label==="you")LOC="near you";const r=await CRV.nearby(a,true);if(r&&!r.error&&r.status==="ready"&&!CRV.area){CRV.apply(r,a);LOC=a.label==="you"?"near you":a.label;MODE="dunn";}};
 CRV.newGame=()=>{CRV.game=Math.random().toString(36).slice(2,12);};
-CRV.mi=()=>{const m=+((MEM.taste&&MEM.taste.filters&&MEM.taste.filters.mi)||10);return [5,10,20].includes(m)?m:10;};
+CRV.mi=()=>{if(CRV.miOverride)return CRV.miOverride;const m=+((MEM.taste&&MEM.taste.filters&&MEM.taste.filters.mi)||10);return [5,10,20].includes(m)?m:10;};
 CRV.geocode=async function(v){
  if(CRV.lastArea&&v.toLowerCase()===CRV.lastArea.label.toLowerCase())return CRV.lastArea;
  if(CRV.mode==="demo")return CRV.demoArea(v);
@@ -1626,7 +1763,7 @@ CRV.limitScreen=function(msg){document.onkeydown=null;SCREEN="limit";
 /* ---------- live details for the final picks ---------- */
 CRV.details=async function(ids){
  if(CRV.mode==="demo")return CRV.demoDetails(ids);
- const r=await CRV.api("/api/details",{method:"POST",body:{ids,game:CRV.game}});
+ const r=await CRV.api("/api/details",{method:"POST",body:GROUP?{ids,group:GROUP.id}:{ids,game:CRV.game}});
  if(!r.ok)return {error:r.j.error||"Couldn’t check hours right now.",status:r.status};
  CRV.remaining=r.j.remaining;return r.j;};
 CRV.hydrate=async function(ids){
@@ -1663,6 +1800,7 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){
+ GRP.home();
  const flip=key=>{const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
  document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f.mi=m;MEM.taste.filters=f;saveTaste();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. The sweet spot.");}));
  const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));

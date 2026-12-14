@@ -24,6 +24,9 @@ await t("the food profile has an Allergies section; picks are saved and come bac
   await pg.click("#prof"); await pg.waitForSelector("#fpme"); await pg.click("#fpme"); await pg.waitForSelector("#fpa");
   const labels = await pg.$$eval("#fpa .opt", b => b.map(x => x.textContent));
   assert.equal(labels.length, 9, labels.join(", "));
+  const heats = await pg.$$eval("#fph .opt", b => b.map(x => x.textContent));
+  assert.equal(heats.length, 5, heats.join(" | ")); assert.match(heats[0], /No heat/); assert.match(heats[4], /Extra hot/);
+  await pg.click('#fph [data-h="4"]');
   await pg.click('#fpa [data-a="peanut"]'); await pg.click('#fpa [data-a="shellfish"]'); await pg.fill("#fpat", "coconut");
   await pg.screenshot({ path: "/home/claude/cravings/tests/shot_allergies.png", fullPage: true });
   await pg.click("#fps"); await pg.waitForTimeout(1000);
@@ -33,6 +36,7 @@ await t("the food profile has an Allergies section; picks are saved and come bac
   assert.equal(await pg.getAttribute('#fpa [data-a="shellfish"]', "aria-pressed"), "true");
   assert.equal(await pg.getAttribute('#fpa [data-a="dairy"]', "aria-pressed"), "false");
   assert.equal(await pg.inputValue("#fpat"), "coconut");
+  assert.equal(await pg.getAttribute('#fph [data-h="4"]', "aria-pressed"), "true", "Extra hot is remembered");
   await pg.click("#fpx");
 });
 await t("dishes that list a peanut are hidden; everyday ones get a reminder", async () => {
