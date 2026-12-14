@@ -135,6 +135,9 @@ details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5p
 .fchip{display:inline-flex;align-items:center}.fchip .fx{border:0;background:none;color:var(--mute);font-size:18px;padding:0 6px;cursor:pointer}
 .gpeople{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.gpeople li{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)}.gpeople li.ok{background:var(--sage-t)}.gpeople em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
 .gdish{list-style:none;padding:0;margin:14px auto;max-width:420px;display:grid;gap:8px;text-align:left}.gdish li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:10px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)}.gdish li.me{border-color:var(--clay);background:var(--clay-t)}.gdish em{font-style:normal;font-size:13px;color:var(--sage)}
+.says{margin:14px 0;padding:14px 16px;border-radius:18px;background:var(--soft);text-align:left}.says>b{display:block;margin-bottom:6px}
+.says blockquote{margin:8px 0;font-family:Fraunces,Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;line-height:1.35;color:var(--ink)}.says cite{display:block;margin-top:3px;font-family:inherit;font-style:normal;font-size:13px;color:var(--mute)}.says cite a{color:var(--sage)}
+.says .sayp{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .farrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:12px}.farl{flex:none;font-size:14px;font-weight:600;color:var(--mute)}.seg.far{flex:1 1 auto;max-width:300px;width:auto;margin:0}
 @media (prefers-reduced-motion:reduce){.dwait{animation:none}.wbar span{transition:none}}
 .orbwait{width:96px;height:96px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 45%,var(--sage) 100%);box-shadow:0 0 0 10px var(--sage-t),0 0 60px rgba(242,107,91,.35);animation:breathe 1.3s ease-in-out infinite}
@@ -772,6 +775,17 @@ function mo(o,it){
  let P=0,g=0,n=0;for(const k in o.w){const w=o.w[k];if(w>0){if(o.any){P=Math.max(P,w);if(it.T.has(k))g=Math.max(g,w);}else{P+=w;if(it.T.has(k))g+=w;}}else if(it.T.has(k))n+=-w;}
  if(!P)return n?-Math.min(1,n/3):1;return Math.max(-1,Math.min(1,(g-n)/P));}
 let SURP=false,NOFILTER=false,GROUP=null;
+const QSTOP=new Set(["the","and","with","our","house","special","plate","platter","combo","basket","meal","order","side","large","small","regular","famous","original","classic","homemade","fresh","style","served","your","choice"]),
+ QGENERIC=new Set(["chicken","beef","pork","shrimp","fish","steak","salad","soup","sandwich","bowl","rice","fries","sauce","cheese","pizza","burger","coffee","drink","dessert"]);
+function dishQuotes(name,revs){if(!revs||!revs.length)return [];const full=String(name).toLowerCase().replace(/[^a-z0-9' &-]+/g," ").trim();
+ const ws=full.split(/[\s&-]+/).filter(w=>w.length>=4&&!QSTOP.has(w)),head=ws[ws.length-1]||"",out=[];if(!full)return out;
+ const headRe=head&&!QGENERIC.has(head)?new RegExp("\\b"+head.replace(/s$/,"").replace(/[^a-z0-9']/g,"")+"s?\\b"):null;
+ for(const r of revs){const sents=String(r.t).replace(/\s+/g," ").split(/(?<=[.!?])\s+/);
+  const hit=sents.find(x=>{const l=x.toLowerCase();return l.includes(full)||(ws.length>1&&ws.filter(w=>l.includes(w)).length>=2)||(headRe&&headRe.test(l));});
+  if(hit){out.push({q:hit.length>180?hit.slice(0,177).replace(/\s+\S*$/,"")+"…":hit,a:r.a,u:r.u,s:r.s,w:r.w});if(out.length>=2)break;}}
+ return out;}
+function quotesHtml(c){const q=c.quotes||[];const pl=c.key&&commOf(c.key)?playersText(c.key):"";if(!q.length&&!pl)return "";
+ return '<div class="says"><b>What people say about it</b>'+q.map(x=>'<blockquote>“'+esc(x.q)+'”<cite>'+(x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.a)+'</a>':esc(x.a))+' on Google'+(x.s?' · '+"★".repeat(x.s):"")+(x.w?' · '+esc(x.w):"")+'</cite></blockquote>').join('')+(pl?'<p class="sayp">🍩 Cravings players: '+esc(pl)+'</p>':'')+'</div>';}
 const HEAT5=["🥛 No heat at all","🌶️ Mild","🌶️🌶️ Medium","🌶️🌶️🌶️ Hot","🔥 Extra hot, bring it"];
 const VERYHOT=/ghost pepper|habanero|carolina reaper|\breaper\b|scorpion|nashville hot|extra hot|xxx|inferno|atomic|blazin|diablo|vindaloo|phaal|thai hot|suicide|insane|fire (wings|chicken)/i;
 // Allergies: "list" = the dish says it (hidden); "risk" = it often has it (warned). Menus online don't list everything.
@@ -912,7 +926,7 @@ function teaseFor(o,it){const rated=(MEM.taste&&MEM.taste.rated)||[];
  const lo=rated.find(x=>x.r<=2&&hit(x));if(lo)return "Really? You gave the "+lo.n+" "+lo.r+" star"+(lo.r>1?"s":"")+" last time.";
  const hi=rated.find(x=>x.r>=5&&hit(x));if(hi&&Math.random()<.5)return "Ooh, like the "+hi.n+" you gave 5 stars? Fine. Respect.";
  return TEASE[Math.floor(Math.random()*TEASE.length)];}
-window.CRAVINGS_T={mascot:(f,p)=>mascot(f,p),allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
+window.CRAVINGS_T={quotes:(n,r)=>dishQuotes(n,r),mascot:(f,p)=>mascot(f,p),allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
 function maybeTease(quip,o,it){TAPS++;const since=TAPS-LASTTEASE,rated=(MEM.taste&&MEM.taste.rated)||[];
  const lowHit=rated.some(x=>x.r<=2)&&since>=2&&/^Really\?/.test(teaseFor(o,it));
  if(!lowHit&&!(since>=3&&Math.random()<.75))return quip;
@@ -1077,8 +1091,8 @@ function dunnCard(x,reason){const r=R[x.it.r],min=Math.round(x.it.mi/30*60+2),q=
  if(goMode()==="deliv")chips.push(r.del?"On delivery apps":"Check DoorDash / Uber Eats");
  const links=[{l:"Photos on Google",u:"https://www.google.com/maps/search/?api=1&query="+q+"&query_place_id="+r.pid,red:1},{l:"Directions",u:"https://www.google.com/maps/dir/?api=1&destination="+q+"&destination_place_id="+r.pid}];
  if(r.ord)links.push({l:"Order online",u:r.ord});if(r.web)links.push({l:"Menu & website",u:r.web});
- let why=reason||whyText(x);if(r.perk)why+=" "+r.perk+".";if(x.warn.length)why+=" "+x.warn.join(" ");
- return {key:x.it.key,buzz:x.it.say,bl:"Google reviewers say",name:x.it.n,rest:(r.gn&&!r.gnOnly&&r.gn!==r.n?r.n+" ("+r.gn+")":r.n),desc:x.it.d,pct:x.pct,icon:ICON[x.it.f],chips,why,price:"Price: "+(x.it.pn||"check the menu link for prices"+(r.p?"; "+"$".repeat(r.p)+" is Google Maps' price level":""))+".",links,phone:r.ph,src:x};}
+ let why=reason||whyText(x);if(r.perk)why+=" "+r.perk+".";if(x.warn.length)why+=" "+x.warn.join(" ");const quotes=dishQuotes(x.it.n,r.gr);
+ return {key:x.it.key,quotes,buzz:x.it.say,bl:"Google reviewers say",name:x.it.n,rest:(r.gn&&!r.gnOnly&&r.gn!==r.n?r.n+" ("+r.gn+")":r.n),desc:x.it.d,pct:x.pct,icon:ICON[x.it.f],chips,why,price:"Price: "+(x.it.pn||"check the menu link for prices"+(r.p?"; "+"$".repeat(r.p)+" is Google Maps' price level":""))+".",links,phone:r.ph,src:x};}
 function showResults(){NOW=new Date();const rk=rank();
  if(!rk.length){app.innerHTML='<div class="print">'+host("Whoa, you ruled out everything!")+'<p class="qt">Hmm, nothing fit everything.</p><p class="note">Between your never-eat list, your switches and your answers, nothing’s left, or the spots that fit are closed right now. Let’s try again.</p><div class="row"><button class="btn" id="loosen">Ignore my filters this time</button><button class="btn ghost" id="again">Start over</button></div></div>';
   document.getElementById("loosen").addEventListener("click",()=>{NOFILTER=true;delete ANS.dislike;TXT.dislike="";ADJ=[];REJ.rest.clear();REJ.items.clear();showResults();});document.getElementById("again").addEventListener("click",startQuiz);return;}
@@ -1389,11 +1403,11 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  '<div class="xp"><div class="xpbar"><i style="width:'+w.pct+'%"></i></div><span class="xpn">'+w.pct+'%</span></div><p class="score">craving match</p>'+
  (verdict?'<p class="verdict">'+esc(verdict)+'</p>':'')+
  '<p class="desc">'+esc(w.desc)+'</p>'+recipeHtml(w.recipe)+(w.src&&!R[w.src.it.r].kind&&!live?'<div class="why"><b>How players rate the food here</b>'+spotReport(w.src.it.r)+'</div>':'')+photoStrip(w.key)+pairing(w)+'<div class="chips">'+w.chips.map(chipHtml).join('')+'</div>'+
- '<div class="why"><b>Why you\'ll love it</b>'+esc(w.why)+'</div>'+(w.buzz?'<p class="buzz"><b>'+esc(w.bl||"Reviewers say")+':</b> '+esc(w.buzz)+'</p>':'')+yourTake(w.key)+'<p class="note">'+esc(w.price)+'</p>'+
+ '<div class="why"><b>Why you\'ll love it</b>'+esc(w.why)+'</div>'+quotesHtml(w)+(w.buzz?'<p class="buzz"><b>'+esc(w.bl||"Reviewers say")+':</b> '+esc(w.buzz)+'</p>':'')+yourTake(w.key)+'<p class="note">'+esc(w.price)+'</p>'+
  '<div class="pills">'+linkHtml(w)+'</div>'+telHtml(w.phone)+
  '<div class="rate"><b>Tried it? Rate it and I’ll learn what you love</b>'+starsHtml(w.key)+commLine(w.key)+'</div>'+
  '<div class="row center"><button class="btn ghost" id="nope">Not feeling it? Show me another</button></div><div id="rej"></div></div>'+
- (CARDS.length>1?'<h2>'+(COUPLE?'Also in your overlap':'Also on your wavelength')+'</h2><ol class="ru">'+CARDS.slice(1).map((c,i)=>'<li><div class="ruh"><span class="rk">'+(i+2)+'</span><span class="mini"><svg aria-hidden="true"><use href="#i-'+c.icon+'"/></svg></span><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.rest)+'</p></div><span class="rp">'+c.pct+'%</span></div><details><summary>Details, why &amp; links</summary><p>'+esc(c.desc)+'</p>'+recipeHtml(c.recipe)+'<div class="chips">'+c.chips.map(chipHtml).join('')+'</div><div class="why"><b>Why it fits</b>'+esc(c.why)+'</div>'+(c.buzz?'<p class="buzz"><b>'+esc(c.bl||"Reviewers say")+':</b> '+esc(c.buzz)+'</p>':'')+'<p class="note">'+esc(c.price)+'</p>'+photoStrip(c.key)+'<div class="pills">'+linkHtml(c)+'</div>'+telHtml(c.phone)+starsHtml(c.key)+commLine(c.key)+yourTake(c.key)+'</details></li>').join('')+'</ol>':'')+
+ (CARDS.length>1?'<h2>'+(COUPLE?'Also in your overlap':'Also on your wavelength')+'</h2><ol class="ru">'+CARDS.slice(1).map((c,i)=>'<li><div class="ruh"><span class="rk">'+(i+2)+'</span><span class="mini"><svg aria-hidden="true"><use href="#i-'+c.icon+'"/></svg></span><div><h3>'+esc(c.name)+'</h3><p>'+esc(c.rest)+'</p></div><span class="rp">'+c.pct+'%</span></div><details><summary>Details, why &amp; links</summary><p>'+esc(c.desc)+'</p>'+recipeHtml(c.recipe)+'<div class="chips">'+c.chips.map(chipHtml).join('')+'</div><div class="why"><b>Why it fits</b>'+esc(c.why)+'</div>'+quotesHtml(c)+(c.buzz?'<p class="buzz"><b>'+esc(c.bl||"Reviewers say")+':</b> '+esc(c.buzz)+'</p>':'')+'<p class="note">'+esc(c.price)+'</p>'+photoStrip(c.key)+'<div class="pills">'+linkHtml(c)+'</div>'+telHtml(c.phone)+starsHtml(c.key)+commLine(c.key)+yourTake(c.key)+'</details></li>').join('')+'</ol>':'')+
  (live&&LIVE.issues.size?'<p class="note">'+esc([...LIVE.issues].join(" and ")+" couldn't be reached, so some menus or prices may be missing.")+'</p>':'')+
  '<h2>What’s next?</h2><div class="row">'+
  (!live&&SAMPLE?'<button class="btn" id="claude">Ask Claude for a second opinion</button>':'')+
@@ -1770,7 +1784,7 @@ CRV.hydrate=async function(ids){
  ids=[...new Set(ids)].filter(id=>R[id]&&!R[id].kind&&!R[id].hyd).slice(0,8);if(!ids.length)return {};
  const r=await CRV.details(ids);if(r.error)return r;
  for(const id of ids){const d=r.places[id],x=R[id];x.hyd=1;if(!d)continue;
-  x.gn=d.gn||"";if(x.gnOnly&&d.gn)x.n=d.gn;x.a=d.a||"";x.ph=d.ph||"";if(d.h)x.h=d.h;x.p=d.p||x.p;x.rt=d.rt||0;x.rn=d.rn||0;x.web=d.web||"";x.maps=d.maps||"";x.isNew=!!d.isNew;if(d.closed)x.closedPerm=1;
+  x.gn=d.gn||"";if(x.gnOnly&&d.gn)x.n=d.gn;x.a=d.a||"";x.ph=d.ph||"";if(d.h)x.h=d.h;x.p=d.p||x.p;x.rt=d.rt||0;x.rn=d.rn||0;x.web=d.web||"";x.maps=d.maps||"";x.gr=Array.isArray(d.gr)?d.gr:[];x.isNew=!!d.isNew;if(d.closed)x.closedPerm=1;
   if(d.lat!=null){x.lat=d.lat;x.lng=d.lng;for(const it of ITEMS)if(it.r===id)it.mi=Math.round(hav(ORIGIN[0],ORIGIN[1],x.lat,x.lng)*1.25*10)/10;}}
  return r;};
 CRV.topIds=(rk,n)=>{const out=[];for(const x of rk){const id=x.it.r;if(R[id].kind||out.includes(id))continue;out.push(id);if(out.length>=n)break;}return out;};
