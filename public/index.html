@@ -101,6 +101,14 @@ h2{font-weight:600;font-size:23px;line-height:1.2;margin:32px 0 14px;padding-top
 .rp{font:600 15px/1 "DM Sans",sans-serif;white-space:nowrap;color:var(--sage)}
 details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5px;margin-top:8px;min-height:32px}
 .wait{text-align:center;padding:24px 0}
+.dwait{width:120px;height:120px;margin:6px auto 10px;animation:bob 1.6s ease-in-out infinite}.dwait svg{width:120px;height:120px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.wbar{height:12px;max-width:340px;margin:12px auto 10px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);overflow:hidden}
+.wbar span{display:block;height:100%;width:3%;border-radius:999px;background:linear-gradient(90deg,var(--blush),var(--clay));transition:width .8s ease}
+.wjoke{min-height:2.6em;max-width:380px;margin:6px auto;font-family:Fraunces,Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;color:var(--ink);animation:fadein .4s ease}
+.wait.fun .note.sm2{font-size:13px;margin-top:4px}
+.farrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:12px}.farl{flex:none;font-size:14px;font-weight:600;color:var(--mute)}.seg.far{flex:1 1 auto;max-width:300px;width:auto;margin:0}
+@media (prefers-reduced-motion:reduce){.dwait{animation:none}.wbar span{transition:none}}
 .orbwait{width:96px;height:96px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 45%,var(--sage) 100%);box-shadow:0 0 0 10px var(--sage-t),0 0 60px rgba(242,107,91,.35);animation:breathe 1.3s ease-in-out infinite}
 .reelbox{margin:8px auto 14px;max-width:460px}
 .reel{height:64px;display:grid;place-items:center;font-size:clamp(22px,6vw,28px);font-style:italic;color:var(--mute);overflow:hidden}
@@ -506,7 +514,7 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
   if(P0.tags&&typeof P0.tags==="object")for(const k in P0.tags){const v=+P0.tags[k];if((LEARN.has(k)||/^f:[a-z]+$/.test(k))&&isFinite(v))pt[k]=clamp(v,-4,4);}
   if(P0.dish&&typeof P0.dish==="object")for(const k in P0.dish){const v=+P0.dish[k];if(v>=1&&v<=5&&Object.keys(pdsh).length<300)pdsh[k.slice(0,140)]=Math.round(v);}
   pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
- const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain}:{noFast:false,noChain:false};
+ const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain,mi:[5,10,20].includes(+t.filters.mi)?+t.filters.mi:10}:{noFast:false,noChain:false,mi:10};
  return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
 function saveTaste(){
@@ -902,6 +910,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
  '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
  '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':'')+'</div>'+
+ '<div class="farrow"><span class="farl">How far?</span><div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div></div>'+
  '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
  (msg||'')+
  '<div class="or">or</div><p class="qt sm">Already know what you want?</p><p class="hint">Search a food. I’ll rank every matching dish nearby using player ratings and your taste.</p>'+
@@ -923,7 +932,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  app.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>setLoc(b.dataset.loc)));
  const ud=document.getElementById("useDunn");if(ud)ud.addEventListener("click",()=>setLoc("Dunn, NC"));
  const ga=document.getElementById("goAnyway");if(ga)ga.addEventListener("click",startQuiz);}
-function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.pendingFn||(who()==="duo"?startDuo:startQuiz);if(!v){if(CRV.area){CRV.pendingFn=null;fn();}else renderLocation('<p class="status">Type your town, or tap Use my location.</p>');return;}CRV.pendingFn=null;CRV.goTo(v,fn);}
+function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.pendingFn||(who()==="duo"?startDuo:startQuiz);if(!v){if(CRV.area&&CRV.area.mi!==CRV.mi()){CRV.pendingFn=null;CRV.goTo(CRV.area.label==="you"?"__me":CRV.area.label,fn);return;}if(CRV.area){CRV.pendingFn=null;fn();}else renderLocation('<p class="status">Type your town, or tap Use my location.</p>');return;}CRV.pendingFn=null;CRV.goTo(v,fn);}
 let NOGO=false;
 function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]).map(l=>Q.dislike.o.findIndex(o=>o.l===l)).filter(i=>i>=0);
  const me=MEM.taste.me,sp=Q.dislike.o.findIndex(o=>o.l==="Spicy food");if(me&&me.heat===0&&sp>=0&&!idx.includes(sp)){idx.push(sp);const ni=idx.findIndex(i=>Q.dislike.o[i].ns);if(ni>=0)idx.splice(ni,1);}if(idx.length||ng.txt){ANS.dislike=idx;TXT.dislike=ng.txt||"";NOGO=true;}}
@@ -1382,6 +1391,22 @@ const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},se
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const today=()=>new Date().toISOString().slice(0,10);
 function waitScreen(title,sub,extra){app.innerHTML='<div class="wait print"><div class="orbwait" aria-hidden="true"></div><p class="qt sm">'+esc(title)+'</p>'+(sub?'<p class="note" id="wsub">'+esc(sub)+'</p>':'')+(extra||'')+'</div>';}
+const WAITJOKES=["Counting every french fry in town…","Asking the pizza places how cheesy they really are…","Reading menus so you don't have to.","Interrogating the taco trucks…","Checking which wings are actually hot…","Smelling the barbecue from here…","Still faster than deciding on your own. Probably.","Sorting the great fries from the just-okay fries…","Your stomach called. I told it I'm working on it.","Peeking into every kitchen. Politely.","Rating the gravy. Professionally.","Making a list. Checking it twice. Food list.","Asking the sushi place if it's fresh. It said yes. Rude to ask, really.","Untangling the spaghetti menus…","Grading biscuits on a curve…","Finding the sauce. There's always a sauce."];
+CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
+ if(!document.getElementById("wbar")){
+  app.innerHTML='<div class="wait print fun"><div class="dwait" aria-hidden="true"><svg><use id="wface" href="#m-donut"/></svg></div>'+
+   '<p class="qt sm">Getting to know '+esc(place)+'…</p>'+
+   '<div class="wbar" id="wbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="wfill"></span></div>'+
+   '<p class="wjoke" id="wjoke" aria-live="polite"></p><p class="note" id="wsub"></p>'+
+   '<p class="note sm2">First visit here. After this, '+esc(place)+' loads instantly for everyone.</p>'+
+   '<div class="row center"><button class="btn ghost" id="gonow" type="button" disabled>Start with what’s ready</button></div></div>';
+  document.getElementById("gonow").addEventListener("click",()=>{CRV.goNow=true;});
+  let j=Math.floor(Math.random()*WAITJOKES.length),f=0;const faces=["m-donut","m-donut-happy","m-donut-tease"];
+  const tick=()=>{const el=document.getElementById("wjoke");if(!el){clearInterval(CRV.jokeT);return;}j=(j+1)%WAITJOKES.length;f=(f+1)%3;el.textContent=WAITJOKES[j];const fc=document.getElementById("wface");if(fc)fc.setAttribute("href","#"+faces[f]);};
+  clearInterval(CRV.jokeT);document.getElementById("wjoke").textContent=WAITJOKES[j];CRV.jokeT=setInterval(tick,3800);}
+ const fill=document.getElementById("wfill"),bar=document.getElementById("wbar"),v=Math.max(3,Math.min(100,Math.round(pct)));
+ if(fill)fill.style.width=v+"%";if(bar)bar.setAttribute("aria-valuenow",v);
+ const ws=document.getElementById("wsub");if(ws)ws.textContent=msg;};
 
 CRV.boot=async function(){
  try{const a=JSON.parse(LS.get("cravings-area")||"null");if(a&&a.label&&Number.isFinite(a.lat))CRV.lastArea=a;}catch(e){}
@@ -1508,6 +1533,7 @@ CRV.installBridge=function(){
 /* ---------- areas: everything nearby ---------- */
 CRV.warm=async function(){const a=CRV.lastArea;if(a.label==="you")LOC="near you";const r=await CRV.nearby(a,true);if(r&&!r.error&&r.status==="ready"&&!CRV.area){CRV.apply(r,a);LOC=a.label==="you"?"near you":a.label;MODE="dunn";}};
 CRV.newGame=()=>{CRV.game=Math.random().toString(36).slice(2,12);};
+CRV.mi=()=>{const m=+((MEM.taste&&MEM.taste.filters&&MEM.taste.filters.mi)||10);return [5,10,20].includes(m)?m:10;};
 CRV.geocode=async function(v){
  if(CRV.lastArea&&v.toLowerCase()===CRV.lastArea.label.toLowerCase())return CRV.lastArea;
  if(CRV.mode==="demo")return CRV.demoArea(v);
@@ -1516,29 +1542,30 @@ CRV.myLocation=()=>new Promise(res=>{if(!navigator.geolocation)return res({error
  navigator.geolocation.getCurrentPosition(p=>{const a={lat:p.coords.latitude,lng:p.coords.longitude,label:"you"};res(CRV.mode==="demo"?CRV.demoNear(a):a);},()=>res({error:"Location is turned off. Type your town or ZIP code instead."}),{timeout:10000,maximumAge:300000});});
 CRV.nearby=async function(a,fast){
  if(CRV.mode==="demo")return CRV.demoNearby(a);
- const r=await CRV.api("/api/nearby?lat="+a.lat.toFixed(5)+"&lng="+a.lng.toFixed(5)+(fast?"&fast=1":""));return r.ok?r.j:{error:r.j.error||"Something went wrong. Try again."};};
+ const r=await CRV.api("/api/nearby?lat="+a.lat.toFixed(5)+"&lng="+a.lng.toFixed(5)+"&mi="+CRV.mi()+(fast?"&fast=1":""));return r.ok?r.j:{error:r.j.error||"Something went wrong. Try again."};};
 CRV.loadArea=async function(a){CRV.goNow=false;let r;
  waitScreen("Finding everything near "+(a.label==="you"?"you":a.label)+"…","Looking up every restaurant and coffee shop around you.");
- for(let i=0;i<120;i++){
+ for(let i=0;i<160;i++){
   r=await CRV.nearby(a,i===0);
   if(r.error){renderLocation('<p class="status">'+esc(r.error)+'</p>');return false;}
   if(r.remaining!=null)CRV.remaining=r.remaining;
   const n=Object.keys(r.places).length,p=r.progress||{};
   if(r.status==="ready"||(CRV.goNow&&n>=8))break;
-  const msg=r.status==="scanning"?"Found "+(p.places||0)+" places so far ("+p.scanned+" of "+p.boxes+" map squares)…":"Reading menus: "+p.menus+" ready, "+p.pending+" to go. First visit to this area takes a minute or two.";
-  if(!document.getElementById("gonow")){waitScreen("Getting to know "+(a.label==="you"?"your area":a.label)+"…",msg,'<div class="row"><button class="btn ghost" id="gonow" type="button" disabled>Start with what’s ready</button></div>');document.getElementById("gonow").addEventListener("click",()=>{CRV.goNow=true;});}
-  else{document.getElementById("wsub").textContent=msg;}
+  const scan=r.status==="scanning",tot=(p.menus||0)+(p.pending||0);
+  const pct=scan?45*(p.scanned||0)/Math.max(1,p.boxes||1):45+55*(p.menus||0)/Math.max(1,tot);
+  const msg=scan?"Found "+(p.places||0)+" places so far · "+(p.scanned||0)+" of "+(p.boxes||0)+" map squares":"Menus read: "+(p.menus||0)+" of "+tot;
+  CRV.funWait(a,pct,msg);
   const g=document.getElementById("gonow");if(g)g.disabled=n<8;
   await sleep(900);
  }
  if(!Object.keys(r.places).length){renderLocation('<p class="status">I couldn’t find restaurants with menus online near there yet. Try a bigger town nearby.</p>');return false;}
- CRV.apply(r,a);return true;};
+ clearInterval(CRV.jokeT);CRV.apply(r,a);return true;};
 CRV.apply=function(r,a){
  for(const k of Object.keys(R))if(!R[k].kind)delete R[k];
  for(const [id,p] of Object.entries(r.places))R[id]={n:p.n||("A local "+String(FAMNAME[p.f]||"food").replace(/ spots?$/,"")+" spot"),gnOnly:!p.n,a:"",lat:p.lat,lng:p.lng,p:p.p||0,rt:0,ph:"",pid:p.gp||id,h:null,f:p.f,chain:p.chain||null,fast:!!p.fast,demo:p.demo||null};
  I.length=0;I.push(...BASE_I,...r.dishes.filter(d=>R[d[0]]));
  ORIGIN[0]=a.lat;ORIGIN[1]=a.lng;
- CRV.area={label:a.label==="you"?"you":a.label,lat:a.lat,lng:a.lng,at:Date.now(),n:Object.keys(r.places).length};
+ CRV.area={label:a.label==="you"?"you":a.label,lat:a.lat,lng:a.lng,at:Date.now(),n:Object.keys(r.places).length,mi:CRV.mi()};
  CRV.lastArea={label:a.label,lat:a.lat,lng:a.lng};LS.set("cravings-area",JSON.stringify(CRV.lastArea));
  META_LOC=CRV.area.label==="you"?"":CRV.area.label;rebuildItems();CRV.loadTrending();};
 CRV.goTo=async function(v,fn){
@@ -1546,7 +1573,7 @@ CRV.goTo=async function(v,fn){
  const a=v==="__me"?await CRV.myLocation():await CRV.geocode(v);
  if(!a||a.error){renderLocation('<p class="status">'+esc((a&&a.error)||"I couldn’t find that place.")+'</p>');return;}
  LOC=a.label==="you"?"near you":a.label;if(v!=="__me")store.set("craving-loc",a.label);MODE="dunn";
- const same=CRV.area&&miles(CRV.area.lat,CRV.area.lng,a.lat,a.lng)<0.6&&Date.now()-CRV.area.at<20*60e3;
+ const same=CRV.area&&CRV.area.mi===CRV.mi()&&miles(CRV.area.lat,CRV.area.lng,a.lat,a.lng)<0.6&&Date.now()-CRV.area.at<20*60e3;
  if(!same&&!(await CRV.loadArea(a)))return;
  fn();};
 function miles(a,b,c,d){return hav(a,b,c,d);}
@@ -1600,7 +1627,8 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){
- const flip=key=>{const f=Object.assign({noFast:false,noChain:false},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
+ const flip=key=>{const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
+ document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f.mi=m;MEM.taste.filters=f;saveTaste();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. The sweet spot.");}));
  const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
  const s=document.getElementById("sout");if(s)s.addEventListener("click",()=>CRV.signOut());if(!CRV.trend.length)CRV.loadTrending();};
 CRV.statusLine=()=>CRV.area?"Ready: "+CRV.area.n+" places near "+(CRV.area.label==="you"?"you":CRV.area.label)+" with menus online.":"";

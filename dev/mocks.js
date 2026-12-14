@@ -21,8 +21,10 @@ function periods(h) {
 }
 const PL = ["PRICE_LEVEL_FREE", "PRICE_LEVEL_INEXPENSIVE", "PRICE_LEVEL_MODERATE", "PRICE_LEVEL_EXPENSIVE"];
 
+const slow = () => process.env.MOCK_SLOW_MS ? new Promise(r => setTimeout(r, +process.env.MOCK_SLOW_MS)) : null; // tests can make the fakes slow
 export const google = {
   async idsInBox(q, box) {
+    await slow();
     calls.search++;
     const want = /coffee/.test(q) ? ["coffee"] : /bakery|dessert/.test(q) ? ["sweets"] : /fast food|bar/.test(q) ? ["food", "other"] : ["food", "coffee", "sweets"];
     return FX.filter(f => f.lat >= box.lo[0] && f.lat < box.hi[0] && f.lng >= box.lo[1] && f.lng < box.hi[1] && want.includes(KIND(f.type))).slice(0, 60).map(f => f.id);
@@ -67,6 +69,7 @@ export const web = {
 // item so tests prove the server drops anything that isn't on the page.
 export const claude = {
   async read(system, content) {
+    await slow();
     calls.claude++;
     const text = content.map(c => c.text || "").join("\n");
     const f = FX.find(x => text.includes(x.name + "\n") || text.includes("\n" + x.name));
