@@ -401,7 +401,7 @@ snackk:{s:"Snack type",t:"What kind of snack?",o:[{l:"Salty and crunchy",d:"Chip
 sweetk:{s:"Sweet type",t:"What kind of sweet?",o:[{l:"Cold and creamy",d:"Shakes, ice cream, banana pudding",w:{cold:2.5,creamy:2}},{l:"Warm and gooey",d:"Pie, cinnamon rolls, honey buns",w:{hot:2.5,soft:1,baked:1}},{l:"Cake or cookies",d:"Bakery treats",w:{baked:2.5,soft:1,hot:-1}},{l:"Fruity and fresh",d:"Açaí bowls and smoothies",w:{fresh:2.5,light:1.5}}]},
 ctemp:{s:"Coffee temp",t:"Hot, iced or blended?",o:[{l:"Hot",w:{hot:3,cold:-2,blended:-2}},{l:"Iced",w:{cold:2.5,hot:-2}},{l:"Blended and frozen",w:{blended:3,cold:1,hot:-3}}]},
 cstyle:{s:"Coffee style",t:"How do you like it?",o:[{l:"Sweet and flavored",w:{sweet:2.5,creamy:1}},{l:"Strong and bold",w:{strong:3,sweet:-1}},{l:"Smooth and creamy",w:{creamy:2.5}},{l:"Not coffee",d:"A smoothie or something fruity",w:{drink:3,coffee:-3},x:{alsoDrinks:1}}]},
-cbite:{s:"Bite",t:"Want a bite with it?",o:[{l:"Something sweet",w:{},x:{bite:"sweet"}},{l:"Something savory",w:{},x:{bite:"savory"}},{l:"Just the drink",w:{}}]},
+cbite:{bin:1,s:"Bite",t:"Want a bite with it?",nei:"Just the drink",o:[{l:"Something sweet",e:"🥐",w:{},x:{bite:"sweet"}},{l:"Something savory",e:"🥯",w:{},x:{bite:"savory"}}]},
 b_hungry:{bin:1,s:"Hunger",t:"Starving, or just snacky?",o:[{l:"Starving",e:"🤤",any:1,w:{filling:2.5,indulgent:2,snack:-2}},{l:"Just snacky",e:"🍿",any:1,w:{snack:2.5,light:2,filling:-1.5}}]},
 b_heavy:{bin:1,s:"Light or heavy",t:"Light, or heavy?",o:[{l:"Light",e:"🥗",w:{light:2.5,fresh:1,indulgent:-2,filling:-1}},{l:"Heavy",e:"🍔",any:1,w:{filling:2.5,indulgent:2.5,light:-2}}]},
 b_comfort:{bin:1,s:"Comfort or fresh",t:"Comfort food, or something fresh?",o:[{l:"Comfort food",e:"🛋️",any:1,w:{comfort:2.5,indulgent:2,fresh:-1}},{l:"Fresh",e:"🌿",any:1,w:{fresh:2.5,light:2,indulgent:-1}}]},
@@ -432,12 +432,17 @@ k_ts:{bin:1,g:"kind",s:"Tacos or sushi",t:"Tacos, or sushi?",o:[{l:"Tacos & Mexi
 k_wb:{bin:1,g:"kind",s:"Wings or barbecue",t:"Wings, or barbecue?",o:[{l:"Wings & chicken",e:"🍗",f:["wings","chicken"],w:{}},{l:"Barbecue",e:"🍖",f:["bbq"],w:{}}]},
 k_ps:{bin:1,g:"kind",s:"Pasta or a sub",t:"Pasta, or a sub?",o:[{l:"Pasta & Italian",e:"🍝",f:["italian","european"],w:{}},{l:"Sub or gyro",e:"🥖",f:["sub","greek"],w:{}}]},
 k_ss:{bin:1,g:"kind",s:"Steak or seafood",t:"Steak, or seafood?",o:[{l:"Steak",e:"🥩",f:["steak"],fr:"beef",w:{}},{l:"Shrimp & seafood",e:"🦐",f:["seafood"],fp:{seafood:.8},w:{}}]},
-k_sh:{bin:1,g:"kind",s:"Southern or fresh",t:"Southern comfort, or a fresh bowl?",o:[{l:"Southern comfort",e:"🍛",f:["southern"],w:{}},{l:"Salad or bowl",e:"🥗",f:["healthy"],fp:{light:.4},w:{}}]}
+k_sh:{bin:1,g:"kind",s:"Southern or fresh",t:"Southern comfort, or a fresh bowl?",o:[{l:"Southern comfort",e:"🍛",f:["southern"],w:{}},{l:"Salad or bowl",e:"🥗",f:["healthy"],fp:{light:.4},w:{}}]},
+c_temp:{bin:1,g:"coffee",s:"Hot or iced",t:"Hot, or iced?",o:[{l:"Hot",e:"☕",w:{hot:3,cold:-2,blended:-2}},{l:"Iced",e:"🧊",w:{cold:2.5,hot:-2}}]},
+c_frozen:{bin:1,g:"coffee",s:"Regular or blended",t:"Regular, or blended and frozen?",skip:()=>pick("c_temp")===0,o:[{l:"Regular",e:"🥤",w:{blended:-2}},{l:"Blended & frozen",e:"🍦",w:{blended:3,cold:1,hot:-3}}]},
+c_cream:{bin:1,g:"coffee",s:"Creamy or black",t:"Creamy, or black?",o:[{l:"Creamy",e:"🥛",w:{creamy:2.5}},{l:"Black",e:"⚫",w:{creamy:-2,strong:1.5}}]},
+c_kind:{bin:1,g:"coffee",s:"Latte or cold brew",t:"A latte, or cold brew?",o:[{l:"Latte",e:"🫖",w:{creamy:2,hot:.5}},{l:"Cold brew",e:"🧋",w:{strong:2,cold:2}}]},
+c_flav:{bin:1,g:"coffee",s:"Flavored or classic",t:"Flavored, or classic?",o:[{l:"Flavored",d:"Vanilla, caramel, mocha…",e:"🍮",w:{sweet:2.5,creamy:.5}},{l:"Classic",e:"☕",w:{sweet:-1.5,strong:1}}]}
 };
 for(const k in Q){Q[k].id=k;if(!Q[k].noNS)Q[k].o.push(NS);}
 const QGROUPS={protein:["b_meat","b_sea","b_beef"],flavor:["b_spicy","b_sweet","b_smoky"],texture:["b_crunch","b_creamy","b_cheese","b_fried","b_sauce"],feel:["b_hungry","b_heavy","b_comfort","b_hot","b_new","b_hands"],treat:["b_choc"],sip:["b_strong"]};
 for(const g in QGROUPS)for(const id of QGROUPS[g])if(Q[id])Q[id].g=g;
-for(const k in Q){const q=Q[k];if(!q.bin)continue;const two=q.o.filter(o=>!o.ns),nf=[].concat(...two.map(o=>o.f||[])),w={};
+for(const k in Q){const q=Q[k];if(!q.bin)continue;if(q.nei){q.o.push({l:q.nei,nei:1,w:{}});continue;}const two=q.o.filter(o=>!o.ns),nf=[].concat(...two.map(o=>o.f||[])),w={};
  for(const o of two)for(const t in o.w)if(o.w[t]>0)w[t]=Math.min(w[t]||0,-.6*o.w[t]);
  q.o.push(nf.length?{l:"Neither",nei:1,nf,w:{}}:Object.keys(w).length?{l:"Neither",nei:1,w}:{l:"Neither",nei:1,ns:1,w:{}});}
 let CURI=null;
@@ -446,7 +451,7 @@ function profileSet(){return !!(MEM.taste.me&&MEM.taste.me.set)||!!MEM.taste.nog
 function who(){return store.get("craving-who")==="duo"?"duo":"solo";}
 function cycleOn(){if(CURI===1){const q=partner();return !!(q&&q.cycle);}const m=MEM.taste.me;return m?!!m.cycle:store.get("craving-cycle")==="1";}
 function withPerson(i,fn){const sv=CURI;CURI=i;try{return fn();}finally{CURI=sv;}}
-const QW={k_bp:3,k_ts:3,k_wb:3,k_ps:3,k_ss:3,k_sh:3,body:1.2,b_meat:2.5,b_sea:2.5,b_beef:2.5,b_sweet:2.5,b_hungry:1.5,b_heavy:2,b_comfort:2,b_spicy:2,b_fried:2,b_cheese:2,b_sauce:1.5,b_crunch:2,b_hands:1.2,b_new:1.2,b_smoky:2,b_hot:2,b_choc:2,b_creamy:2,b_strong:2.5,b_last:1.2,kind:4,flavor:2.5,protein:2.5,bstyle:3,snackk:3,sweetk:3,ctemp:3,cstyle:3,sweetf:2,texture:2,temp:2,heft:1.5,hunger:1.5,bite:1.5,cheese:1.5,cook:1.5,sauce:1.2,style:1.2,hands:1,novelty:1,mood:1};
+const QW={c_temp:3,c_frozen:2,c_cream:2,c_kind:2,c_flav:2.5,k_bp:3,k_ts:3,k_wb:3,k_ps:3,k_ss:3,k_sh:3,body:1.2,b_meat:2.5,b_sea:2.5,b_beef:2.5,b_sweet:2.5,b_hungry:1.5,b_heavy:2,b_comfort:2,b_spicy:2,b_fried:2,b_cheese:2,b_sauce:1.5,b_crunch:2,b_hands:1.2,b_new:1.2,b_smoky:2,b_hot:2,b_choc:2,b_creamy:2,b_strong:2.5,b_last:1.2,kind:4,flavor:2.5,protein:2.5,bstyle:3,snackk:3,sweetk:3,ctemp:3,cstyle:3,sweetf:2,texture:2,temp:2,heft:1.5,hunger:1.5,bite:1.5,cheese:1.5,cook:1.5,sauce:1.2,style:1.2,hands:1,novelty:1,mood:1};
 const ADAPT=["flavor","protein","hunger","mood","texture","temp","heft","bite","cheese","cook","sauce","hands","style","novelty","sweetf"];
 const FLOWS=[
  {fix:["bstyle","go","dislike"],pool:["b_meat","b_cheese","b_hands","b_crunch","b_heavy","b_choc","b_hungry","b_sweet"],b0:2,every:2,steps:7,min:4,dmin:2,duels:1,tail:[]},
@@ -454,7 +459,7 @@ const FLOWS=[
  {fix:["go","dislike"],pool:["k_bp","k_ts","k_wb","k_ps","k_ss","k_sh","b_hungry","b_heavy","b_comfort","b_meat","b_sea","b_beef","b_spicy","b_sweet","b_smoky","b_fried","b_cheese","b_crunch","b_creamy","b_sauce","b_hands","b_new","b_hot"],b0:2,every:2,steps:8,min:5,dmin:2,duels:1,tail:[]},
  {fix:["snsrc","go","dislike"],pool:["b_sweet","b_crunch","b_cheese","b_meat","b_spicy","b_hot","b_choc","b_heavy"],b0:2,every:2,steps:7,min:4,dmin:2,duels:1,tail:[]},
  {fix:["go"],pool:["b_hot","b_choc","b_creamy","b_heavy","b_crunch"],b0:2,every:2,steps:6,min:3,dmin:2,duels:1,tail:[]},
- {fix:["ctemp","cstyle","go"],pool:["b_strong","b_choc","b_new"],b0:1,every:2,steps:5,min:2,dmin:1,duels:1,tail:["cbite"]}];
+ {fix:["go"],pool:["c_temp","c_frozen","b_strong","c_cream","c_kind","c_flav","b_choc","b_new"],b0:2,every:2,steps:6,min:3,dmin:1,duels:1,tail:["cbite"]}];
 const MEALNAME=["breakfast","lunch","dinner","a snack","dessert or something sweet","coffee"];
 const ICON={italian:"pot",european:"pot",snack:"pack",pot:"pot",coffee:"coffee",bfast:"bfast",burger:"burger",hotdog:"hotdog",pizza:"pizza",mexican:"taco",latin:"latin",bbq:"bbq",seafood:"seafood",asian:"asian",steak:"steak",sub:"sub",sweets:"sweets",healthy:"healthy",wings:"wings",chicken:"wings",southern:"southern",greek:"sub"};
 const WORD={strong:"strong and bold",blended:"blended and frozen",crispy:"crispy",crunchy:"crunchy",creamy:"creamy",juicy:"juicy",soft:"soft and doughy",cheese:"cheese",savory:"savory",salty:"salty",sweet:"sweet",spicy:"some heat",smoky:"smoky",tangy:"tangy",hot:"served hot",cold:"cold and refreshing",light:"light",filling:"filling",indulgent:"a real treat",comfort:"comfort food",fresh:"fresh",familiar:"an old reliable",different:"something different",hands:"eat-with-your-hands",fork:"a knife-and-fork meal",grilled:"grilled",fried:"fried",slow:"slow-cooked",baked:"oven-baked",beef:"beef",pork:"pork",chicken:"chicken",seafood:"seafood",veg:"meatless",saucy:"saucy",dip:"sauce for dipping",snack:"snack-sized",treat:"a sit-down treat",chocolate:"chocolate",fruity:"fruity",nutty:"nutty or caramel"};
@@ -935,7 +940,7 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const nr=MEM.taste.rated.length;
  app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.","","wave")+
  '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
- '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
+ '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button><button class="btn ghost" type="button" id="coffee">☕ Just coffee</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
  '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':'')+'</div>'+
  '<div class="farrow"><span class="farl">How far?</span><div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div></div>'+
  '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
@@ -947,13 +952,14 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  '<p class="status" id="lstat"></p><p class="note">How it works: a few gut questions and dish picks (about a minute), then I reveal your craving from every restaurant and coffee shop near you. Flip to “Me + my person” and you both answer, then I find one spot with a dish for each of you.</p>'+CRV.homeExtras()+'</div>';
  updateStatus();
  document.getElementById("locf").addEventListener("submit",e=>{e.preventDefault();setLoc(document.getElementById("loc").value);});
- const locOr=()=>{const v=document.getElementById("loc").value.trim();if(v)return v;const li=document.getElementById("loc");li.focus();li.placeholder="Add your city or ZIP first";return "";};
+ const locOr=()=>{const v=document.getElementById("loc").value.trim();if(v)return v;if(CRV.area||CRV.lastArea)return CRV.area?" ":CRV.lastArea.label==="you"?"__me":CRV.lastArea.label;const li=document.getElementById("loc");li.focus();li.placeholder="Add your city or ZIP first";return "";};
  document.getElementById("srchf").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("srch").value.trim(),l=locOr();if(q&&l)setLoc(l,()=>doSearch(q));});
  app.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,()=>doSearch(b.dataset.q));}));
  document.getElementById("prof").addEventListener("click",renderProfile);
  document.getElementById("rated").addEventListener("click",renderRatePick);
  document.getElementById("surp").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,surprise);});
- app.querySelectorAll(".segb").forEach(b=>b.addEventListener("click",()=>{const w=b.dataset.who;store.set("craving-who",w);if(w==="duo"&&!partner()){renderFoodSetup(1,()=>renderLocation());return;}renderLocation();}));
+ document.getElementById("coffee").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,who()==="duo"?()=>startDuo(5):startCoffee);});
+ app.querySelectorAll(".segb[data-who]").forEach(b=>b.addEventListener("click",()=>{const w=b.dataset.who;store.set("craving-who",w);if(w==="duo"&&!partner()){renderFoodSetup(1,()=>renderLocation());return;}renderLocation();}));
  const ep=document.getElementById("edpa");if(ep)ep.addEventListener("click",()=>renderFoodSetup(1,()=>renderLocation()));
  const sk=document.getElementById("skipp");if(sk)sk.addEventListener("click",()=>{MEM.taste.pending=null;saveTaste();renderLocation();});
  app.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>setLoc(b.dataset.loc)));
@@ -967,6 +973,8 @@ function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(
 function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);const al=((ng.al||[]).filter(k=>ALGBY[k]).map(k=>ALGBY[k].n)).concat(ng.atxt?[ng.atxt]:[]);if(al.length)a.push("allergies: "+al.join(", "));return a.join(", ");}
 function resetGame(){NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
+function startCoffee(){if(!MEM.ready){whenReady(startCoffee);return;}if(CRV.blockStart(startCoffee))return;if(!profileSet()){renderFoodSetup(0,startCoffee);return;}
+ resetGame();ANS.meal=[5];QUIP="Coffee run! Quick ones, I promise.";advance();}
 function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
 function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
 
@@ -980,7 +988,7 @@ function renderBin(id){document.onkeydown=null;SCREEN="quiz";const q=Q[id],os=q.
  host(QUIP)+'<p class="qt">'+esc(q.t)+'</p><p class="hint">Tap whichever sounds better right now. Go with your gut!</p>'+
  '<div class="swipe"><div class="scard" id="scard" data-g="'+esc(q.g||"")+'" role="group" aria-label="'+esc(q.t)+'">'+os.map(o=>'<button class="side" type="button" data-i="'+q.o.indexOf(o)+'"><span class="emo" aria-hidden="true">'+o.e+'</span>'+esc(o.l)+'</button>').join('')+'</div>'+
  '<div class="swhint" aria-hidden="true"><span>← '+esc(os[0].l)+'</span><span>'+esc(os[1].l)+' →</span></div></div>'+
- '<div class="row center">'+(nei>=0?'<button class="btn ghost" id="neither" type="button">Neither</button>':'')+'<button class="link" id="either" type="button">Either one</button></div></div>';
+ '<div class="row center">'+(nei>=0?'<button class="btn ghost" id="neither" type="button">'+esc(q.o[nei].l)+'</button>':'')+'<button class="link" id="either" type="button">Either one</button></div></div>';
  const card=document.getElementById("scard"),sides=[...card.querySelectorAll(".side")];let locked=false,dragged=false;
  const go=(i,dir)=>{if(locked)return;locked=true;ANS[id]=[i];ORDER.push(id);GAIN=i===ns?0:i===nei?5:10;SCORE+=GAIN;QUIP=i===nei?NQ[Math.floor(Math.random()*NQ.length)]:QBY[q.o[i].l]||MQ[Math.floor(Math.random()*MQ.length)];if(i!==nei&&i!==ns&&!COUPLE)QUIP=maybeTease(QUIP,q.o[i],null);
   if(dir&&!RM()){card.style.transform="translateX("+(dir*110)+"%) rotate("+(dir*10)+"deg)";card.style.opacity="0";setTimeout(advance,200);}else setTimeout(advance,120);};
@@ -1113,14 +1121,15 @@ function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const is
  document.getElementById("fpx").addEventListener("click",()=>{if(isP&&!pa)store.set("craving-who","solo");if(after===renderProfile)renderProfile();else renderLocation();});
  const fd=document.getElementById("fpd");if(fd)fd.addEventListener("click",()=>{MEM.taste.partner=null;store.set("craving-who","solo");saveTaste();toast("Removed.");renderLocation();});}
 function startCouple(){startDuo();}
-function startDuo(){if(!MEM.ready){whenReady(startDuo);return;}if(CRV.blockStart(startDuo))return;const pa=partner();if(!pa){renderFoodSetup(1,startDuo);return;}if(!profileSet()){renderFoodSetup(0,startDuo);return;}
+function startDuo(meal){const again=meal===5?()=>startDuo(5):startDuo;if(!MEM.ready){whenReady(again);return;}if(CRV.blockStart(again))return;const pa=partner();if(!pa){renderFoodSetup(1,again);return;}if(!profileSet()){renderFoodSetup(0,again);return;}
  resetGame();SURP=false;EXTRA=0;MINX=0;COUPLE=null;
  const nsI=Q.dislike.o.findIndex(o=>o.ns),spI=Q.dislike.o.findIndex(o=>o.l==="Spicy food");
  const mk=i=>{const ng=i?pa.nogo:MEM.taste.nogo,hh=i?pa.heat:(MEM.taste.me||{}).heat;let idx=((ng&&ng.sel)||[]).map(l=>Q.dislike.o.findIndex(o=>o.l===l)).filter(x=>x>=0);
   if(hh===0&&spI>=0&&!idx.includes(spI))idx.push(spI);if(idx.length>1)idx=idx.filter(x=>x!==nsI);if(!idx.length&&nsI>=0)idx=[nsI];
   return {ANS:{dislike:idx},DUELS:[],ORDER:[],TXT:{dislike:(ng&&ng.txt)||""}};};
  COUPLE={names:[(MEM.taste.me&&MEM.taste.me.name)||"You",pa.name||"Partner"],P:[mk(0),mk(1)],SH:{},shOrder:[],steps:[],copied:{},out:new Set()};
- ANS=COUPLE.SH;ORDER=COUPLE.shOrder;DUELS=[];TXT={};NOGO=false;QUIP="Two hungry people, one table. Let's start simple.";renderQ("meal");}
+ ANS=COUPLE.SH;ORDER=COUPLE.shOrder;DUELS=[];TXT={};NOGO=false;QUIP="Two hungry people, one table. Let's start simple.";
+ if(meal===5){ANS.meal=[5];QUIP="Coffee for two. Quick ones, I promise.";advance();return;}renderQ("meal");}
 function bothAsked(id){return COUPLE.P.every(q=>q.ANS[id]!==undefined);}
 function skipBoth(id){if(!Q[id].skip)return false;return [0,1].every(i=>withP(i,()=>!!Q[id].skip()));}
 function duoInf(i){const P=COUPLE.P[i],fl=flowFor();return fl.pool.filter(x=>P.ANS[x]&&!P.ANS[x].every(k=>Q[x].o[k].ns)).length+P.DUELS.length;}
