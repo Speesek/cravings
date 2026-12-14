@@ -497,8 +497,9 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
  if(t.dish&&typeof t.dish==="object")for(const k in t.dish){const v=+t.dish[k];if(v>=1&&v<=5)dish[k]=Math.round(v);}
  const rated=(Array.isArray(t.rated)?t.rated:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string").slice(0,40).map(x=>({k:x.k.slice(0,140),n:str(x.n),rest:str(x.rest),r:clamp(Math.round(+x.r||3),1,5),at:+x.at||0,tags:(Array.isArray(x.tags)?x.tags:[]).filter(y=>LEARN.has(y)),f:str(x.f),loc:str(x.loc),w:(Array.isArray(x.w)?x.w.slice(0,4):[-1,-1,-1,-1]).map(v=>Number.isInteger(v)&&v>=-1&&v<6?v:-1),note:str(x.note).slice(0,120)}));
  const pd=t.pending&&typeof t.pending==="object"&&typeof t.pending.k==="string"?{k:t.pending.k.slice(0,140),n:str(t.pending.n),rest:str(t.pending.rest),tags:(Array.isArray(t.pending.tags)?t.pending.tags:[]).filter(y=>LEARN.has(y)),f:str(t.pending.f),loc:str(t.pending.loc),at:+t.pending.at||0}:null;
- const ng=t.nogo&&typeof t.nogo==="object"?{sel:(Array.isArray(t.nogo.sel)?t.nogo.sel:[]).filter(v=>typeof v==="string").slice(0,20).map(v=>v.slice(0,40)),txt:str(t.nogo.txt).slice(0,80)}:null;
- const ngx=v=>v&&typeof v==="object"?{sel:(Array.isArray(v.sel)?v.sel:[]).filter(x=>typeof x==="string").slice(0,20).map(x=>x.slice(0,40)),txt:str(v.txt).slice(0,80)}:null;
+ const alk=v=>(Array.isArray(v)?v:[]).filter(k=>typeof k==="string"&&ALGBY[k]).slice(0,12);
+ const ng=t.nogo&&typeof t.nogo==="object"?{sel:(Array.isArray(t.nogo.sel)?t.nogo.sel:[]).filter(v=>typeof v==="string").slice(0,20).map(v=>v.slice(0,40)),txt:str(t.nogo.txt).slice(0,80),al:alk(t.nogo.al),atxt:str(t.nogo.atxt).slice(0,60)}:null;
+ const ngx=v=>v&&typeof v==="object"?{sel:(Array.isArray(v.sel)?v.sel:[]).filter(x=>typeof x==="string").slice(0,20).map(x=>x.slice(0,40)),txt:str(v.txt).slice(0,80),al:alk(v.al),atxt:str(v.atxt).slice(0,60)}:null;
  const hv=v=>[0,1,2].includes(+v)?+v:1;
  const me=t.me&&typeof t.me==="object"?{set:!!t.me.set,heat:hv(t.me.heat),cycle:!!t.me.cycle,name:str(t.me.name).slice(0,20)}:null;
  let pa=null;if(t.partner&&typeof t.partner==="object"){const pt={},pdsh={};const P0=t.partner;
@@ -646,7 +647,7 @@ function dunnBoard(q){NOW=new Date();const toks=String(q).toLowerCase().split(/[
    if(nm.includes(sg)||ws.some(w=>nm.includes(w)))return 3;if(hay.includes(sg)||ws.some(w=>hay.includes(w)))return 2;
    if((syn&&(((syn.f||[]).includes(it.f))||(syn.t||[]).some(x=>it.T.has(x))))||it.f===sg)return 1;return 0;};});
  const dt=dislikeTerms(),out=[];
- for(const it of ITEMS){if(R[it.r].kind||filteredOut(R[it.r]))continue;if(it.days&&!it.days.includes(NOW.getDay()))continue;const mt=Math.max(...tests.map(f=>f(it)));if(!mt)continue;if(myRating(it.key)===1)continue;
+ for(const it of ITEMS){if(R[it.r].kind||filteredOut(R[it.r]))continue;const alc=allergyCheck(it);if(alc&&alc.hide)continue;if(it.days&&!it.days.includes(NOW.getDay()))continue;const mt=Math.max(...tests.map(f=>f(it)));if(!mt)continue;if(myRating(it.key)===1)continue;
   if(dt.tags.some(t=>it.T.has(t))||dt.words.some(w=>it.hay.includes(w)))continue;
   const r=R[it.r],st=openStatus(r),cm=commOf(it.key),my=myRating(it.key),tb=tasteBoost(it.T,it.f),buzz=!!it.say,rv=it.rv||[0,0];
   const score=(cm?cm.bayes:3.8)*2+clamp((rv[0]-1.5*rv[1])*.6,-2.5,2.5)+mt*.5+tb*.4+(my?(my-3)*.6:0)+(st.open?.4:-.8)-it.mi*.05;
@@ -657,7 +658,7 @@ function boardRowDunn(x){const r=x.r,min=Math.round(x.it.mi/30*60+2),qq=encodeUR
  const rvt=rvText(x.it);
  return {key:x.it.key,name:x.it.n,rest:r.n,desc:"",buzz:x.it.say,bl:"Google reviewers say",icon:ICON[x.it.f],
   comm:(rvt?" · "+rvt:"")+(x.my?" · You: "+x.my+"★":""),
-  chips:[x.it.mi+" mi · ~"+min+" min",{t:x.st.txt,on:x.st.open},"$".repeat(r.p)],
+  chips:[x.it.mi+" mi · ~"+min+" min",{t:x.st.txt,on:x.st.open},"$".repeat(r.p)].concat((()=>{const a=allergyCheck(x.it);return a&&a.risk&&a.risk.length?["⚠️ May have "+andList([...new Set(a.risk)])]:[];})()),
   links:[{l:"Photos on Google",u:"https://www.google.com/maps/search/?api=1&query="+qq+"&query_place_id="+r.pid,red:1},{l:"Directions",u:"https://www.google.com/maps/dir/?api=1&destination="+qq+"&destination_place_id="+r.pid}].concat(r.ord?[{l:"Order online",u:r.ord}]:[]),
   phone:r.ph,desc2:x.it.d};}
 function renderBoard(rows,title,sub){document.onkeydown=null;RES="board";SCREEN="board";
@@ -724,6 +725,28 @@ function mo(o,it){
  let P=0,g=0,n=0;for(const k in o.w){const w=o.w[k];if(w>0){if(o.any){P=Math.max(P,w);if(it.T.has(k))g=Math.max(g,w);}else{P+=w;if(it.T.has(k))g+=w;}}else if(it.T.has(k))n+=-w;}
  if(!P)return n?-Math.min(1,n/3):1;return Math.max(-1,Math.min(1,(g-n)/P));}
 let SURP=false,NOFILTER=false;
+// Allergies: "list" = the dish says it (hidden); "risk" = it often has it (warned). Menus online don't list everything.
+const ALG=[
+ {k:"peanut",l:"🥜 Peanuts",n:"peanut",list:/peanut|satay|goober/,risk:/pad thai|thai|kung pao|szechuan|sichuan|mole\b|chili crisp|egg roll|african|nutty|\bnuts?\b|trail mix|granola|candy bar|praline/},
+ {k:"treenut",l:"🌰 Tree nuts",n:"tree nut",list:/almond|cashew|walnut|pecan|pistachio|hazelnut|macadamia|praline|nutella|marzipan|pine nut|tree nut|amaretto/,risk:/pesto|baklava|biscotti|granola|trail mix|\bnuts?\b|nutty|korma|frangipane|turtle|butter pecan|mole\b|biryani/},
+ {k:"shellfish",l:"🦐 Shellfish",n:"shellfish",tag:"shellfish",list:/shrimp|crab|lobster|crawfish|crayfish|prawn|scallop|\bclams?\b|oyster|mussel|calamari|squid|octopus|shellfish|scampi|langostino/,risk:/seafood|gumbo|paella|jambalaya|\bboil\b|cioppino|bisque|etouffee|surf|sushi|poke|ceviche|fish sauce|fried rice|pad thai|po'? ?boy|tempura/},
+ {k:"fish",l:"🐟 Fish",n:"fish",list:/(?<!swedish )\bfish|salmon|tuna|\bcod\b|tilapia|flounder|catfish|trout|halibut|mahi|swordfish|anchov|sardine|snapper|grouper|haddock|\bbass\b|\beel\b|whitefish|pollock|perch/,risk:/seafood|sushi|poke|caesar|fish sauce|worcestershire|pad thai|ceviche|gumbo|bouillabaisse|tartar/,tagRisk:"seafood"},
+ {k:"dairy",l:"🥛 Dairy",n:"dairy",tag:"cheese",list:/cheese|milk|cream|butter(?!nut)|yogurt|ranch|alfredo|queso|mozzarella|parmesan|cheddar|latte|cappuccino|mocha|ice cream|milkshake|\bshakes?\b|frosty|custard|whey|ghee|paneer|feta|ricotta|tzatziki|gelato|frappuccino|blue cheese/,risk:/chocolate|cake|cookie|brownie|biscuit|gravy|mashed|pancake|waffle|pastry|donut|doughnut|muffin|croissant|scone|pie\b|creamy|dessert|smoothie|chowder|bisque|curry/,tagRisk:"creamy"},
+ {k:"egg",l:"🥚 Eggs",n:"egg",list:/\beggs?\b|omelet|frittata|quiche|benedict|\bmayo|aioli|meringue|custard|french toast|carbonara|egg roll|egg salad|deviled|egg noodle/,risk:/pancake|waffle|cake|cookie|brownie|pastry|donut|doughnut|muffin|batter|breaded|fried rice|noodle|pasta|caesar|tempura|crepe|hollandaise|tartar|meatball|burger|brioche|ramen|dumpling/},
+ {k:"soy",l:"🫘 Soy",n:"soy",list:/\bsoy|tofu|edamame|tempeh|miso|teriyaki|tamari|hoisin/,risk:/stir.?fry|fried rice|lo mein|chow mein|ramen|sushi|poke|asian|glaze|general tso|orange chicken|sesame chicken|bulgogi|katsu|veggie burger|protein bar/,famRisk:"asian"},
+ {k:"wheat",l:"🌾 Wheat / gluten",n:"wheat",list:/bread|\bbuns?\b|sandwich|\bsubs?\b|\bwraps?\b|pizza|pasta|spaghetti|noodle|burger|biscuit|pancake|waffle|croissant|bagel|toast|cake|cookie|donut|doughnut|pastry|\bpie\b|breaded|tender|nugget|batter|flour|wheat|seitan|cracker|pretzel|\brolls?\b|calzone|stromboli|gyro|pita|naan|dumpling|ramen|udon|lo mein|chow mein|empanada|quesadilla|burrito|tortilla|muffin|brownie|cereal|crouton|panini|hoagie|po'? ?boy|cheesesteak|biscotti|wafer|twinkie|oreo|pop-tart/,risk:/fried|soy sauce|teriyaki|gravy|soup|tempura|meatball|beer|malt|seasoned|crispy/},
+ {k:"sesame",l:"Sesame",n:"sesame",list:/sesame|tahini|hummus|halva|benne|everything bagel/,risk:/\bbuns?\b|bagel|burger|sushi|poke|stir.?fry|teriyaki|bulgogi|asian|falafel|shawarma|baba ganoush|bread/,famRisk:"asian"}];
+const ALGBY=Object.fromEntries(ALG.map(a=>[a.k,a]));
+function allergyNow(){const ng=CURI===1?((partner()||{}).nogo):MEM.taste.nogo;return {al:((ng&&ng.al)||[]).filter(k=>ALGBY[k]),txt:String((ng&&ng.atxt)||"").toLowerCase()};}
+function allergyWords(txt){return txt.split(/,|;|\/|\band\b|\n/).map(t=>t.trim().replace(/[^a-z\s'-]/g,"").trim()).filter(t=>t.length>=3).flatMap(t=>t.endsWith("s")?[t,t.slice(0,-1)]:[t]);}
+function allergyNames(A){return A.al.map(k=>ALGBY[k].n).concat(A.txt?allergyWords(A.txt).filter((w,i,a)=>!a.includes(w+"s")):[]);}
+function allergyCheck(it){const A=allergyNow();if(!A.al.length&&!A.txt)return null;const h=it.hay,risk=[];
+ for(const k of A.al){const a=ALGBY[k];
+  if(a.list.test(h)||(a.tag&&it.T.has(a.tag)))return {hide:true};
+  if(a.risk.test(h)||(a.tagRisk&&it.T.has(a.tagRisk))||(a.famRisk&&it.f===a.famRisk))risk.push(a.n);}
+ if(A.txt&&allergyWords(A.txt).some(w=>h.includes(w)))return {hide:true};
+ return {hide:false,risk,names:allergyNames(A)};}
+function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 function filters(){return (MEM.taste&&MEM.taste.filters)||{};}
 function filteredOut(r){if(!r||r.kind||NOFILTER)return false;const f=filters();return !!((f.noFast&&r.fast)||(f.noChain&&r.chain));}
 function scoreItem(it){
@@ -757,6 +780,9 @@ function scoreItem(it){
  for(const d of DUELS){const v=duelM(d,it);num+=TUNE.dw*v;den+=TUNE.dw;if(d.pick>=0&&v>.3){const c=IBY[d.ids[d.pick]];if(c)for(const t of c.T)if(it.T.has(t)&&(TW[t]==null||TW[t]>=1))hit.add(t);}}
  for(const a of ADJ){if(a.x)hard(a.x);if(a.w&&Object.keys(a.w).length){const v=mo(a,it);num+=2*v;den+=2;}}
  const dt=dislikeTerms();if(dt.tags.length||dt.words.length){if(dt.tags.some(t=>it.T.has(t))||dt.words.some(w=>it.hay.includes(w)))ex=true;}
+ const alc=allergyCheck(it);if(alc){if(alc.hide)ex=true;else{
+  if(alc.risk.length)warn.unshift("⚠️ This kind of dish often has "+andList([...new Set(alc.risk)])+". Ask before you order.");
+  warn.push(kd==="store"?"Check the label for "+andList(alc.names)+".":kd==="home"?"Check your ingredients for "+andList(alc.names)+".":"Tell them about your "+andList(alc.names)+" allergy when you order.");}}
  const st=openStatus(r);
  const rv=it.rv||[0,0],rq=rv[0]-1.5*rv[1];
  const pd=MEM.taste.pending,rec=pd&&pd.k===it.key&&Date.now()-(+pd.at||0)<48*3600e3;
@@ -835,7 +861,7 @@ function teaseFor(o,it){const rated=(MEM.taste&&MEM.taste.rated)||[];
  const lo=rated.find(x=>x.r<=2&&hit(x));if(lo)return "Really? You gave the "+lo.n+" "+lo.r+" star"+(lo.r>1?"s":"")+" last time.";
  const hi=rated.find(x=>x.r>=5&&hit(x));if(hi&&Math.random()<.5)return "Ooh, like the "+hi.n+" you gave 5 stars? Fine. Respect.";
  return TEASE[Math.floor(Math.random()*TEASE.length)];}
-window.CRAVINGS_T={teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
+window.CRAVINGS_T={allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
 function maybeTease(quip,o,it){TAPS++;const since=TAPS-LASTTEASE,rated=(MEM.taste&&MEM.taste.rated)||[];
  const lowHit=rated.some(x=>x.r<=2)&&since>=2&&/^Really\?/.test(teaseFor(o,it));
  if(!lowHit&&!(since>=3&&Math.random()<.75))return quip;
@@ -901,8 +927,8 @@ function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.p
 let NOGO=false;
 function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]).map(l=>Q.dislike.o.findIndex(o=>o.l===l)).filter(i=>i>=0);
  const me=MEM.taste.me,sp=Q.dislike.o.findIndex(o=>o.l==="Spicy food");if(me&&me.heat===0&&sp>=0&&!idx.includes(sp)){idx.push(sp);const ni=idx.findIndex(i=>Q.dislike.o[i].ns);if(ni>=0)idx.splice(ni,1);}if(idx.length||ng.txt){ANS.dislike=idx;TXT.dislike=ng.txt||"";NOGO=true;}}
-function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(l=>l!=="I'm not sure");const txt=String(TXT.dislike||"").slice(0,80);if(!sel.length&&!txt)return;MEM.taste.nogo={sel,txt};saveTaste();}
-function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);return a.join(", ");}
+function saveNogo(){const sel=(ANS.dislike||[]).map(i=>Q.dislike.o[i].l).filter(l=>l!=="I'm not sure");const txt=String(TXT.dislike||"").slice(0,80);if(!sel.length&&!txt)return;const old=MEM.taste.nogo||{};MEM.taste.nogo={sel,txt,al:old.al||[],atxt:old.atxt||""};saveTaste();}
+function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]).slice();if(ng.txt)a.push(ng.txt);const al=((ng.al||[]).filter(k=>ALGBY[k]).map(k=>ALGBY[k].n)).concat(ng.atxt?[ng.atxt]:[]);if(al.length)a.push("allergies: "+al.join(", "));return a.join(", ");}
 function resetGame(){NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
 function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
@@ -1026,12 +1052,15 @@ function keepGuessing(){const w=CARDS[0];if(!w||!w.src)return;const id=w.src.it.
  const fl=flowFor(),inf=fl.pool.filter(x=>asked(x)&&!ANS[x].every(i=>Q[x].o[i].ns)).length+DUELS.length;EXTRA+=3;MINX=inf+2;QUIP="Hmm, not that. Let me dig deeper…";
  const n=nextQ();if(n==="duel")renderDuel();else if(n)renderQ(n);else finish();}
 function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const isP=w===1,pa=partner(),src=isP?(pa||{}):(MEM.taste.me||{}),ng=isP?(pa&&pa.nogo):MEM.taste.nogo;
- const sel=new Set((ng&&ng.sel)||[]);let heat=[0,1,2].includes(src.heat)?src.heat:1;const opts=Q.dislike.o.filter(o=>o.l!=="I'm not sure");
+ const sel=new Set((ng&&ng.sel)||[]);let heat=[0,1,2].includes(src.heat)?src.heat:1;const opts=Q.dislike.o.filter(o=>o.l!=="I'm not sure");const alg=new Set((ng&&ng.al)||[]);
  app.innerHTML='<div class="print">'+host(isP?"Set up your person's food profile once. I'll remember it.":"One-time setup: tell me what you never eat, and I'll never suggest it.")+
  '<p class="qt">'+(isP?"Your person's food profile":"Your food profile")+'</p><p class="hint">'+(isP?"Answer these with them. It's saved, so you only do this once.":"Saved to your profile, so you only do this once. Change it anytime.")+'</p>'+
  '<label class="tl" for="fpn">'+(isP?"Their name":"Your name (shows when you pick together)")+'</label><input class="tin" id="fpn" maxlength="20" autocomplete="off" placeholder="'+(isP?"Their name":"Your name")+'" value="'+esc(isP?((pa&&pa.name)||""):((MEM.taste.me&&MEM.taste.me.name)||""))+'">'+
  '<p class="sh">'+(isP?"What do they never eat?":"What do you never eat?")+'</p><div class="opts grid" id="fpo">'+opts.map(o=>'<button type="button" class="opt'+(o.ns?' ns':'')+'" data-l="'+esc(o.l)+'" aria-pressed="'+sel.has(o.l)+'">'+esc(o.l)+'</button>').join('')+'</div>'+
  '<label class="tl" for="fpt">Anything else? (optional)</label><input class="tin" id="fpt" maxlength="80" autocomplete="off" placeholder="e.g. olives, cilantro" value="'+esc((ng&&ng.txt)||"")+'">'+
+ '<p class="sh">'+(isP?"Their allergies":"Allergies")+'</p><p class="hint">I hide dishes whose menu lists it and flag ones that often have it. Menus online don’t list everything, so always tell the restaurant.</p>'+
+ '<div class="opts grid" id="fpa">'+ALG.map(a=>'<button type="button" class="opt" data-a="'+a.k+'" aria-pressed="'+alg.has(a.k)+'">'+esc(a.l)+'</button>').join('')+'</div>'+
+ '<label class="tl" for="fpat">Another allergy? (optional)</label><input class="tin" id="fpat" maxlength="60" autocomplete="off" placeholder="e.g. coconut, mustard" value="'+esc((ng&&ng.atxt)||"")+'">'+
  '<p class="sh">Heat level</p><div class="opts" id="fph">'+["🥛 Mild only, no spicy food","🌶️ Some heat is fine","🔥 Love it hot"].map((l,i)=>'<button type="button" class="opt" data-h="'+i+'" aria-pressed="'+(heat===i)+'">'+esc(l)+'</button>').join('')+'</div>'+
  '<label class="toggle"><input type="checkbox" id="fpc"'+(src.cycle?' checked':'')+'><span><b>Ask about period cravings</b><br><span class="note">Optional. Adds a choice to the body check; the answer is only used for that game.</span></span></label>'+
  '<div class="row"><button class="btn" id="fps" type="button">Save</button><button class="btn ghost" id="fpx" type="button">Cancel</button>'+(isP&&pa?'<button class="link" id="fpd" type="button">Remove this profile</button>':'')+'</div></div>';
@@ -1039,8 +1068,9 @@ function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const is
  const nsL=(opts.find(o=>o.ns)||{}).l;
  app.querySelectorAll("#fpo .opt").forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.l;if(sel.has(l))sel.delete(l);else{if(l===nsL)sel.clear();else sel.delete(nsL);sel.add(l);}draw();}));
  app.querySelectorAll("#fph .opt").forEach(b=>b.addEventListener("click",()=>{heat=+b.dataset.h;draw();}));
+ app.querySelectorAll("#fpa .opt").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.a;if(alg.has(k))alg.delete(k);else alg.add(k);b.setAttribute("aria-pressed",alg.has(k));}));
  document.getElementById("fps").addEventListener("click",()=>{const name=document.getElementById("fpn").value.trim().slice(0,20),txt=document.getElementById("fpt").value.trim().slice(0,80),cyc=document.getElementById("fpc").checked;
-  const list=[...sel];if(!list.length&&!txt&&nsL)list.push(nsL);const nogo={sel:list,txt};
+  const list=[...sel];if(!list.length&&!txt&&nsL)list.push(nsL);const atxt=document.getElementById("fpat").value.trim().slice(0,60),nogo={sel:list,txt,al:ALG.map(a=>a.k).filter(k=>alg.has(k)),atxt};
   if(isP){MEM.taste.partner=Object.assign(pa||{tags:{},dish:{}},{name:name||"Partner",nogo,heat,cycle:cyc});store.set("craving-who","duo");toast("Saved "+(name||"your person")+"'s food profile.");}
   else{MEM.taste.nogo=nogo;MEM.taste.me={set:true,heat,cycle:cyc,name};NOGO=false;toast("Saved. I'll never suggest those.");}
   saveTaste();(after||renderLocation)();});
@@ -1231,6 +1261,7 @@ function profileTextSolo(){const lines=[];
  if(ANS.meal&&!ORDER.includes("meal"))lines.push("Meal: "+MEALNAME[ANS.meal[0]]);
  if(!ORDER.includes("dislike")&&ANS.dislike&&ANS.dislike.length)lines.push((COUPLE?"Never eats: ":"Never eats (saved): ")+ANS.dislike.map(i=>Q.dislike.o[i].l).join(", "));
  if(TXT.dislike)lines.push("Also never eats: "+TXT.dislike);
+ {const A=allergyNow();if(A.al.length||A.txt)lines.push("ALLERGIES (never include, not even traces): "+andList(allergyNames(A)));}
  if(ANS.flavor&&!ORDER.includes("flavor"))lines.push("Flavors (follow-up): "+ANS.flavor.map(i=>Q.flavor.o[i].l).join(", "));
  if(REJ.items.size)lines.push("Rejected: "+ITEMS.filter(it=>REJ.items.has(it.id)).map(it=>it.n+" ("+R[it.r].n+")").join("; "));
  if(!ORDER.length)lines.push("No quiz answers: they asked to be surprised. Lean on their learned taste and what's open now.");
