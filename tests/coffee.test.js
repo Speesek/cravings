@@ -17,11 +17,11 @@ let ok = 0; const t = async (n, fn) => { await fn(); ok++; console.log("  ✓ " 
 await t("sign in; warm up the area once", async () => {
   await pg.goto(B); await pg.waitForSelector("#signf"); await pg.fill("#em", "coffee@example.com"); await pg.fill("#pw", "pizza123");
   await pg.click("#signf button"); await pg.waitForSelector("#locf");
-  await pg.click("#useme"); await pg.waitForSelector(".opt, #scard", { timeout: 120000 });
+  await pg.click("#useme"); await pg.click("#go"); await pg.waitForSelector(".opt, #scard", { timeout: 120000 });
   if (await pg.$("#fps")) await pg.click("#fps");
 });
 await t("☕ Just coffee skips 'What are we eating?', asks coffee pairs, and picks a coffee drink", async () => {
-  await pg.goto(B); await pg.waitForSelector("#coffee"); await pg.click("#coffee");
+  await pg.goto(B); await pg.waitForSelector('[data-mode="coffee"]'); await pg.click('[data-mode="coffee"]'); await pg.click("#go");
   try { await pg.waitForSelector(".opt, #scard, .dcard", { timeout: 20000 }); } catch (e) { console.log("SCREEN:", (await pg.textContent("#app")).slice(0, 400)); throw e; }
   const titles = [], groups = [];
   for (let i = 0; i < 25; i++) {
@@ -40,7 +40,7 @@ await t("☕ Just coffee skips 'What are we eating?', asks coffee pairs, and pic
   console.log("    questions: " + titles.filter(Boolean).join(" | ")); console.log("    pick: " + (await pg.textContent(".wn")));
 });
 await t("the bite pair offers 'Just the drink' instead of Neither", async () => {
-  await pg.goto(B); await pg.waitForSelector("#coffee"); await pg.click("#coffee");
+  await pg.goto(B); await pg.waitForSelector('[data-mode="coffee"]'); await pg.click('[data-mode="coffee"]'); await pg.click("#go");
   for (let i = 0; i < 25; i++) {
     await pg.waitForTimeout(250); if (await pg.$(".wn")) break;
     const qt = await pg.textContent(".qt").catch(() => "");
@@ -53,6 +53,8 @@ await t("the bite pair offers 'Just the drink' instead of Neither", async () => 
 });
 await t("the How far? buttons don't flip Just me / Me + my person", async () => {
   await pg.goto(B); await pg.waitForSelector("#locf"); await pg.waitForTimeout(1200);
+  assert.equal(await pg.getAttribute('[data-mode="coffee"]', "aria-pressed"), "true", "Just coffee stays picked");
+  assert.match(await pg.textContent("#go"), /coffee/i);
   const before = await pg.evaluate(() => localStorage.getItem("craving-who"));
   await pg.click('.seg.far [data-mi="20"]'); await pg.waitForTimeout(500);
   assert.equal(await pg.evaluate(() => localStorage.getItem("craving-who")), before);

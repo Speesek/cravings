@@ -38,6 +38,8 @@ export const google = {
       shortFormattedAddress: f.addr, formattedAddress: f.addr + ", DE", location: { latitude: f.lat, longitude: f.lng },
       regularOpeningHours: { periods: periods(f.h) }, currentOpeningHours: { openNow: true }, priceLevel: PL[f.p] || undefined,
       rating: f.rt, userRatingCount: f.rn, nationalPhoneNumber: f.ph, googleMapsUri: "https://maps.google.com/?cid=" + id.length,
+      // about a third of places don't deliver, so delivery games have something to skip
+      delivery: f.name.length % 3 !== 0, takeout: true, dineIn: f.type !== "meal_takeaway",
       openingDate: id.includes("Taco") ? { year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: 1 } : undefined,
       reviews: (Array.isArray(f.dishes) ? f.dishes : []).slice(0, 4).map((x, i) => ({ rating: 5 - (i % 2), relativePublishTimeDescription: (i + 1) + " months ago",
         text: { text: "Stopped in on a road trip. The " + x.name.toLowerCase() + " was " + ["unreal, honestly the best around", "really good and came out fast", "huge and so good", "worth the drive"][i] + "! Parking was easy." },

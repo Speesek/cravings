@@ -36,7 +36,7 @@ await t("Titan picks Friends, adds Sam and Alex, sends invites and plays", async
   host = await phone("titan@example.com");
   await host.click('.segb[data-who="group"]'); await host.waitForSelector('.segb[data-who="group"][aria-pressed="true"]');
   assert.match(await host.textContent("#locf .btn"), /Read our minds/);
-  await host.click("#useme"); await reach(host, "#gadd");
+  await host.click("#useme"); await host.click("#go"); await reach(host, "#gadd");
   await host.click('#gmeal [data-m="2"]');
   for (const [n, e] of [["Sam", "sam@example.com"], ["Alex", "alex@example.com"]]) { await host.fill("#gname", n); await host.fill("#gmail", e); await host.click("#gadd button"); }
   assert.equal(await host.$$eval('#gfr [aria-pressed="true"]', b => b.length), 2);
@@ -69,12 +69,12 @@ await t("Alex answers last; everyone gets the same spot with a dish for each per
 });
 await t("friends are saved: Sam now has Titan, Titan has Sam and Alex", async () => {
   await sam.goto(B); await sam.waitForSelector("#locf"); await sam.waitForTimeout(1200);
-  await sam.click('.segb[data-who="group"]'); await sam.click("#useme"); await reach(sam, "#gadd");
+  await sam.click('.segb[data-who="group"]'); await sam.click("#useme"); await sam.click("#go"); await reach(sam, "#gadd");
   assert.match(await sam.textContent("#gfr"), /Titan/);
 });
 await t("My person: invite by email, they join with the texted link (different email)", async () => {
   await host.goto(B); await host.waitForSelector("#locf"); await host.waitForTimeout(1000);
-  await host.click('.segb[data-who="duo"]'); await host.click("#coffee"); await reach(host, "#gadd");
+  await host.click('.segb[data-who="duo"]'); await host.click('[data-mode="coffee"]'); await host.click("#go"); await reach(host, "#gadd");
   assert.ok(await host.$('#gmeal [data-m="5"][aria-pressed="true"]'), "Just coffee picks coffee");
   await host.fill("#gname", "Pat"); await host.fill("#gmail", "pat@example.com"); await host.click("#gadd button");
   await host.click("#ggo"); assert.ok(await play(host, ".gpeople"));

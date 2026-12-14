@@ -40,7 +40,7 @@ await t("sign-in screen first", async () => {
   await shot("2home");
 });
 await t("use my location: finds everything nearby and starts the game", async () => {
-  await pg.click("#useme");
+  await pg.click("#useme"); await pg.click("#go");
   await pg.waitForSelector(".opt, #fps, .dcard", { timeout: 90000 });
   await shot("3first");
 });
@@ -85,7 +85,7 @@ await t("after 5 picks the app asks to come back tomorrow", async () => {
   const me = await (await fetch(B + "/api/me", { headers: { Authorization: "Bearer " + tok } })).json();
   for (let g = me.remaining; g > 0; g--) await fetch(B + "/api/details", { method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify({ ids: ["ChIJmockStarbucksLongNeck01"], game: "x" + g }) });
   await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click('[data-who="solo"]');
-  await pg.click("#useme"); await pg.waitForTimeout(2500);
+  await pg.click("#useme"); await pg.click("#go"); await pg.waitForTimeout(2500);
   assert.match(await pg.textContent("#app"), /used your 5 free picks/); await shot("8limit");
 });
 console.log("\n" + ok + " UI checks passed. Page errors: " + (errs.length ? errs.join(" | ") : "none"));

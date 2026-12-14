@@ -17,7 +17,7 @@ def rep(old, new, count=1, regex=False):
         s = s.replace(old, new)
 
 # ---- brand ----
-rep('<title>What Am I Craving?</title>', '<title>Cravings</title><meta name="description" content="Hungry but can’t decide? Answer a few fun questions and Cravings finds the exact dish you’re craving from everything nearby."><meta name="theme-color" content="#d4472f"><link rel="manifest" href="/manifest.webmanifest">')
+rep('<title>What Am I Craving?</title>', '<title>Cravings</title><meta name="description" content="Hungry but can’t decide? Answer a few fun questions and Cravings finds the exact dish you’re craving from everything nearby."><meta name="theme-color" content="#7b52cf"><link rel="manifest" href="/manifest.webmanifest">')
 rep('<h1 class="logo">What am I craving?</h1>', '<h1 class="logo">Cravings</h1>')
 rep('<p>Hungry but can’t decide? Answer a few quick, fun questions and I’ll find the dish you’re craving. Just you, or with your favorite person.</p>',
     '<p>Hungry but can’t decide? Answer a few fun questions and I’ll find the exact dish you’re craving from everything nearby. Just you, or with your favorite person.</p>')

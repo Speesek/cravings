@@ -19,7 +19,7 @@ const screen = () => pg.evaluate(() => ({
   title: (document.querySelector(".qt") || {}).textContent || "", opts: document.querySelectorAll(".opt").length,
   duel: !!document.querySelector(".dcard"), win: !!document.querySelector(".wn"), neither: !!document.querySelector("#neither"),
   multi: /Pick as many|Pick all|Pick any/.test(document.body.textContent) }));
-async function newGame() { await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click("#useme"); await pg.waitForSelector(".opt, #scard, .dcard", { timeout: 90000 }); }
+async function newGame() { await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click("#useme"); await pg.click("#go"); await pg.waitForSelector(".opt, #scard, .dcard", { timeout: 90000 }); }
 async function tapSetup(s) { if (await pg.$("#fps")) { await pg.click("#fps"); return false; } const o = await pg.$$(".opt"); await o[Math.min(1, o.length - 1)].click(); const nx = await pg.$("#next"); if (nx) await nx.click(); return true; }
 
 await t("sign in", async () => {

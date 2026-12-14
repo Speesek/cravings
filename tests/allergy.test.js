@@ -40,7 +40,7 @@ await t("the food profile has an Allergies section; picks are saved and come bac
   await pg.click("#fpx");
 });
 await t("dishes that list a peanut are hidden; everyday ones get a reminder", async () => {
-  await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click("#useme"); await pg.waitForSelector(".opt, #scard", { timeout: 90000 });
+  await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click("#useme"); await pg.click("#go"); await pg.waitForSelector(".opt, #scard", { timeout: 90000 });
   for (const n of ["Reese's Peanut Butter Cups", "Snickers", "Planters Salted Peanuts", "Peanut M&M's"]) assert.deepEqual(await T("allergy", n), { hide: true }, n);
   const kk = await T("allergy", "Kit Kat"); assert.equal(kk.hide, false); assert.deepEqual(kk.risk, []); assert.ok(kk.names.includes("peanut"));
   const tm = await T("allergy", "Trail Mix"); assert.equal(tm.hide, false); assert.ok(tm.risk.includes("peanut"), "trail mix is risky for peanuts");

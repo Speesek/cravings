@@ -14,7 +14,7 @@ pg.on("pageerror", e => errs.push(e.message)); await pg.route("**/fonts.googleap
 let ok = 0; const t = async (n, fn) => { await fn(); ok++; console.log("  ✓ " + n); };
 await t("the pick shows Google reviewers' own words about that dish, with credit", async () => {
   await pg.goto(B); await pg.waitForSelector("#signf"); await pg.fill("#em", "says@example.com"); await pg.fill("#pw", "pizza123");
-  await pg.click("#signf button"); await pg.waitForSelector("#locf"); await pg.click("#useme");
+  await pg.click("#signf button"); await pg.waitForSelector("#locf"); await pg.click("#useme"); await pg.click("#go");
   for (let i = 0; i < 60; i++) {
     await pg.waitForTimeout(300); if (await pg.$(".wn")) break;
     if (await pg.$("#fps")) { await pg.click("#fps"); continue; }

@@ -19,13 +19,14 @@ await t("sign in", async () => {
   await pg.goto(B); await pg.waitForSelector("#signf"); await pg.fill("#em", "wait@example.com"); await pg.fill("#pw", "pizza123");
   await pg.click("#signf button"); await pg.waitForSelector("#locf");
 });
-await t("How far? starts at 10 miles", async () => {
+await t("How far? starts at 5 miles", async () => {
   const on = await pg.$$eval(".seg.far .segb", b => b.map(x => x.textContent + ":" + x.getAttribute("aria-pressed")));
-  assert.deepEqual(on, ["5 mi:false", "10 mi:true", "20 mi:false"]);
+  assert.deepEqual(on, ["5 mi:true", "10 mi:false", "20 mi:false"]);
+  await pg.click('.seg.far [data-mi="10"]'); await pg.waitForSelector('.seg.far [data-mi="10"][aria-pressed="true"]');
 });
 let shot = false;
 await t("the first visit shows the donut, a filling progress bar and rotating jokes", async () => {
-  await pg.click("#useme"); await pg.waitForSelector("#wbar", { timeout: 30000 });
+  await pg.click("#useme"); await pg.click("#go"); await pg.waitForSelector("#wbar", { timeout: 30000 });
   const jokes = new Set(), widths = [];
   for (let i = 0; i < 40; i++) {
     if (!(await pg.$("#wbar"))) break;
@@ -42,8 +43,9 @@ await t("the first visit shows the donut, a filling progress bar and rotating jo
 await t("picking 5 miles is remembered and reloads the area at 5 miles", async () => {
   await pg.goto(B); await pg.waitForSelector("#locf"); await pg.waitForTimeout(1200);
   await pg.click('.seg.far [data-mi="5"]'); await pg.waitForSelector('.seg.far [data-mi="5"][aria-pressed="true"]');
-  await pg.waitForTimeout(800); await pg.goto(B); await pg.waitForSelector('.seg.far [data-mi="5"][aria-pressed="true"]', { timeout: 8000 });
-  miSeen.length = 0; await pg.click("#useme"); await pg.waitForSelector(".opt, #scard", { timeout: 120000 });
+  // the reload may already warm the area in the background; either way it must be at 5 miles
+  await pg.waitForTimeout(800); miSeen.length = 0; await pg.goto(B); await pg.waitForSelector('.seg.far [data-mi="5"][aria-pressed="true"]', { timeout: 8000 });
+  await pg.click("#useme"); await pg.click("#go"); await pg.waitForSelector(".opt, #scard", { timeout: 120000 });
   assert.ok(miSeen.length && miSeen.every(m => m === 5), "asked for 5 miles: " + miSeen.join(","));
 });
 console.log("\n" + ok + " wait-screen checks passed. Page errors: " + (errs.length ? errs.join(" | ") : "none"));

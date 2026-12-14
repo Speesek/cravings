@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cravings</title><meta name="description" content="Hungry but can’t decide? Answer a few fun questions and Cravings finds the exact dish you’re craving from everything nearby."><meta name="theme-color" content="#d4472f"><link rel="manifest" href="/manifest.webmanifest">
+<title>Cravings</title><meta name="description" content="Hungry but can’t decide? Answer a few fun questions and Cravings finds the exact dish you’re craving from everything nearby."><meta name="theme-color" content="#7b52cf"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400..700;1,9..144,0..100,400..600&display=swap" rel="stylesheet">
 <style>
@@ -12,11 +12,11 @@
    PICTURE: soft food illustrations in tinted circles, one small orb mark, real photos when players add them.
    COLOUR and TYPE: oat paper, sage, terracotta and blush; Fraunces for headlines, DM Sans for everything else.
    LAYOUT: one airy card, thin progress line on top, big rounded choices, a reveal card, then the runners-up. */
-:root{color-scheme:light;--bg:#fffaf5;--bg2:#fff0e7;--paper:#ffffff;--ink:#24324a;--mute:#5a6679;--edge:#f0dcd0;--line:#f5e8df;--soft:#ffeadf;--chip:#fff4ee;--sage:#16756d;--sage-t:#e3f5f2;--clay:#d4472f;--clay-t:#ffe6de;--blush:#ffb8a6;--onc:#fff;--ons:#fff;--red:var(--clay);--mus:var(--blush);--sky:var(--sage);--shadow:0 1px 2px rgba(36,50,74,.05),0 10px 30px rgba(212,71,47,.08)}
+:root{color-scheme:light;--bg:#fbf8ff;--bg2:#f2ecff;--paper:#ffffff;--ink:#2e2548;--mute:#686180;--edge:#e4daf5;--line:#eee8f9;--soft:#efe6ff;--chip:#f7f3ff;--sage:#bf513b;--sage-t:#ffece6;--clay:#7b52cf;--clay-t:#eee6ff;--blush:#d6c2ff;--onc:#fff;--ons:#fff;--red:var(--clay);--mus:var(--blush);--sky:var(--sage);--shadow:0 1px 2px rgba(46,37,72,.05),0 10px 30px rgba(123,82,207,.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg);
- background-image:radial-gradient(60vmax 40vmax at 110% -10%,rgba(255,184,166,.55),transparent 60%),radial-gradient(50vmax 40vmax at -20% 30%,rgba(92,200,189,.30),transparent 60%);background-attachment:fixed}
+ background-image:radial-gradient(60vmax 40vmax at 110% -10%,rgba(214,194,255,.55),transparent 60%),radial-gradient(50vmax 40vmax at -20% 30%,rgba(255,196,170,.30),transparent 60%);background-attachment:fixed}
 .serif,.logo,.qt,.wn,h2,.sh,.ribbon,.reel{font-family:Fraunces,Georgia,"Times New Roman",serif}
 .top{max-width:660px;margin:0 auto;padding:30px max(5vw,18px) 18px;color:var(--ink)}
 .logo{font-weight:600;font-size:clamp(34px,9vw,48px);line-height:1.02;margin:0;letter-spacing:-.01em;text-wrap:balance;font-variation-settings:"SOFT" 100,"opsz" 144}
@@ -89,7 +89,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;ove
 .where{color:var(--mute);font-size:13.5px;margin:0}
 .stage{position:relative;width:150px;height:150px;margin:14px auto 4px}
 .rays{display:none}
-.stage .plate{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--paper),var(--soft) 70%);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--edge),0 12px 30px rgba(212,71,47,.12);animation:bloom .9s ease-out}
+.stage .plate{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--paper),var(--soft) 70%);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--edge),0 12px 30px rgba(123,82,207,.12);animation:bloom .9s ease-out}
 .stage .plate svg{width:76px;height:76px}
 .stage .plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .wn{font-weight:600;font-size:clamp(32px,8.6vw,44px);line-height:1.05;margin:8px 0 6px;letter-spacing:-.015em;text-wrap:balance;font-variation-settings:"SOFT" 100,"opsz" 144}
@@ -140,7 +140,7 @@ details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5p
 .says .sayp{margin:8px 0 0;font-size:14px;color:var(--mute)}
 .farrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:12px}.farl{flex:none;font-size:14px;font-weight:600;color:var(--mute)}.seg.far{flex:1 1 auto;max-width:300px;width:auto;margin:0}
 @media (prefers-reduced-motion:reduce){.dwait{animation:none}.wbar span{transition:none}}
-.orbwait{width:96px;height:96px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 45%,var(--sage) 100%);box-shadow:0 0 0 10px var(--sage-t),0 0 60px rgba(242,107,91,.35);animation:breathe 1.3s ease-in-out infinite}
+.orbwait{width:96px;height:96px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 45%,var(--sage) 100%);box-shadow:0 0 0 10px var(--sage-t),0 0 60px rgba(165,135,232,.35);animation:breathe 1.3s ease-in-out infinite}
 .reelbox{margin:8px auto 14px;max-width:460px}
 .reel{height:64px;display:grid;place-items:center;font-size:clamp(22px,6vw,28px);font-style:italic;color:var(--mute);overflow:hidden}
 .reel span{display:block;animation:fadein .35s ease-out}
@@ -173,9 +173,9 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .photos{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px}
 .ph{flex:none;position:relative;width:96px;height:96px;border:0;border-radius:18px;overflow:hidden;padding:0;background:var(--chip);cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(20,30,45,.75));color:#fff;font-size:12.5px;line-height:1.2;padding:10px 6px 4px}
+.ph span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(30,20,50,.75));color:#fff;font-size:12.5px;line-height:1.2;padding:10px 6px 4px}
 .addph{flex:none;display:grid;place-items:center;width:96px;height:96px;border:1.5px dashed var(--edge);border-radius:18px;font-weight:600;font-size:13.5px;cursor:pointer;text-align:center;background:var(--paper);color:var(--mute)}
-.sheet{position:fixed;inset:0;background:rgba(20,30,45,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:70;padding:16px}
+.sheet{position:fixed;inset:0;background:rgba(30,20,50,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:70;padding:16px}
 .sheetbox{background:var(--paper);color:var(--ink);border-radius:24px;padding:18px;max-width:520px;width:100%;box-shadow:var(--shadow)}
 .sheetbox img.big{width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:var(--chip);display:block}
 .stars.big .star{width:54px;height:54px;font-size:24px}
@@ -187,14 +187,14 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .recipe .sh{margin:6px 0 8px}
 .ing{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
 .ing label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.ing input{width:21px;height:21px;flex:none;margin-top:2px;accent-color:#16756d}
+.ing input{width:21px;height:21px;flex:none;margin-top:2px;accent-color:#bf513b}
 .ing input:checked+span{text-decoration:line-through;color:var(--mute)}
 .steps2{margin:0;padding-left:24px;display:grid;gap:8px}
 /* dish rounds */
 .duel{display:grid;gap:10px;margin:12px 0 6px}
 .duel.d2,.duel.d4,.duel.d5,.duel.d6{grid-template-columns:1fr 1fr}.duel.d3{grid-template-columns:1fr}
 .duel.d5 .dcard,.duel.d6 .dcard{padding:12px 8px}.duel.d5 .dcard svg,.duel.d6 .dcard svg{width:40px;height:40px}.duel.d5 small,.duel.d6 small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 14px;border:1.5px solid var(--edge);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15.5px/1.25 "DM Sans",sans-serif;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 1px 2px rgba(36,50,74,.04)}
+.dcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 14px;border:1.5px solid var(--edge);border-radius:22px;background:var(--paper);color:var(--ink);font:500 15.5px/1.25 "DM Sans",sans-serif;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 1px 2px rgba(46,37,72,.04)}
 .dcard svg{width:54px;height:54px;flex:none;padding:8px;border-radius:50%;background:var(--soft);box-sizing:content-box}
 .duel.d5 .dcard svg,.duel.d6 .dcard svg{padding:6px}
 .duel.d3 .dcard{flex-direction:row;text-align:left;gap:14px}
@@ -227,10 +227,10 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .hand .big{font-size:64px;line-height:1;margin:6px 0 10px}
 .names{display:grid;gap:10px;margin-top:8px}
 .toggle{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:16px;background:var(--chip);margin-top:12px;cursor:pointer}
-.toggle input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#16756d}
+.toggle input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#bf513b}
 .seg{display:flex;gap:4px;background:var(--chip);border-radius:999px;padding:4px;margin:16px 0 6px;width:100%}
 .segb{flex:1;min-height:46px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 15px/1.2 "DM Sans",sans-serif;cursor:pointer;padding:6px 10px}
-.segb[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(36,50,74,.14)}
+.segb[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(46,37,72,.14)}
 .segb:focus-visible,.pchip:focus-visible,.wbtn:focus-visible,.spotrow:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 .prow{border:1px solid var(--edge);border-radius:20px;padding:12px;margin:10px 0;background:var(--paper)}
 .pname{font:600 16px/1.2 Fraunces,Georgia,serif;margin:0 0 8px;color:var(--clay)}
@@ -267,15 +267,15 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 /* ---- fun look: chunkier type, puffy bouncy buttons, pop-in cards, food doodles, stickers (same palette) ---- */
 .logo{font-weight:800;display:flex;align-items:center;gap:10px}.logo .lmasc{width:58px;height:56px;flex:none;margin:-8px -4px -6px -6px}
 .qt{font-weight:750}.wn{font-weight:800}
-.card{border-radius:32px;box-shadow:0 2px 0 var(--edge),0 18px 40px rgba(212,71,47,.10)}
-.btn{min-height:56px;font-weight:700;box-shadow:0 4px 0 rgba(36,50,74,.16);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,filter .15s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 rgba(36,50,74,.16)}
+.card{border-radius:32px;box-shadow:0 2px 0 var(--edge),0 18px 40px rgba(123,82,207,.10)}
+.btn{min-height:56px;font-weight:700;box-shadow:0 4px 0 rgba(46,37,72,.16);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,filter .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 rgba(46,37,72,.16)}
 .btn.ghost{box-shadow:0 3px 0 var(--edge)}.btn[disabled]{box-shadow:none}
 .pill,.opt,.segb{transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s}.pill:active,.opt:active{transform:scale(.95)}
 .opts .opt{animation:popin .42s cubic-bezier(.34,1.56,.64,1) both}.opts .opt:nth-child(2){animation-delay:.04s}.opts .opt:nth-child(3){animation-delay:.08s}.opts .opt:nth-child(4){animation-delay:.12s}.opts .opt:nth-child(5){animation-delay:.16s}.opts .opt:nth-child(n+6){animation-delay:.2s}
 .print{animation:popin .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes popin{from{opacity:0;transform:translateY(10px) scale(.96)}}
-.side .emo{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 5px #fff,0 6px 16px rgba(36,50,74,.14);font-size:52px;transform:rotate(-6deg)}
+.side .emo{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 5px #fff,0 6px 16px rgba(46,37,72,.14);font-size:52px;transform:rotate(-6deg)}
 .side:nth-child(2) .emo{transform:rotate(6deg)}.side:hover .emo{transform:rotate(0) scale(1.08)}
 .doodles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .doodles svg{position:absolute;width:70px;height:70px;opacity:.16;animation:floaty 9s ease-in-out infinite}
@@ -297,11 +297,44 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .xpgain{display:inline-block;margin:6px auto 0;padding:6px 14px;border-radius:999px;background:var(--sage-t);color:var(--sage);font-weight:800;font-size:14px;animation:popin .5s cubic-bezier(.34,1.56,.64,1) .6s both}
 .sharebtn{margin-top:4px}
 @media(prefers-reduced-motion:reduce){.doodles svg,.confetti{display:none}}
+
+/* one-screen home: numbered steps, top to bottom */
+.homef{margin-top:4px}
+.hstep{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-weight:700;font-size:15.5px;color:var(--ink)}
+.hstep:first-child{margin-top:6px}
+.hn{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--clay);color:#fff;font-size:12.5px;font-weight:800}
+.homef .seg{margin:0}
+.tiles{display:grid;gap:8px}.tiles.t2{grid-template-columns:repeat(2,1fr)}.tiles.t3{grid-template-columns:repeat(3,1fr)}.tiles.t4{grid-template-columns:repeat(4,1fr)}
+.tile{display:grid;justify-items:center;align-content:center;gap:5px;min-height:74px;padding:10px 4px;border:1.5px solid var(--edge);border-radius:18px;background:var(--paper);color:var(--ink);font:700 13.5px/1.15 "DM Sans",sans-serif;cursor:pointer;text-align:center;transition:transform .12s cubic-bezier(.3,1.6,.5,1),background .15s}
+.tile .te{font-size:25px;line-height:1}
+.tile[aria-pressed=true]{border-color:var(--clay);background:var(--clay-t);color:var(--clay);box-shadow:0 3px 0 var(--clay)}
+.tile:active{transform:scale(.95)}
+.homef .pills{margin-top:8px}.homef .pills.sw{margin-top:8px}
+.homef .pill{min-height:40px;padding:6px 14px;font-size:14px}
+.pill.tg[aria-pressed=true]{border-color:var(--clay);background:var(--clay-t);color:var(--clay)}
+.homef #loc{display:block;width:100%;margin-top:8px;min-height:48px;font:16px "DM Sans",sans-serif;padding:10px 16px;border:1.5px solid var(--edge);border-radius:16px;background:var(--paper);color:var(--ink)}
+.gobtn{display:flex;width:100%;margin-top:18px;min-height:58px;font-size:18.5px;font-weight:700}
+.homef+.status,.homef~.lvcard{margin-top:16px}
+.dot{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--clay);color:#fff;font-size:12px;font-weight:800}
+@media (max-width:360px){.tiles.t4{grid-template-columns:repeat(2,1fr)}}
+
+/* food friends */
+.flist{display:grid;gap:10px;margin:14px 0}
+.fcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 14px;border:1.5px solid var(--edge);border-radius:20px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fcard:active{transform:scale(.98)}
+.fav{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--soft);font-size:24px}.fav.big{width:64px;height:64px;font-size:34px}
+.fm{display:grid;gap:2px}.fm b{font-size:16.5px}.fm span{font-size:13.5px;color:var(--mute)}
+.fpct{display:grid;justify-items:end;font-weight:800;font-size:20px;color:var(--clay);line-height:1}.fpct em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--mute)}
+.fhead{display:flex;align-items:center;gap:14px;margin:6px 0 12px}.fhead .qt{margin:0}.fhead .hint{margin:2px 0 0}
+.favs{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.favs li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--paper)}
+.favs li span{grid-column:1;font-size:13.5px;color:var(--mute)}.favs li em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:#e0a100;letter-spacing:1px}
+.note.center{text-align:center}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="m-donut" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="18.6" cy="27" r="1.9" fill="#24324a"/><circle cx="29.4" cy="27" r="1.9" fill="#24324a"/><circle cx="19.2" cy="26.4" r=".6" fill="#fff"/><circle cx="30" cy="26.4" r=".6" fill="#fff"/><path d="M21 31.2 q3 3 6 0" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-happy" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><path d="M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M20.3 30.6 q3.7 5 7.4 0 z" fill="#24324a"/><path d="M22.4 33 q1.6 1 3.2 0" stroke="#f0786a" stroke-width="1.3" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-tease" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#ffb8a6" stroke="#ef8d7a" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fffaf5" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#16756d" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#d4472f" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#24324a" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="19.7" cy="27.6" r="1.7" fill="#24324a"/><circle cx="30.5" cy="27.6" r="1.7" fill="#24324a"/><path d="M16.6 26.1 h4.4 M27.4 26.1 h4.4" stroke="#24324a" stroke-width="1.7" stroke-linecap="round"/><path d="M27.6 23.4 q2-1.3 4-.3" stroke="#24324a" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M21 32.4 q3.2 .9 6.2-1.6" stroke="#24324a" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="m-donut" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#d6c2ff" stroke="#b49cec" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fbf8ff" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="18.6" cy="27" r="1.9" fill="#2e2548"/><circle cx="29.4" cy="27" r="1.9" fill="#2e2548"/><circle cx="19.2" cy="26.4" r=".6" fill="#fff"/><circle cx="30" cy="26.4" r=".6" fill="#fff"/><path d="M21 31.2 q3 3 6 0" stroke="#2e2548" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-happy" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#d6c2ff" stroke="#b49cec" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fbf8ff" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><path d="M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0" stroke="#2e2548" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M20.3 30.6 q3.7 5 7.4 0 z" fill="#2e2548"/><path d="M22.4 33 q1.6 1 3.2 0" stroke="#f0786a" stroke-width="1.3" stroke-linecap="round" fill="none"/></symbol><symbol id="m-donut-tease" viewBox="0 0 48 48"><circle cx="24" cy="25" r="20" fill="#f3c48f" stroke="#cf9460" stroke-width="1.4"/><path d="M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z" fill="#d6c2ff" stroke="#b49cec" stroke-width="1"/><path d="M15 16 q4-5 11-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="24" cy="19" r="5.6" fill="#f3c48f"/><ellipse cx="24" cy="19" rx="3.9" ry="3.2" fill="#fbf8ff" stroke="#cf9460" stroke-width="1"/><rect x="12.1" y="14.3" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(30 14 15)"/><rect x="31.6" y="12.8" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-25 33.5 13.5)"/><rect x="35.1" y="21.4" width="3.8" height="1.3" rx=".65" fill="#bf513b" transform="rotate(65 37 22)"/><rect x="9.6" y="21.9" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(-50 11.5 22.5)"/><rect x="17.6" y="9.8" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(80 19.5 10.5)"/><rect x="26.1" y="9.3" width="3.8" height="1.3" rx=".65" fill="#fff" transform="rotate(15 28 10)"/><rect x="10.6" y="30.9" width="3.8" height="1.3" rx=".65" fill="#7b52cf" transform="rotate(20 12.5 31.5)"/><rect x="34.6" y="30.4" width="3.8" height="1.3" rx=".65" fill="#2e2548" transform="rotate(-35 36.5 31)"/><ellipse cx="14.8" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><ellipse cx="33.2" cy="31" rx="2.3" ry="1.3" fill="#f0786a" opacity=".45"/><circle cx="19.7" cy="27.6" r="1.7" fill="#2e2548"/><circle cx="30.5" cy="27.6" r="1.7" fill="#2e2548"/><path d="M16.6 26.1 h4.4 M27.4 26.1 h4.4" stroke="#2e2548" stroke-width="1.7" stroke-linecap="round"/><path d="M27.6 23.4 q2-1.3 4-.3" stroke="#2e2548" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M21 32.4 q3.2 .9 6.2-1.6" stroke="#2e2548" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="m-orb" viewBox="0 0 48 48"><defs><radialGradient id="orbg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e8b9a9"/><stop offset="1" stop-color="#5f7f63"/></radialGradient></defs><circle cx="24" cy="24" r="20" fill="url(#orbg)"/><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(95,127,99,.35)" stroke-width="1.5"/><path d="M33 9l1.2 3 3 1.2-3 1.2L33 17.4l-1.2-3-3-1.2 3-1.2z" fill="#fff" opacity=".9"/></symbol>
 <symbol id="m-chomp" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="76" r="34" fill="#ffc93c" stroke="#6b584b" stroke-width="2.6"/><path d="M40 44c-11 1-15-14-5-18 1-11 15-13 21-6 6-9 21-6 23 4 11-2 16 13 5 20z" fill="#fff" stroke="#6b584b" stroke-width="2.6" stroke-linejoin="round"/><rect x="39" y="38" width="42" height="11" rx="3" fill="#fff" stroke="#6b584b" stroke-width="2.6"/><ellipse cx="47" cy="70" rx="7" ry="9" fill="#fff" stroke="#6b584b" stroke-width="2.2"/><circle cx="48.5" cy="72" r="3.6" fill="#1d1a2b"/><ellipse cx="73" cy="70" rx="7" ry="9" fill="#fff" stroke="#6b584b" stroke-width="2.2"/><circle cx="74.5" cy="72" r="3.6" fill="#1d1a2b"/><ellipse cx="37" cy="85" rx="5.5" ry="3.2" fill="#ff8a7a"/><ellipse cx="83" cy="85" rx="5.5" ry="3.2" fill="#ff8a7a"/><path d="M49 86q11 15 22 0z" fill="#8f1a14" stroke="#6b584b" stroke-width="2.2" stroke-linejoin="round"/><path d="M55 93q5-4 10 0q-5 4-10 0z" fill="#ff6b6b"/></symbol>
 <symbol id="m-happy" viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="76" r="34" fill="#ffc93c" stroke="#6b584b" stroke-width="2.6"/><path d="M40 44c-11 1-15-14-5-18 1-11 15-13 21-6 6-9 21-6 23 4 11-2 16 13 5 20z" fill="#fff" stroke="#6b584b" stroke-width="2.6" stroke-linejoin="round"/><rect x="39" y="38" width="42" height="11" rx="3" fill="#fff" stroke="#6b584b" stroke-width="2.6"/><path d="M40 72q7-9 14 0M66 72q7-9 14 0" fill="none" stroke="#6b584b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="37" cy="84" rx="5.5" ry="3.2" fill="#ff8a7a"/><ellipse cx="83" cy="84" rx="5.5" ry="3.2" fill="#ff8a7a"/><path d="M44 82q16 24 32 0z" fill="#8f1a14" stroke="#6b584b" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 92q8-6 16 0q-8 7-16 0z" fill="#ff6b6b"/></symbol>
@@ -325,10 +358,10 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 <symbol id="i-southern" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="28" ry="14" fill="#efe7dc"/><ellipse cx="32" cy="38" rx="20" ry="9" fill="#fff"/><path d="M17 39c2-9 10-13 15-13s13 4 15 13z" fill="#c98a44"/><path d="M20 36c6-3 18-3 24 0" stroke="#8a4f22" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
-<div class="doodles" aria-hidden="true"><svg viewBox="0 0 68 68" style="left:-3%;top:16%;--r:-10deg"><path d="M10 14 L56 14 L33 62 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M10 14 Q33 4 56 14" fill="none" stroke="#d4472f" stroke-width="3"/><circle cx="26" cy="24" r="4" fill="#d4472f"/><circle cx="40" cy="28" r="4" fill="#d4472f"/><circle cx="33" cy="42" r="3.5" fill="#d4472f"/></svg><svg viewBox="0 0 68 68" style="left:90%;top:3%;--r:12deg"><path d="M8 46 A26 26 0 0 1 60 46 Z" fill="none" stroke="#16756d" stroke-width="3" stroke-linejoin="round"/><path d="M14 38 q6-8 12 0 q6-8 12 0 q6-8 12 0" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:-4%;top:48%;--r:8deg"><path d="M14 22 H48 L44 58 H18 Z" fill="none" stroke="#24324a" stroke-width="3" stroke-linejoin="round"/><path d="M48 30 q10 0 10 9 t-12 9" fill="none" stroke="#24324a" stroke-width="3"/><path d="M24 8 q4 5 0 10 M34 8 q4 5 0 10" fill="none" stroke="#24324a" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:92%;top:44%;--r:-8deg"><ellipse cx="34" cy="40" rx="24" ry="14" fill="none" stroke="#d4472f" stroke-width="3"/><path d="M12 36 q22 -18 44 0" fill="none" stroke="#d4472f" stroke-width="3"/><path d="M30 26 v28 M38 26 v28" stroke="#16756d" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-3%;top:80%;--r:-14deg"><path d="M10 30 Q34 4 58 30 Z" fill="none" stroke="#16756d" stroke-width="3" stroke-linejoin="round"/><path d="M8 38 q6 5 13 0 q7 5 13 0 q7 5 13 0 q7 5 13 0" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/><rect x="10" y="44" width="48" height="12" rx="6" fill="none" stroke="#16756d" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:91%;top:76%;--r:10deg"><path d="M16 30 H52 L46 62 H22 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M22 30 V8 M30 30 V4 M38 30 V8 M46 30 V12" stroke="#d4472f" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:46%;top:96%;--r:6deg"><path d="M20 30 L34 64 L48 30" fill="none" stroke="#24324a" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="22" r="14" fill="none" stroke="#24324a" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-5%;top:31%;--r:16deg"><path d="M20 20 Q50 14 52 40 Q54 60 30 58 Q40 46 34 34 Q28 24 20 20 Z" fill="none" stroke="#d4472f" stroke-width="3" stroke-linejoin="round"/><path d="M20 20 q-4-8 4-12" fill="none" stroke="#16756d" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:93%;top:22%;--r:-6deg"><circle cx="34" cy="34" r="24" fill="none" stroke="#16756d" stroke-width="3"/><circle cx="34" cy="34" r="8" fill="none" stroke="#16756d" stroke-width="3"/><path d="M22 20 l4 3 M44 18 l-2 5 M48 34 l5 1 M20 40 l-4 2" stroke="#d4472f" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div class="doodles" aria-hidden="true"><svg viewBox="0 0 68 68" style="left:-3%;top:16%;--r:-10deg"><path d="M10 14 L56 14 L33 62 Z" fill="none" stroke="#7b52cf" stroke-width="3" stroke-linejoin="round"/><path d="M10 14 Q33 4 56 14" fill="none" stroke="#7b52cf" stroke-width="3"/><circle cx="26" cy="24" r="4" fill="#7b52cf"/><circle cx="40" cy="28" r="4" fill="#7b52cf"/><circle cx="33" cy="42" r="3.5" fill="#7b52cf"/></svg><svg viewBox="0 0 68 68" style="left:90%;top:3%;--r:12deg"><path d="M8 46 A26 26 0 0 1 60 46 Z" fill="none" stroke="#bf513b" stroke-width="3" stroke-linejoin="round"/><path d="M14 38 q6-8 12 0 q6-8 12 0 q6-8 12 0" fill="none" stroke="#bf513b" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:-4%;top:48%;--r:8deg"><path d="M14 22 H48 L44 58 H18 Z" fill="none" stroke="#2e2548" stroke-width="3" stroke-linejoin="round"/><path d="M48 30 q10 0 10 9 t-12 9" fill="none" stroke="#2e2548" stroke-width="3"/><path d="M24 8 q4 5 0 10 M34 8 q4 5 0 10" fill="none" stroke="#2e2548" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:92%;top:44%;--r:-8deg"><ellipse cx="34" cy="40" rx="24" ry="14" fill="none" stroke="#7b52cf" stroke-width="3"/><path d="M12 36 q22 -18 44 0" fill="none" stroke="#7b52cf" stroke-width="3"/><path d="M30 26 v28 M38 26 v28" stroke="#bf513b" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-3%;top:80%;--r:-14deg"><path d="M10 30 Q34 4 58 30 Z" fill="none" stroke="#bf513b" stroke-width="3" stroke-linejoin="round"/><path d="M8 38 q6 5 13 0 q7 5 13 0 q7 5 13 0 q7 5 13 0" fill="none" stroke="#bf513b" stroke-width="3" stroke-linecap="round"/><rect x="10" y="44" width="48" height="12" rx="6" fill="none" stroke="#bf513b" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:91%;top:76%;--r:10deg"><path d="M16 30 H52 L46 62 H22 Z" fill="none" stroke="#7b52cf" stroke-width="3" stroke-linejoin="round"/><path d="M22 30 V8 M30 30 V4 M38 30 V8 M46 30 V12" stroke="#7b52cf" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:46%;top:96%;--r:6deg"><path d="M20 30 L34 64 L48 30" fill="none" stroke="#2e2548" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="22" r="14" fill="none" stroke="#2e2548" stroke-width="3"/></svg><svg viewBox="0 0 68 68" style="left:-5%;top:31%;--r:16deg"><path d="M20 20 Q50 14 52 40 Q54 60 30 58 Q40 46 34 34 Q28 24 20 20 Z" fill="none" stroke="#7b52cf" stroke-width="3" stroke-linejoin="round"/><path d="M20 20 q-4-8 4-12" fill="none" stroke="#bf513b" stroke-width="3" stroke-linecap="round"/></svg><svg viewBox="0 0 68 68" style="left:93%;top:22%;--r:-6deg"><circle cx="34" cy="34" r="24" fill="none" stroke="#bf513b" stroke-width="3"/><circle cx="34" cy="34" r="8" fill="none" stroke="#bf513b" stroke-width="3"/><path d="M22 20 l4 3 M44 18 l-2 5 M48 34 l5 1 M20 40 l-4 2" stroke="#7b52cf" stroke-width="3" stroke-linecap="round"/></svg></div>
 <header class="top">
   <h1 class="logo"><span class="lmasc" id="lmasc" aria-hidden="true"></span>Cravings</h1>
-  <p>Hungry but can’t decide? Answer a few fun questions and I’ll find the exact dish you’re craving from everything nearby. Just you, or with your favorite person.</p>
+  <p>Hungry but can’t decide? A few fun taps and I’ll find the exact dish you’re craving nearby.</p>
 </header>
 <main class="card" id="app" aria-live="polite"><p>Warming up the grill…</p></main>
 <p class="foot">Cravings looks at every restaurant and coffee shop near you. Dish lists come from each place’s own online menu, and player ratings are about the food, not the restaurant. Hours, addresses and Google ratings come from Google Maps when you pick. Confirm hours before you go. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
@@ -468,7 +501,7 @@ b_last:{s:"Last thing eaten",t:"What was the last thing you ate?",h:"Your body u
 kind:{s:"Food type",multi:1,t:"What kind of food sounds good to you?",h:"Pick any that sound good. Not sure? I'll figure it out.",o:[{l:"Burgers & hot dogs",f:["burger","hotdog"],w:{}},{l:"Pizza",f:["pizza"],w:{}},{l:"Mexican & Latin",d:"Tacos, burritos, arepas",f:["mexican","latin"],w:{}},{l:"Barbecue",f:["bbq"],w:{}},{l:"Chicken & wings",f:["chicken","wings"],fp:{chicken:.5},w:{}},{l:"Southern & soul food",d:"Fried chicken, gumbo, mac & cheese",f:["southern"],w:{}},{l:"Seafood",f:["seafood"],fp:{seafood:.8},w:{}},{l:"Steak",f:["steak"],fr:"beef",w:{}},{l:"Asian, sushi & Thai",f:["asian"],w:{}},{l:"Italian & European",d:"Pasta, parm, schnitzel, pierogi",f:["italian","european"],w:{}},{l:"Subs, gyros & sandwiches",f:["sub","greek"],w:{}},{l:"Salads & healthy bowls",f:["healthy"],fp:{light:.4},w:{}}]},
 sweetf:{s:"Sweet flavor",t:"Which sweet flavor sounds good?",skip:()=>{const m=pick("meal");if(m===3)return pick("snackk")!==1;if(m===0)return pick("bstyle")===1;return false;},o:[{l:"Chocolate",w:{chocolate:3}},{l:"Fruity",w:{fruity:3}},{l:"Nutty or caramel",w:{nutty:3}},{l:"Plain and simple",d:"Vanilla, cinnamon, glazed",w:{chocolate:-2,fruity:-2,nutty:-2}}]},
 snsrc:{s:"Snack source",t:"Grab-and-go, or from a restaurant?",o:[{l:"Grab-and-go",d:"Candy, chips, granola bars and more",w:{},x:{src:"store"}},{l:"From a restaurant",w:{},x:{src:"rest"}},{l:"Either one",ns:1,w:{}}]},
-go:{s:"Getting it",t:"How do you want to get it?",skip:()=>snackSrc()==="store",o:[{l:"Dine in, close by",d:"About 10 minutes or less",w:{},x:{mode:"dine",maxMi:3.5}},{l:"Takeout, up to 20 minutes",w:{},x:{mode:"take",maxMi:8}},{l:"I'll drive up to 30 minutes",w:{},x:{maxMi:14}},{l:"Delivery",w:{},x:{mode:"deliv"}},{l:"I'll cook or bake it myself",d:"I'll find you a recipe",w:{},x:{home:1}}]},
+go:{s:"Getting it",t:"How do you want to get it?",skip:()=>snackSrc()==="store",o:[{l:"Dine in",w:{},x:{mode:"dine"}},{l:"Takeout",w:{},x:{mode:"take"}},{l:"Delivery",w:{},x:{mode:"deliv"}},{l:"I'll cook or bake it myself",d:"I'll find you a recipe",w:{},x:{home:1}}]},
 k_bp:{bin:1,g:"kind",s:"Burger or pizza",t:"Burger, or pizza?",o:[{l:"Burger",e:"🍔",f:["burger","hotdog"],w:{}},{l:"Pizza",e:"🍕",f:["pizza"],w:{}}]},
 k_ts:{bin:1,g:"kind",s:"Tacos or sushi",t:"Tacos, or sushi?",o:[{l:"Tacos & Mexican",e:"🌮",f:["mexican","latin"],w:{}},{l:"Sushi & Asian",e:"🍣",f:["asian"],w:{}}]},
 k_wb:{bin:1,g:"kind",s:"Wings or barbecue",t:"Wings, or barbecue?",o:[{l:"Wings & chicken",e:"🍗",f:["wings","chicken"],w:{}},{l:"Barbecue",e:"🍖",f:["bbq"],w:{}}]},
@@ -550,7 +583,7 @@ const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 const RAYS='<svg class="rays" viewBox="0 0 190 190" aria-hidden="true">'+Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,b=(i*30+15)*Math.PI/180;return '<polygon points="95,95 '+(95+94*Math.cos(a)).toFixed(1)+','+(95+94*Math.sin(a)).toFixed(1)+' '+(95+94*Math.cos(b)).toFixed(1)+','+(95+94*Math.sin(b)).toFixed(1)+'" fill="#ffd166" opacity=".7"/>';}).join('')+'</svg>';
 function hud(reask){const done=ORDER.length,tot=Math.min(16,done+remaining());let segs='';for(let i=0;i<tot;i++)segs+='<i class="'+(i<done?'on':(i===done&&!reask?'cur':''))+'"></i>';
  return '<div class="hud"><span class="lvl">'+(reask?'Bonus':'Lv '+(done+1))+'</span><div class="meter" aria-hidden="true">'+segs+'</div><span class="pts" aria-label="'+SCORE+' flavor points">★ '+SCORE+(GAIN?'<span class="plus">+'+GAIN+'</span>':'')+'</span></div>';}
-const MASC_SVG="<g class=\"dbody\"><circle cx=\"24\" cy=\"25\" r=\"20\" fill=\"#f3c48f\" stroke=\"#cf9460\" stroke-width=\"1.4\"/><path d=\"M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z\" fill=\"#ffb8a6\" stroke=\"#ef8d7a\" stroke-width=\"1\"/><path d=\"M15 16 q4-5 11-5\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/><circle cx=\"24\" cy=\"19\" r=\"5.6\" fill=\"#f3c48f\"/><ellipse cx=\"24\" cy=\"19\" rx=\"3.9\" ry=\"3.2\" fill=\"#fffaf5\" stroke=\"#cf9460\" stroke-width=\"1\"/><rect x=\"12.1\" y=\"14.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#16756d\" transform=\"rotate(30 14 15)\"/><rect x=\"31.6\" y=\"12.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#24324a\" transform=\"rotate(-25 33.5 13.5)\"/><rect x=\"35.1\" y=\"21.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#16756d\" transform=\"rotate(65 37 22)\"/><rect x=\"9.6\" y=\"21.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(-50 11.5 22.5)\"/><rect x=\"17.6\" y=\"9.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#d4472f\" transform=\"rotate(80 19.5 10.5)\"/><rect x=\"26.1\" y=\"9.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(15 28 10)\"/><rect x=\"10.6\" y=\"30.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#d4472f\" transform=\"rotate(20 12.5 31.5)\"/><rect x=\"34.6\" y=\"30.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#24324a\" transform=\"rotate(-35 36.5 31)\"/><ellipse cx=\"14.8\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><ellipse cx=\"33.2\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><g class=\"fc fc-n\"><g class=\"eyes\"><circle cx=\"18.6\" cy=\"27\" r=\"1.9\" fill=\"#24324a\"/><circle cx=\"29.4\" cy=\"27\" r=\"1.9\" fill=\"#24324a\"/><circle cx=\"19.2\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/><circle cx=\"30\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/></g><path d=\"M21 31.2 q3 3 6 0\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-h\"><path d=\"M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M20.3 30.6 q3.7 5 7.4 0 z\" fill=\"#24324a\"/><path d=\"M22.4 33 q1.6 1 3.2 0\" stroke=\"#f0786a\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-t\"><circle cx=\"19.7\" cy=\"27.6\" r=\"1.7\" fill=\"#24324a\"/><circle cx=\"30.5\" cy=\"27.6\" r=\"1.7\" fill=\"#24324a\"/><path d=\"M16.6 26.1 h4.4 M27.4 26.1 h4.4\" stroke=\"#24324a\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M27.6 23.4 q2-1.3 4-.3\" stroke=\"#24324a\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M21 32.4 q3.2 .9 6.2-1.6\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g></g><g class=\"arm al\"><path d=\"M5 27 Q-1 30.5 -3.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-3.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/></g><g class=\"arm ar\"><path d=\"M43 27 Q49 30.5 51.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"51.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/><path class=\"finger\" d=\"M51.9 38.6 l3.4 2.6\" stroke=\"#cf9460\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></g><g class=\"hat\"><g transform=\"rotate(-14 24 5)\"><path d=\"M14 2.5 C10 2.5 9 -4.5 14.5 -5.5 C15 -11 22 -12.5 24.5 -8.5 C27 -12.5 34 -11 33.5 -5.5 C39 -4.5 38 2.5 34 2.5 Z\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><path d=\"M19 -4 q1.5 3 1 6.5 M28.5 -4.5 q-1 3 -.5 7\" stroke=\"#efe4db\" stroke-width=\"1\" fill=\"none\"/><rect x=\"14\" y=\"1.5\" width=\"20\" height=\"5.2\" rx=\"1.6\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><rect x=\"14\" y=\"3.3\" width=\"20\" height=\"1.4\" fill=\"#ffb8a6\" opacity=\".8\"/></g></g>";
+const MASC_SVG="<g class=\"dbody\"><circle cx=\"24\" cy=\"25\" r=\"20\" fill=\"#f3c48f\" stroke=\"#cf9460\" stroke-width=\"1.4\"/><path d=\"M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z\" fill=\"#d6c2ff\" stroke=\"#b49cec\" stroke-width=\"1\"/><path d=\"M15 16 q4-5 11-5\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/><circle cx=\"24\" cy=\"19\" r=\"5.6\" fill=\"#f3c48f\"/><ellipse cx=\"24\" cy=\"19\" rx=\"3.9\" ry=\"3.2\" fill=\"#fbf8ff\" stroke=\"#cf9460\" stroke-width=\"1\"/><rect x=\"12.1\" y=\"14.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#bf513b\" transform=\"rotate(30 14 15)\"/><rect x=\"31.6\" y=\"12.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#2e2548\" transform=\"rotate(-25 33.5 13.5)\"/><rect x=\"35.1\" y=\"21.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#bf513b\" transform=\"rotate(65 37 22)\"/><rect x=\"9.6\" y=\"21.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(-50 11.5 22.5)\"/><rect x=\"17.6\" y=\"9.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#7b52cf\" transform=\"rotate(80 19.5 10.5)\"/><rect x=\"26.1\" y=\"9.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(15 28 10)\"/><rect x=\"10.6\" y=\"30.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#7b52cf\" transform=\"rotate(20 12.5 31.5)\"/><rect x=\"34.6\" y=\"30.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#2e2548\" transform=\"rotate(-35 36.5 31)\"/><ellipse cx=\"14.8\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><ellipse cx=\"33.2\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><g class=\"fc fc-n\"><g class=\"eyes\"><circle cx=\"18.6\" cy=\"27\" r=\"1.9\" fill=\"#2e2548\"/><circle cx=\"29.4\" cy=\"27\" r=\"1.9\" fill=\"#2e2548\"/><circle cx=\"19.2\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/><circle cx=\"30\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/></g><path d=\"M21 31.2 q3 3 6 0\" stroke=\"#2e2548\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-h\"><path d=\"M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0\" stroke=\"#2e2548\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M20.3 30.6 q3.7 5 7.4 0 z\" fill=\"#2e2548\"/><path d=\"M22.4 33 q1.6 1 3.2 0\" stroke=\"#f0786a\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-t\"><circle cx=\"19.7\" cy=\"27.6\" r=\"1.7\" fill=\"#2e2548\"/><circle cx=\"30.5\" cy=\"27.6\" r=\"1.7\" fill=\"#2e2548\"/><path d=\"M16.6 26.1 h4.4 M27.4 26.1 h4.4\" stroke=\"#2e2548\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M27.6 23.4 q2-1.3 4-.3\" stroke=\"#2e2548\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M21 32.4 q3.2 .9 6.2-1.6\" stroke=\"#2e2548\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g></g><g class=\"arm al\"><path d=\"M5 27 Q-1 30.5 -3.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-3.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/></g><g class=\"arm ar\"><path d=\"M43 27 Q49 30.5 51.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"51.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/><path class=\"finger\" d=\"M51.9 38.6 l3.4 2.6\" stroke=\"#cf9460\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></g><g class=\"hat\"><g transform=\"rotate(-14 24 5)\"><path d=\"M14 2.5 C10 2.5 9 -4.5 14.5 -5.5 C15 -11 22 -12.5 24.5 -8.5 C27 -12.5 34 -11 33.5 -5.5 C39 -4.5 38 2.5 34 2.5 Z\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><path d=\"M19 -4 q1.5 3 1 6.5 M28.5 -4.5 q-1 3 -.5 7\" stroke=\"#efe4db\" stroke-width=\"1\" fill=\"none\"/><rect x=\"14\" y=\"1.5\" width=\"20\" height=\"5.2\" rx=\"1.6\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><rect x=\"14\" y=\"3.3\" width=\"20\" height=\"1.4\" fill=\"#d6c2ff\" opacity=\".8\"/></g></g>";
 function mascot(face,pose,cls){return '<svg class="masc face-'+(face||"n")+' p-'+(pose||"idle")+(cls?' '+cls:'')+'" viewBox="-10 -16 68 66" role="img" aria-label="Donut the mascot">'+MASC_SVG+'</svg>';}
 function host(text,mood,pose){const tease=mood==="tease"||(TEASEQ&&text===TEASEQ),shrug=(typeof NQ!=="undefined"&&NQ.includes(text))||/^Tough crowd/.test(text||"");
  const face=tease?"t":mood==="happy"||pose==="cheer"||pose==="wave"?"h":"n",ps=pose||(tease?"point":shrug?"shrug":"idle");
@@ -586,11 +619,12 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
   if(P0.tags&&typeof P0.tags==="object")for(const k in P0.tags){const v=+P0.tags[k];if((LEARN.has(k)||/^f:[a-z]+$/.test(k))&&isFinite(v))pt[k]=clamp(v,-4,4);}
   if(P0.dish&&typeof P0.dish==="object")for(const k in P0.dish){const v=+P0.dish[k];if(v>=1&&v<=5&&Object.keys(pdsh).length<300)pdsh[k.slice(0,140)]=Math.round(v);}
   pa={name:str(P0.name).slice(0,20)||"Partner",nogo:ngx(P0.nogo),heat:hv(P0.heat),heat5:h5(P0),cycle:!!P0.cycle,tags:pt,dish:pdsh};}
- const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain,mi:[5,10,20].includes(+t.filters.mi)?+t.filters.mi:10}:{noFast:false,noChain:false,mi:10};
+ const fl=t.filters&&typeof t.filters==="object"?{noFast:!!t.filters.noFast,noChain:!!t.filters.noChain,mi:[5,10,20].includes(+t.filters.mi)?+t.filters.mi:5}:{noFast:false,noChain:false,mi:5};
  const sk=t.streak&&typeof t.streak==="object"?{d:/^\d{4}-\d{2}-\d{2}$/.test(String(t.streak.d))?String(t.streak.d):"",n:Math.max(0,Math.min(9999,Math.round(+t.streak.n||0))),best:Math.max(0,Math.min(9999,Math.round(+t.streak.best||0)))}:{d:"",n:0,best:0};
  const seen=(Array.isArray(t.seen)?t.seen:[]).filter(x=>typeof x==="string"&&/^[a-z0-9_]{2,20}$/.test(x)).slice(0,40),hosted=Math.max(0,Math.round(+t.hosted||0));
  const em=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,fr=(Array.isArray(t.friends)?t.friends:[]).filter(f=>f&&typeof f==="object"&&em.test(String(f.email||""))).slice(0,20).map(f=>({name:str(f.name).slice(0,24)||String(f.email).split("@")[0],email:String(f.email).toLowerCase().slice(0,254),partner:!!f.partner}));
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted};}
+ const picks=(Array.isArray(t.picks)?t.picks:[]).filter(x=>x&&typeof x==="object").slice(0,30).map(x=>({n:str(x.n),rest:str(x.rest),f:str(x.f),at:+x.at||0}));
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted,picks};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
@@ -602,6 +636,13 @@ function saveVotes(){if(MEM.mode!=="db")return;if(MEM.v){MEM.vd=true;return;}MEM
  MEM.db.doc("votes/"+MEM.uid).set({r:JSON.parse(JSON.stringify(MEM.votes)),p:JSON.parse(JSON.stringify(MEM.pvotes))}).catch(()=>{}).finally(()=>{MEM.v=false;if(MEM.vd){MEM.vd=false;saveVotes();}});}
 function myRating(k){return +MEM.taste.dish[k]||0;}
 function commOf(k){const c=MEM.comm[k];if(!c||!c.n)return null;return {avg:c.sum/c.n,n:c.n,bayes:(c.sum+3.8*2)/(c.n+2)};}
+// Learn a little from every tap and every pick, not just ratings. Small steps, so one game never outweighs a rating.
+function nudge(k,d){if(!(LEARN.has(k)||/^f:[a-z]+$/.test(k))||!d)return;MEM.taste.tags[k]=clamp(Math.round(((+MEM.taste.tags[k]||0)+d)*1000)/1000,-4,4);}
+function learnTap(q,i,nei){if(CURI===1||COUPLE)return;const os=q.o.filter(o=>!o.ns&&!o.nei);
+ const step=(o,sg)=>{for(const k in o.w||{}){const v=+o.w[k];if(v)nudge(k,sg*.08*Math.sign(v)*Math.min(1,Math.abs(v)/2.5));}for(const f of o.f||[])nudge("f:"+f,sg*.1);};
+ if(i===nei){os.forEach(o=>step(o,-.5));return;}const ch=q.o[i];if(!ch||ch.ns)return;step(ch,1);os.filter(o=>o!==ch).forEach(o=>step(o,-.5));}
+function learnPick(x,yes){if(!x||!x.it)return;const sg=yes?1:-.4;for(const t of x.it.T||[])nudge(t,sg*.25);if(x.it.f)nudge("f:"+x.it.f,sg*.35);
+ if(yes){const r=R[x.it.r]||{};MEM.taste.picks=[{n:x.it.n,rest:r.n||"",f:x.it.f||"",at:Date.now()}].concat(MEM.taste.picks||[]).slice(0,30);}saveTaste();}
 function tasteBoost(T,f){let b=0;for(const t of T)if(LEARN.has(t))b+=(+MEM.taste.tags[t]||0)*.45;if(f)b+=(+MEM.taste.tags["f:"+f]||0)*.6;return clamp(b,-6,6);}
 const WHY=[
  {t:"How did it taste?",o:["Packed with flavor","Pretty good","Bland","Too salty or greasy","Too spicy"],p:["packed with flavor","pretty good flavor","bland","too salty or greasy","too spicy"],learn:[{savory:.3},{},{savory:-.3},{salty:-.6,fried:-.4},{spicy:-1}]},
@@ -719,7 +760,7 @@ async function initMemory(){let db=null,user=null,uid=null,canW=null;
  if(db&&!db.noPhotos){try{db.collection("photos").limit(500).onSnapshot(snap=>{const m={};for(const d of snap.docs){const b=d.data(),pl=b&&b.p;if(!Array.isArray(pl))continue;for(const x of pl){if(!x||typeof x.k!=="string"||typeof x.id!=="string"||!IDOK.test(x.id))continue;(m[x.k]=m[x.k]||[]).push({id:x.id,by:x.by==="restaurant"?"restaurant":"player",at:+x.at||0});}}for(const k in m)m[k].sort((a,b)=>b.at-a.at);PH=m;refreshPhotos();},()=>{});}catch(e){}}
  MEM.ready=true;refreshPhotos();
  if(SCREEN==="quiz"&&!asked("dislike")&&!ORDER.includes("dislike")){applyNogo();}
- if(document.getElementById("locf")&&!document.querySelector(".panel")){const lv=document.getElementById("loc").value;renderLocation();const li=document.getElementById("loc");if(li)li.value=lv;}}
+ if(document.getElementById("locf")&&!document.querySelector(".panel")){const l0=document.getElementById("loc");if(l0&&l0.value.trim())HOMEWHERE=l0.value.trim();renderLocation();}}
 
 /* ---------- food search leaderboard ---------- */
 const QSYN={taco:{f:["mexican"],w:["taco"]},burrito:{w:["burrito"]},mexican:{f:["mexican","latin"]},latin:{f:["latin"]},burger:{f:["burger"],w:["burger"]},hamburger:{f:["burger"]},hotdog:{f:["hotdog"]},dog:{f:["hotdog"]},pizza:{f:["pizza"],w:["pizza"]},wing:{f:["wings"],w:["wing"]},chicken:{t:["chicken"]},bbq:{f:["bbq"],w:["bbq"]},barbecue:{f:["bbq"]},rib:{w:["rib"]},seafood:{t:["seafood"]},fish:{t:["seafood"]},shrimp:{w:["shrimp"]},steak:{f:["steak"],w:["steak","ribeye"]},asian:{f:["asian"]},chinese:{f:["asian"]},japanese:{f:["asian"]},hibachi:{w:["hibachi"]},dessert:{f:["sweets"]},sweet:{f:["sweets"]},shake:{w:["shake"]},milkshake:{w:["shake"]},salad:{w:["salad"]},healthy:{f:["healthy"]},bowl:{w:["bowl"]},sub:{f:["sub"],w:["po' boy"]},sandwich:{f:["sub"],w:["sandwich","po' boy","philly"]},southern:{f:["southern"]},soup:{w:["soup"]},fry:{w:["fries"]},fries:{w:["fries"]},spicy:{t:["spicy"]},vegetarian:{t:["veg"]},cheese:{t:["cheese"]},breakfast:{w:["biscuit","honey bun"]}};
@@ -844,7 +885,12 @@ function allergyCheck(it){const A=allergyNow();if(!A.al.length&&!A.txt)return nu
  return {hide:false,risk,names:allergyNames(A)};}
 function andList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 function filters(){return (MEM.taste&&MEM.taste.filters)||{};}
-function filteredOut(r){if(!r||r.kind||NOFILTER)return false;const f=filters();return !!((f.noFast&&r.fast)||(f.noChain&&r.chain));}
+function filteredOut(r){if(!r||r.kind||NOFILTER)return false;const f=filters();return !!((f.noFast&&r.fast)||(f.noChain&&r.chain)||wrongWay(r));}
+function wrongWay(r,how){const m=how||goMode();return (m==="deliv"&&r.del===false)||(m==="take"&&r.take===false)||(m==="dine"&&r.dine===false);}
+const HOWS=["dine","take","deliv","cook"],HOWL={dine:"Dine in",take:"Takeout",deliv:"Delivery",cook:"Cook it"},HOWE={dine:"🍽️",take:"🥡",deliv:"🛵",cook:"🍳"};
+function howNow(){const h=store.get("craving-how");return HOWS.includes(h)?h:"dine";}
+function modeNow(){const m=store.get("craving-mode");return m==="surp"||m==="coffee"?m:"mind";}
+function presetGo(h){h=h||howNow();if(GROUP&&h==="cook")h="dine";ANS.go=[HOWS.indexOf(h)];}
 function scoreItem(it){
  const r=R[it.r];let ex=!!r.closedPerm||filteredOut(r),num=0,den=0,adj=0,pen=0;const warn=[],hit=new Set();
  if(it.days&&!it.days.includes(NOW.getDay()))ex=true;
@@ -861,7 +907,7 @@ function scoreItem(it){
   if(x.no&&x.no.some(t=>it.T.has(t))){adj-=.15;pen+=2;}
   if(x.maxMi&&!kd){if(it.mi>x.maxMi){adj-=.08+(it.mi-x.maxMi)*.04;}else hit.add("near");}
   if(x.price&&!kd){const pi=r.p-1;adj+={low:[.05,-.03,-.12],mid:[.03,.03,-.03],high:[0,.05,.05]}[x.price][pi]||0;if(x.price==="low"&&pi===0)hit.add("budget");}
-  if(x.mode==="deliv"&&!kd)adj+=r.del?.02:0;
+  if(x.mode==="deliv"&&!kd)adj+=r.del?.03:0;
   if(x.diet){const dt=x.diet;
    if(dt==="veg"&&!it.T.has("veg"))ex=true;
    if(dt==="shell"&&it.T.has("shellfish"))ex=true;
@@ -959,7 +1005,7 @@ function teaseFor(o,it){const rated=(MEM.taste&&MEM.taste.rated)||[];
  const lo=rated.find(x=>x.r<=2&&hit(x));if(lo)return "Really? You gave the "+lo.n+" "+lo.r+" star"+(lo.r>1?"s":"")+" last time.";
  const hi=rated.find(x=>x.r>=5&&hit(x));if(hi&&Math.random()<.5)return "Ooh, like the "+hi.n+" you gave 5 stars? Fine. Respect.";
  return TEASE[Math.floor(Math.random()*TEASE.length)];}
-window.CRAVINGS_T={quotes:(n,r)=>dishQuotes(n,r),mascot:(f,p)=>mascot(f,p),allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
+window.CRAVINGS_T={quotes:(n,r)=>dishQuotes(n,r),mascot:(f,p)=>mascot(f,p),allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i],tags:()=>Object.assign({},MEM.taste.tags),setTags:t=>{MEM.taste.tags=t;saveTaste();},picks:()=>(MEM.taste.picks||[]).slice()};
 function maybeTease(quip,o,it){TAPS++;const since=TAPS-LASTTEASE,rated=(MEM.taste&&MEM.taste.rated)||[];
  const lowHit=rated.some(x=>x.r<=2)&&since>=2&&/^Really\?/.test(teaseFor(o,it));
  if(!lowHit&&!(since>=3&&Math.random()<.75))return quip;
@@ -993,35 +1039,61 @@ function remaining(){if(!asked("meal"))return 8;const fl=flowFor();let n=0;for(c
 function statusText(){return CRV.statusLine();}
 function updateStatus(){const el=document.getElementById("lstat");if(el)el.textContent=statusText();}
 function renderLocation(msg){if(CRV.needSignIn()){CRV.signInScreen();return;}if(CRV.recovery){CRV.signInScreen("","newpw");return;}renderLocation0(msg);CRV.afterHome();}
+let HOMEWHERE=null;
+function homeWhere(){if(HOMEWHERE!=null)return HOMEWHERE;const w=store.get("craving-where");if(w)return w;return store.get("craving-loc")||"__me";}
 function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
- const last=store.get("craving-loc")||"";
- const nr=MEM.taste.rated.length;
- app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.","","wave")+
- levelCard()+'<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
- '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg seg3" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 '+esc(myPerson()?myPerson().name:"My person")+'</button><button type="button" class="segb" data-who="group" aria-pressed="'+(who()==="group")+'">👥 Friends</button></div><button class="btn" type="submit">'+(who()==="solo"?"Read my mind":"Read our minds")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button><button class="btn ghost" type="button" id="coffee">☕ Just coffee</button>'+'</form><div id="ginv"></div>'+
- '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':(LS.get("cravings-near")?'<button class="pill" type="button" data-near="1" data-loc="'+esc(LS.get("cravings-near"))+'">'+esc(LS.get("cravings-near"))+'?</button>':''))+'</div>'+
- '<div class="farrow"><span class="farl">How far?</span><div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div></div>'+
- '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
- (msg||'')+
- '<div class="or">or</div><p class="qt sm">Already know what you want?</p><p class="hint">Search a food. I’ll rank every matching dish nearby using player ratings and your taste.</p>'+
- '<form class="field" id="srchf"><input id="srch" maxlength="60" autocomplete="off" placeholder="e.g. tacos, wings, shrimp" aria-label="Food to search"><button class="btn red" type="submit">Find the best</button></form>'+
+ const last=store.get("craving-loc")||"",near=LS.get("cravings-near")||"",nr=MEM.taste.rated.length,w=who(),solo=w==="solo";
+ let mode=modeNow(),how=howNow();if(!solo&&mode==="surp")mode="mind";if(!solo&&how==="cook")how="dine";
+ const needFar=how==="dine"||how==="take",needLoc=!(how==="cook"&&solo),wh=homeWhere(),cof=mode==="coffee";
+ let n=0;const step=t=>'<p class="hstep"><span class="hn" aria-hidden="true">'+(++n)+'</span>'+t+'</p>';
+ const tile=(attr,on,e,l)=>'<button type="button" class="tile" '+attr+' aria-pressed="'+on+'"><span class="te" aria-hidden="true">'+e+'</span><span class="tl">'+esc(l)+'</span></button>';
+ const modes=[["mind","🔮",solo?"Read my mind":"Read our minds"],["surp","🎲","Surprise me"],["coffee","☕","Just coffee"]].filter(m=>solo||m[0]!=="surp");
+ const hows=HOWS.filter(h=>solo||h!=="cook");
+ const places=[["__me","📍 My location"]];if(last)places.push([last,last]);else if(near)places.push([near,near+"?"]);
+ const typed=wh&&!places.some(x=>x[0]===wh)?wh:"";
+ const goL=how==="cook"&&cof?"☕ Make it at home":mode==="surp"?"🎲 Surprise me":cof?"☕ Find my coffee":solo?"🔮 Read my mind":"🔮 Read our minds";
+ app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back! Set it up and I’ll read your mind.":"Hey! Pick your options and I’ll figure out what you’re craving.","","wave")+'<div id="ginv"></div>'+
+ '<form class="homef" id="locf">'+
+ step("Who’s eating?")+'<div class="seg seg3" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+solo+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(w==="duo")+'">💞 '+esc(myPerson()?myPerson().name:"My person")+'</button><button type="button" class="segb" data-who="group" aria-pressed="'+(w==="group")+'">👥 Friends</button></div>'+
+ step("What do you want?")+'<div class="tiles t'+modes.length+'" role="group" aria-label="What do you want?">'+modes.map(m=>tile('data-mode="'+m[0]+'"',m[0]===mode,m[1],m[2])).join('')+'</div>'+
+ step("How are you getting it?")+'<div class="tiles t'+hows.length+'" role="group" aria-label="How are you getting it?">'+hows.map(h=>tile('data-how="'+h+'"',h===how,HOWE[h],h==="cook"&&cof?"Make it":HOWL[h])).join('')+'</div>'+
+ (needLoc?step(needFar?"How far?":"Skip any?")+(needFar?'<div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div>':'')+
+  '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
+  step("Where are you?")+'<div class="pills wpl">'+places.map(x=>'<button class="pill tg" type="button" '+(x[0]==="__me"?'id="useme" ':'')+'data-where="'+esc(x[0])+'" aria-pressed="'+(!typed&&wh===x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>'+
+  '<input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="or type a town or ZIP" aria-label="Your town or ZIP" value="'+esc(typed)+'">':'')+
+ '<button class="btn gobtn" id="go" type="submit">'+goL+'</button></form>'+
+ (msg||'')+levelCard()+
+ '<div class="or">or</div><p class="qt sm">Already know what you want?</p>'+
+ '<form class="field" id="srchf"><input id="srch" maxlength="60" autocomplete="off" placeholder="Search a food: tacos, wings…" aria-label="Food to search"><button class="btn red" type="submit">Find the best</button></form>'+
  '<div class="pills">'+QUICK.map(q=>'<button class="pill" type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
- '<div class="row"><button class="pill" id="rated" type="button">Rate a dish you\'ve tried</button><button class="pill" id="prof" type="button">Your taste profile'+(nr?' · '+nr+' rated':'')+'</button></div>'+
- '<p class="status" id="lstat"></p><p class="note">How it works: a few gut questions and dish picks (about a minute), then I reveal your craving from every restaurant and coffee shop near you. Pick “My person” or “Friends” (up to 5 of you): everyone answers on their own phone, then I find one spot with a great dish for each of you.</p>'+CRV.homeExtras()+'</div>';
+ '<div class="row"><button class="pill" id="rated" type="button">⭐ Rate a dish</button><button class="pill" id="prof" type="button">Your profile'+(nr?' · '+nr+' rated':'')+'</button><button class="pill" id="frpage" type="button">👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'')+'</button></div>'+
+ '<p class="status" id="lstat"></p>'+CRV.homeExtras()+'</div>';
  updateStatus();
- document.getElementById("locf").addEventListener("submit",e=>{e.preventDefault();setLoc(document.getElementById("loc").value);});
- const locOr=()=>{const v=document.getElementById("loc").value.trim();if(v)return v;if(CRV.area||CRV.lastArea)return CRV.area?" ":CRV.lastArea.label==="you"?"__me":CRV.lastArea.label;const li=document.getElementById("loc");li.focus();li.placeholder="Add your city or ZIP first";return "";};
+ const li=()=>document.getElementById("loc");
+ const redraw=()=>{const v=li()?li().value.trim():"";if(v)HOMEWHERE=v;renderLocation();};
+ app.querySelectorAll(".segb[data-who]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-who",b.dataset.who);redraw();}));
+ app.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-mode",b.dataset.mode);redraw();}));
+ app.querySelectorAll("[data-how]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-how",b.dataset.how);redraw();}));
+ app.querySelectorAll("[data-where]").forEach(b=>b.addEventListener("click",()=>{HOMEWHERE=b.dataset.where;store.set("craving-where",HOMEWHERE);if(li())li().value="";app.querySelectorAll("[data-where]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}));
+ if(li())li().addEventListener("input",()=>{if(li().value.trim())app.querySelectorAll("[data-where]").forEach(x=>x.setAttribute("aria-pressed","false"));});
+ document.getElementById("locf").addEventListener("submit",e=>{e.preventDefault();homeGo();});
+ const locOr=()=>{const v=li()?li().value.trim():"";if(v)return v;const h=homeWhere();if(h)return h;if(CRV.area)return " ";return "";};
  document.getElementById("srchf").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("srch").value.trim(),l=locOr();if(q&&l)setLoc(l,()=>doSearch(q));});
  app.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,()=>doSearch(b.dataset.q));}));
  document.getElementById("prof").addEventListener("click",renderProfile);
  document.getElementById("rated").addEventListener("click",renderRatePick);
- document.getElementById("surp").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,surprise);});
- document.getElementById("coffee").addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,who()==="solo"?startCoffee:()=>groupSetup(who(),5));});
- app.querySelectorAll(".segb[data-who]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-who",b.dataset.who);renderLocation();}));
+ document.getElementById("frpage").addEventListener("click",()=>renderFriends());
  const sk=document.getElementById("skipp");if(sk)sk.addEventListener("click",()=>{MEM.taste.pending=null;saveTaste();renderLocation();});
- app.querySelectorAll("[data-loc]").forEach(b=>b.addEventListener("click",()=>setLoc(b.dataset.loc)));
  const ud=document.getElementById("useDunn");if(ud)ud.addEventListener("click",()=>setLoc("Dunn, NC"));
  const ga=document.getElementById("goAnyway");if(ga)ga.addEventListener("click",startQuiz);}
+// Start: everything above the button is already chosen, so this just goes
+function homeGo(){const w=who(),solo=w==="solo";let mode=modeNow(),how=howNow();if(!solo&&mode==="surp")mode="mind";if(!solo&&how==="cook"){how="dine";store.set("craving-how","dine");}
+ store.set("craving-mode",mode);
+ const pf=CRV.pendingFn;const fn=pf||(!solo?()=>groupSetup(w,mode==="coffee"?5:undefined):mode==="surp"?surprise:mode==="coffee"?startCoffee:startQuiz);
+ if(solo&&how==="cook"){fn();return;}
+ const li=document.getElementById("loc"),typed=li?li.value.trim():"";let v=typed||homeWhere();
+ if(!v){if(li){li.focus();li.placeholder="Tap My location or type your town";}return;}
+ HOMEWHERE=null;store.set("craving-where",v);setLoc(v,fn);}
 function setLoc(v,then){v=String(v||"").trim().slice(0,120);const fn=then||CRV.pendingFn||(who()==="solo"?startQuiz:()=>groupSetup(who()));if(!v){if(CRV.area&&CRV.area.mi!==CRV.mi()){CRV.pendingFn=null;CRV.goTo(CRV.area.label==="you"?"__me":CRV.area.label,fn);return;}if(CRV.area){CRV.pendingFn=null;fn();}else renderLocation('<p class="status">Type your town, or tap Use my location.</p>');return;}CRV.pendingFn=null;CRV.goTo(v,fn);}
 let NOGO=false;
 function applyNogo(){const ng=MEM.taste.nogo;if(!ng)return;const idx=(ng.sel||[]).map(l=>Q.dislike.o.findIndex(o=>o.l===l)).filter(i=>i>=0);
@@ -1031,9 +1103,9 @@ function nogoText(){const ng=MEM.taste.nogo;if(!ng)return "";const a=(ng.sel||[]
 function resetGame(){CELEB=false;GROUP=null;CRV.miOverride=0;NOFILTER=false;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;ANS={};TXT={};ORDER=[];ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};NOGO=false;applyNogo();}
 function whenReady(fn){if(MEM.ready){fn();return;}const t0=Date.now();app.innerHTML='<div class="wait print">'+host("Warming up the grill…").replace('class="host"','class="host center"')+'</div>';const iv=setInterval(()=>{if(MEM.ready||Date.now()-t0>2500){clearInterval(iv);fn();}},100);}
 function startCoffee(){if(!MEM.ready){whenReady(startCoffee);return;}if(CRV.blockStart(startCoffee))return;if(!profileSet()){renderFoodSetup(0,startCoffee);return;}
- resetGame();ANS.meal=[5];QUIP="Coffee run! Quick ones, I promise.";advance();}
-function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
-function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}GROUP=null;CELEB=false;CRV.miOverride=0;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};renderQ("meal");}
+ resetGame();presetGo();ANS.meal=[5];QUIP=howNow()==="cook"?"Barista mode! Quick ones, I promise.":"Coffee run! Quick ones, I promise.";advance();}
+function surprise(){if(!MEM.ready){whenReady(surprise);return;}if(CRV.blockStart(surprise))return;resetGame();presetGo();SURP=true;ANS.meal=[mealGuess()];QUIP="Surprise!";finish();}
+function startQuiz(){if(!MEM.ready){whenReady(startQuiz);return;}if(CRV.blockStart(startQuiz))return;if(!profileSet()){renderFoodSetup(0,startQuiz);return;}GROUP=null;CELEB=false;CRV.miOverride=0;SURP=false;DUELS=[];EXTRA=0;MINX=0;NEXTG=null;TAPS=0;LASTTEASE=-9;COUNTED=false;SCORE=0;GAIN=0;QUIP="Let's start simple.";COUPLE=null;ANS={};TXT={};ORDER=[];NOGO=false;applyNogo();ADJ=[];REJ={items:new Set(),rest:new Set()};CL=null;LIVE={data:[],rejected:[],issues:new Set(),verdict:"",location:""};presetGo();renderQ("meal");}
 
 /* ---------- questions ---------- */
 const MQ=["Hmm… I'm getting a signal…","Don't tell me… let me guess.","Interesting…","It's getting clearer…","Ooh, that narrows it down.","I can almost taste it…"];
@@ -1047,7 +1119,7 @@ function renderBin(id){document.onkeydown=null;SCREEN="quiz";const q=Q[id],os=q.
  '<div class="swhint" aria-hidden="true"><span>← '+esc(os[0].l)+'</span><span>'+esc(os[1].l)+' →</span></div></div>'+
  '<div class="row center">'+(nei>=0?'<button class="btn ghost" id="neither" type="button">'+esc(q.o[nei].l)+'</button>':'')+'<button class="link" id="either" type="button">Either one</button></div></div>';
  const card=document.getElementById("scard"),sides=[...card.querySelectorAll(".side")];let locked=false,dragged=false;
- const go=(i,dir)=>{if(locked)return;locked=true;ANS[id]=[i];ORDER.push(id);GAIN=i===ns?0:i===nei?5:10;SCORE+=GAIN;QUIP=i===nei?NQ[Math.floor(Math.random()*NQ.length)]:QBY[q.o[i].l]||MQ[Math.floor(Math.random()*MQ.length)];if(i!==nei&&i!==ns&&!COUPLE)QUIP=maybeTease(QUIP,q.o[i],null);
+ const go=(i,dir)=>{if(locked)return;locked=true;ANS[id]=[i];try{learnTap(q,i,nei);}catch(e){}ORDER.push(id);GAIN=i===ns?0:i===nei?5:10;SCORE+=GAIN;QUIP=i===nei?NQ[Math.floor(Math.random()*NQ.length)]:QBY[q.o[i].l]||MQ[Math.floor(Math.random()*MQ.length)];if(i!==nei&&i!==ns&&!COUPLE)QUIP=maybeTease(QUIP,q.o[i],null);
   if(dir&&!RM()){card.style.transform="translateX("+(dir*110)+"%) rotate("+(dir*10)+"deg)";card.style.opacity="0";setTimeout(advance,200);}else setTimeout(advance,120);};
  sides.forEach((b,k)=>b.addEventListener("click",()=>{if(dragged){dragged=false;return;}b.setAttribute("aria-pressed","true");go(+b.dataset.i,0);}));
  let x0=null,dx=0;
@@ -1121,9 +1193,10 @@ function dunnCard(x,reason){const r=R[x.it.r],min=Math.round(x.it.mi/30*60+2),q=
  if(r.kind){const isH=r.kind==="home",rec=x.it.rec;return {key:x.it.key,name:x.it.n,noat:1,rest:isH?"Make it at home":"From any gas station, grocery or dollar store",desc:x.it.d,pct:x.pct,icon:ICON[x.it.f]||"pot",chips:isH?[(rec&&rec.time)||"Quick","Make it at home"]:["$ cheap","At most stores"],why:(reason||whyText(x))+(x.warn.length?" "+x.warn.join(" "):""),price:isH?"Cost: pantry staples plus a few groceries.":"Price: usually a few dollars.",links:isH?[{l:"Watch how it's made",u:"https://www.youtube.com/results?search_query="+encodeURIComponent(x.it.n+" recipe"),red:1}]:[{l:"Find a store near you",u:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("convenience store near "+(LOC||"me")),red:1}],phone:"",src:x,recipe:isH?rec:null,buzz:"",bl:""};}
 
  const chips=[r.p?"$".repeat(r.p)+" "+["inexpensive","moderate","pricey"][r.p-1]:"Price level not listed",(r.hyd&&r.lat?"":"~")+x.it.mi+" mi · ~"+min+" min drive",{t:x.st.txt,on:x.st.open},...CRV.cardChips(x,r)];const rvt=rvText(x.it);if(rvt)chips.push(rvt);
- if(goMode()==="deliv")chips.push(r.del?"On delivery apps":"Check DoorDash / Uber Eats");
+ if(goMode()==="deliv")chips.push(r.del?{t:"🛵 Delivers",on:true}:"Check delivery apps");
  const links=[{l:"Photos on Google",u:"https://www.google.com/maps/search/?api=1&query="+q+"&query_place_id="+r.pid,red:1},{l:"Directions",u:"https://www.google.com/maps/dir/?api=1&destination="+q+"&destination_place_id="+r.pid}];
  if(r.ord)links.push({l:"Order online",u:r.ord});if(r.web)links.push({l:"Menu & website",u:r.web});
+ if(goMode()==="deliv"){const dn=encodeURIComponent(r.gn||r.n);links.unshift({l:"DoorDash",u:"https://www.doordash.com/search/store/"+dn+"/",red:1},{l:"Uber Eats",u:"https://www.ubereats.com/search?q="+dn});links[2].red=0;}
  let why=reason||whyText(x);if(r.perk)why+=" "+r.perk+".";if(x.warn.length)why+=" "+x.warn.join(" ");const quotes=dishQuotes(x.it.n,r.gr);
  return {key:x.it.key,quotes,buzz:x.it.say,bl:"Google reviewers say",name:x.it.n,rest:(r.gn&&!r.gnOnly&&r.gn!==r.n?r.n+" ("+r.gn+")":r.n),desc:x.it.d,pct:x.pct,icon:ICON[x.it.f],chips,why,price:"Price: "+(x.it.pn||"check the menu link for prices"+(r.p?"; "+"$".repeat(r.p)+" is Google Maps' price level":""))+".",links,phone:r.ph,src:x};}
 function showResults(){NOW=new Date();const rk=rank();
@@ -1149,7 +1222,7 @@ async function customRecipe(){const btn=document.getElementById("crec"),msg=docu
   const c={key,name,noat:1,rest:"Your kitchen · recipe by Claude",desc:str(v.description),pct:CARDS[0].pct,icon:ICON[cat]||"pot",chips:[str(v.time)||"Quick","Make it at home"],why:str(v.why)||"Written for your exact craving.",price:"Recipe written by Claude. Double-check ingredients for allergies.",links:[{l:"Watch how it's made",u:"https://www.youtube.com/results?search_query="+encodeURIComponent(name+" recipe"),red:1}],phone:"",recipe:{time:str(v.time),ing,st},custom:1};
   CARDS=[c].concat(CARDS.filter(x=>!x.custom)).slice(0,5);renderCards(true);}
  catch(e){btn.disabled=false;btn.textContent="Ask Claude for a custom recipe";msg.textContent=e&&e.code==="not_granted"?"Claude access wasn't allowed.":e&&e.code==="rate_limited"?"Claude is busy. Try again in a minute.":"Couldn't write a recipe this time. Try again.";}}
-function keepGuessing(){const w=CARDS[0];if(!w||!w.src)return;const id=w.src.it.id;DUELS.push({ids:[id],pick:-1,soft:1});ORDER.push("duel");REJ.items.add(id);
+function keepGuessing(){const w=CARDS[0];if(!w||!w.src)return;learnPick(w.src,false);const id=w.src.it.id;DUELS.push({ids:[id],pick:-1,soft:1});ORDER.push("duel");REJ.items.add(id);
  const fl=flowFor(),inf=fl.pool.filter(x=>asked(x)&&!ANS[x].every(i=>Q[x].o[i].ns)).length+DUELS.length;EXTRA+=3;MINX=inf+2;QUIP="Hmm, not that. Let me dig deeper…";
  const n=nextQ();if(n==="duel")renderDuel();else if(n)renderQ(n);else finish();}
 function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const isP=w===1,pa=partner(),src=isP?(pa||{}):(MEM.taste.me||{}),ng=isP?(pa&&pa.nogo):MEM.taste.nogo;
@@ -1213,32 +1286,88 @@ function levelCard(){if(!MEM.ready||CRV.mode==="demo")return "";const t=MEM.tast
   '<span class="lvs">'+(st?'🔥 '+st+' day'+(st===1?'':'s'):'')+'<span>🏅 '+nb+'</span></span><span class="lvb" aria-hidden="true"><i style="width:'+pct+'%"></i></span></button>';}
 function badgesHtml(){const have=new Set(earned());return '<div class="badges">'+BADGES.map(b=>'<div class="badge'+(have.has(b[0])?'':' locked')+'"><span class="bi" aria-hidden="true">'+b[2]+'</span>'+esc(b[1])+'<em>'+esc(b[3])+'</em></div>').join('')+'</div>';}
 function confetti(n){if(RM())return;const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
- const cols=["#d4472f","#16756d","#ffb8a6","#24324a","#ffffff","#f3c48f"];let h="";for(let i=0;i<(n||90);i++){const c=cols[i%cols.length];
-  h+='<i style="left:'+(Math.random()*100)+'%;background:'+c+';'+(c==="#ffffff"?"box-shadow:0 0 0 1px #f0dcd0;":"")+'--x:'+((Math.random()-.5)*160)+'px;--rot:'+(360+Math.random()*720)+'deg;--d:'+(1.8+Math.random()*1.6)+'s;animation-delay:'+(Math.random()*.4)+'s;width:'+(6+Math.random()*5)+'px;height:'+(12+Math.random()*8)+'px"></i>';}
+ const cols=["#7b52cf","#bf513b","#d6c2ff","#2e2548","#ffffff","#f3c48f"];let h="";for(let i=0;i<(n||90);i++){const c=cols[i%cols.length];
+  h+='<i style="left:'+(Math.random()*100)+'%;background:'+c+';'+(c==="#ffffff"?"box-shadow:0 0 0 1px #e4daf5;":"")+'--x:'+((Math.random()-.5)*160)+'px;--rot:'+(360+Math.random()*720)+'deg;--d:'+(1.8+Math.random()*1.6)+'s;animation-delay:'+(Math.random()*.4)+'s;width:'+(6+Math.random()*5)+'px;height:'+(12+Math.random()*8)+'px"></i>';}
  box.innerHTML=h;document.body.appendChild(box);setTimeout(()=>box.remove(),4200);}
 // a cute card image of your pick to text or post
 async function shareCard(dish,rest,where){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
- g.fillStyle="#fffaf5";g.fillRect(0,0,W,H);const bl=(x,y,r,col)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,"rgba(255,250,245,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);};
- bl(W*1.05,-60,700,"rgba(255,184,166,.75)");bl(-80,H*.55,560,"rgba(22,117,109,.14)");
- g.fillStyle="#fff";g.strokeStyle="#f0dcd0";g.lineWidth=4;const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+ g.fillStyle="#fbf8ff";g.fillRect(0,0,W,H);const bl=(x,y,r,col)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,"rgba(251,248,255,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);};
+ bl(W*1.05,-60,700,"rgba(214,194,255,.75)");bl(-80,H*.55,560,"rgba(255,170,140,.14)");
+ g.fillStyle="#fff";g.strokeStyle="#e4daf5";g.lineWidth=4;const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
  rr(70,330,W-140,640,60);g.fill();g.stroke();
  try{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -16 68 66" width="680" height="660">'+MASC_SVG.replace(/class="fc fc-[nt]"/g,'style="display:none"')+'</svg>';
   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});g.drawImage(img,W/2-170,70,340,330);}catch(e){}
  const fit=(txt,max,size,font)=>{let z=size;g.font=font.replace("{z}",z);while(g.measureText(txt).width>max&&z>40){z-=4;g.font=font.replace("{z}",z);}return z;};
  const wrap=(txt,max,font,size,y,col,lh)=>{g.font=font.replace("{z}",size);g.fillStyle=col;const ws=String(txt).split(" ");let line="",lines=[];for(const w of ws){const t=line?line+" "+w:w;if(g.measureText(t).width>max&&line){lines.push(line);line=w;}else line=t;}lines.push(line);lines=lines.slice(0,3);lines.forEach((l,i)=>g.fillText(l,W/2,y+i*lh));return y+lines.length*lh;};
- g.textAlign="center";g.fillStyle="#d4472f";g.font="italic 600 48px Fraunces, Georgia, serif";g.fillText("I’m craving…",W/2,460);
+ g.textAlign="center";g.fillStyle="#7b52cf";g.font="italic 600 48px Fraunces, Georgia, serif";g.fillText("I’m craving…",W/2,460);
  const dz=fit(dish,W-240,104,'800 {z}px Fraunces, Georgia, serif');g.font='800 '+dz+'px Fraunces, Georgia, serif';const dl=Math.min(3,Math.ceil(g.measureText(dish).width/(W-240))),top=650-((dl-1)*dz*1.08)/2;
- let y=wrap(dish,W-240,'800 {z}px Fraunces, Georgia, serif',dz,top,"#24324a",Math.round(dz*1.08));
- if(rest)y=wrap("at "+rest,W-240,'600 {z}px "DM Sans", Arial, sans-serif',46,y+6,"#5a6679",58);
- if(where){g.font='500 36px "DM Sans", Arial, sans-serif';g.fillStyle="#16756d";g.fillText("📍 "+where,W/2,Math.min(y+50,930));}
- g.fillStyle="#d4472f";g.font='800 62px "DM Sans", Arial, sans-serif';g.fillText("What’s yours? 🍩",W/2,1110);
- g.fillStyle="#24324a";g.font='600 40px "DM Sans", Arial, sans-serif';g.fillText("Find yours at "+location.host,W/2,1190);
+ let y=wrap(dish,W-240,'800 {z}px Fraunces, Georgia, serif',dz,top,"#2e2548",Math.round(dz*1.08));
+ if(rest)y=wrap("at "+rest,W-240,'600 {z}px "DM Sans", Arial, sans-serif',46,y+6,"#686180",58);
+ if(where){g.font='500 36px "DM Sans", Arial, sans-serif';g.fillStyle="#bf513b";g.fillText("📍 "+where,W/2,Math.min(y+50,930));}
+ g.fillStyle="#7b52cf";g.font='800 62px "DM Sans", Arial, sans-serif';g.fillText("What’s yours? 🍩",W/2,1110);
+ g.fillStyle="#2e2548";g.font='600 40px "DM Sans", Arial, sans-serif';g.fillText("Find yours at "+location.host,W/2,1190);
  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],"my-craving.png",{type:"image/png"});
  const text="I’m craving "+dish+(rest?" at "+rest:"")+". What’s yours? "+location.origin;
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return "shared";}}catch(e){if(e&&e.name==="AbortError")return "cancel";}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-craving.png";document.body.appendChild(a);a.click();a.remove();
  try{await navigator.clipboard.writeText(text);toast("Card saved. Caption copied too.");}catch(e){toast("Card saved to your downloads.");}return "saved";}
 
+/* ---------- food friends: both say yes; friends see level, streak, badges and favorite dishes ---------- */
+const FR={data:null,reqs:0,lastPub:"",
+ on:()=>!!(CRV.user&&CRV.mode!=="demo"),
+ api:b=>CRV.api("/api/group",{method:"POST",body:Object.assign({me:myName()},b)}),
+ async load(){if(!FR.on())return null;const r=await CRV.api("/api/group?friends=1");if(!r.ok)return null;FR.data=r.j;FR.reqs=(r.j.inc||[]).length;
+  const have=new Set(friends().map(f=>f.email));for(const f of r.j.friends||[])if(f.email&&!have.has(f.email))saveFriend({name:f.name,email:f.email});
+  const b=document.getElementById("frpage");if(b)b.innerHTML='👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'');return r.j;},
+ publish(){if(!FR.on()||!MEM.ready)return;const t=MEM.taste;if(!t.streak)return;const L=levelOf(t);
+  const pub={name:myName(),lv:L.i,lvn:L.name,icon:L.icon,xp:L.xp,st:streakNow(),best:t.streak.best||0,badges:earned(),games:+t.games||0,
+   favs:t.rated.filter(x=>x.r>=4).sort((a,b)=>b.r-a.r||b.at-a.at).slice(0,6).map(x=>({n:x.n,rest:x.rest,r:x.r,f:x.f})),tv:t.tags};
+  const k=JSON.stringify(pub);if(k===FR.lastPub)return;FR.lastPub=k;FR.api({action:"fpub",pub}).then(r=>{if(!r.ok)FR.lastPub="";});}};
+function tagWord(k){return k.startsWith("f:")?(FAMNAME[k.slice(2)]||k.slice(2)):(WORD[k]||k);}
+async function renderFriends(msg){document.onkeydown=null;SCREEN="friends";window.scrollTo(0,0);
+ if(!FR.on()){app.innerHTML='<div class="print">'+host("Sign in to add food friends.")+'<div class="row"><button class="btn ghost" id="fback" type="button">Home</button></div></div>';document.getElementById("fback").addEventListener("click",()=>renderLocation());return;}
+ if(!FR.data)app.innerHTML='<div class="print">'+host("Finding your food friends…","","think")+'</div>';
+ const d=(await FR.load())||FR.data;if(SCREEN!=="friends")return;
+ if(!d){app.innerHTML='<div class="print">'+host("I couldn’t load your friends. Check your connection and try again.")+'<div class="row"><button class="btn" id="fretry" type="button">Try again</button><button class="btn ghost" id="fback" type="button">Home</button></div></div>';
+  document.getElementById("fretry").addEventListener("click",()=>renderFriends());document.getElementById("fback").addEventListener("click",()=>renderLocation());return;}
+ const fs=d.friends||[],inc=d.inc||[],out=d.out||[];
+ app.innerHTML='<div class="print">'+host(inc.length?"Someone wants to be food friends!":fs.length?"Your food friends! Tap one to see their favorite dishes.":"Add friends to compare tastes and pick food together.","happy","wave")+
+ '<p class="qt">Food friends</p>'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+
+ inc.map(r=>'<div class="gcard"><b>👋 '+esc(r.name)+' wants to be food friends</b><span>'+esc(r.email)+'</span><div class="row"><button class="btn sage" type="button" data-fyes="'+esc(r.uid)+'">Accept</button><button class="btn ghost" type="button" data-fno="'+esc(r.uid)+'">No thanks</button></div></div>').join('')+
+ (fs.length?'<div class="flist">'+fs.map(f=>'<button type="button" class="fcard" data-f="'+esc(f.uid)+'"><span class="fav" aria-hidden="true">'+esc(f.icon||"🥨")+'</span><span class="fm"><b>'+esc(f.name)+'</b><span>Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st:'')+' · 🏅 '+(+f.nb||0)+'</span></span><span class="fpct">'+(f.match!=null?f.match+'%<em>match</em>':'')+'</span></button>').join('')+'</div>':'')+
+ '<p class="sh">Add a friend</p><form class="field stack" id="fadd"><input class="tin" id="fname" maxlength="24" placeholder="Their name" autocomplete="off"><input class="tin" id="fmail" type="email" maxlength="120" placeholder="Their email (the one they use for Cravings)" autocomplete="off"><button class="btn" type="submit">Send friend request</button></form>'+
+ '<p class="note">Once they say yes, you can both see each other’s level, badges and favorite dishes, plus your taste match. Game answers, never-eats and allergies stay private.</p>'+
+ (out.length?'<p class="sh">Waiting on</p><div class="pills">'+out.map(o=>'<span class="pill">⏳ '+esc(o.name)+'</span>').join('')+'</div>':'')+
+ '<p class="sh">Not on Cravings yet?</p><p class="note">Send them a request above, then the link. It’ll be waiting when they sign up with that email.</p><div class="row"><button class="btn ghost" id="finv" type="button">📤 Invite a friend</button><button class="btn ghost" id="fback" type="button">Home</button></div></div>';
+ document.getElementById("fback").addEventListener("click",()=>renderLocation());
+ document.getElementById("finv").addEventListener("click",inviteFriend);
+ app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>renderFriend(b.dataset.f)));
+ const ans=async(uid,yes)=>{const r=await FR.api({action:yes?"fyes":"fno",uid});renderFriends(r.ok?(yes?"You’re food friends now!":"Request declined."):(r.j&&r.j.error)||"That didn’t work. Try again.");if(r.ok&&yes){confetti(40);FR.publish();}};
+ app.querySelectorAll("[data-fyes]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;ans(b.dataset.fyes,true);}));
+ app.querySelectorAll("[data-fno]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;ans(b.dataset.fno,false);}));
+ document.getElementById("fadd").addEventListener("submit",async e=>{e.preventDefault();const name=document.getElementById("fname").value.trim(),email=document.getElementById("fmail").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){renderFriends("Add their email so I can send the request.");return;}
+  const sb=e.target.querySelector("button");sb.disabled=true;sb.textContent="Sending…";FR.publish();
+  const r=await FR.api({action:"freq",email,name});if(r.ok)saveFriend({name:name||email.split("@")[0],email});
+  renderFriends(r.ok?(r.j.friends?"You’re food friends now!":r.j.already?"You’re already friends.":"Request sent to "+(name||email)+"."):(r.j&&r.j.error)||"That didn’t send. Try again.");});}
+function inviteFriend(){const url=location.origin+"/",text="Can’t decide what to eat? Cravings reads your mind and finds the exact dish nearby. Add me ("+myName()+") as a food friend!";
+ if(navigator.share){navigator.share({title:"Cravings",text,url}).catch(()=>{});return;}
+ const done=()=>toast("Invite copied. Paste it in a text!");if(navigator.clipboard)navigator.clipboard.writeText(text+" "+url).then(done,()=>toast(url));else toast(url);}
+async function renderFriend(uid){document.onkeydown=null;SCREEN="friend";window.scrollTo(0,0);app.innerHTML='<div class="print">'+host("Opening their profile…","","think")+'</div>';
+ const r=await CRV.api("/api/group?friend="+encodeURIComponent(uid));if(SCREEN!=="friend")return;
+ if(!r.ok){renderFriends((r.j&&r.j.error)||"I couldn’t open that profile.");return;}
+ const f=r.j,have=new Set(f.badges||[]),bs=BADGES.filter(b=>have.has(b[0]));
+ app.innerHTML='<div class="print">'+host(f.match!=null?"You and "+f.name+" are a "+f.match+"% taste match!":f.name+" hasn’t played enough for a taste match yet.",f.match>=75?"happy":"","cheer")+
+ '<div class="fhead"><span class="fav big" aria-hidden="true">'+esc(f.icon||"🥨")+'</span><div><p class="qt">'+esc(f.name)+'</p><p class="hint">'+(f.empty?"Hasn’t played yet":'Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st+'-day streak':''))+'</p></div></div>'+
+ (f.match!=null?'<div class="xp"><div class="xpbar"><i style="width:'+f.match+'%"></i></div><span class="xpn">'+f.match+'%</span></div><p class="score">taste match</p>'+(f.both&&f.both.length?'<p class="note center">You both love '+esc(f.both.map(tagWord).join(", "))+'.</p>':''):'')+
+ '<p class="sh">Favorite dishes</p>'+(f.favs&&f.favs.length?'<ul class="favs">'+f.favs.map(x=>'<li><b>'+esc(x.n)+'</b>'+(x.rest?'<span>at '+esc(x.rest)+'</span>':'')+'<em aria-label="'+x.r+' stars">'+"★".repeat(x.r)+'</em></li>').join('')+'</ul>':'<p class="note">No favorites yet. They show up when '+esc(f.name)+' rates a dish 4 or 5 stars.</p>')+
+ '<p class="sh">Badges</p>'+(bs.length?'<div class="badges">'+bs.map(b=>'<div class="badge"><span class="bi" aria-hidden="true">'+b[2]+'</span>'+esc(b[1])+'</div>').join('')+'</div>':'<p class="note">No badges yet.</p>')+
+ '<div class="row"><button class="btn" id="fgrp" type="button">👥 Pick food with '+esc(f.name)+'</button><button class="btn ghost" id="fb" type="button">Back</button></div>'+
+ '<p class="note"><button class="link" id="frm" type="button">Remove friend</button></p></div>';
+ document.getElementById("fb").addEventListener("click",()=>renderFriends());
+ document.getElementById("fgrp").addEventListener("click",()=>{saveFriend({name:f.name,email:f.email});store.set("craving-who","group");groupSetup("group",undefined,f.email);});
+ document.getElementById("frm").addEventListener("click",async()=>{if(!confirmRemove())return;const x=await FR.api({action:"fdel",uid:f.uid});renderFriends(x.ok?f.name+" was removed.":"That didn’t work. Try again.");});}
+function confirmRemove(){const b=document.getElementById("frm");if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to remove";return false;}
 function friends(){return ((MEM.taste&&MEM.taste.friends)||[]).slice();}
 function myPerson(){return friends().find(f=>f.partner)||null;}
 function myName(){const n=(MEM.taste.me&&MEM.taste.me.name)||((CRV.user&&CRV.user.email)||"Me").split("@")[0].replace(/[._-]+/g," ").slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1);}
@@ -1274,7 +1403,7 @@ const GRP={
   const same=CRV.area&&CRV.area.mi===a.mi&&miles(CRV.area.lat,CRV.area.lng,a.lat,a.lng)<0.6&&Date.now()-CRV.area.at<20*60e3;
   if(!same&&!(await CRV.loadArea({lat:a.lat,lng:a.lng,label:a.label})))return;
   resetGame();GROUP={id:v.id,kind:v.kind,meal:v.meal,area:a,isHost:v.isHost,hostName:v.hostName};CRV.miOverride=a.mi;CRV.newGame();
-  ANS.meal=[v.meal];QUIP=v.isHost?"Invites sent! Your turn first.":v.hostName+" wants to eat with you. Quick questions!";advance();},
+  ANS.meal=[v.meal];presetGo(v.how||"dine");QUIP=v.isHost?"Invites sent! Your turn first.":v.hostName+" wants to eat with you. Quick questions!";advance();},
  async submit(){const rk=rankSolo().filter(x=>!R[x.it.r].kind).slice(0,250);
   const items=rk.map(x=>[x.it.key,x.it.r,x.it.n,Math.round(x.s*1000)/1000,x.pct]);
   waitScreen("Saving your answers…","");const r=await GRP.api({action:"answers",id:GROUP.id,items});
@@ -1312,7 +1441,7 @@ const GRP={
   if(!ranked.length){renderLocation('<p class="status">I couldn’t find one spot that works for everyone. Try a bigger “How far?”</p>');return;}
   let open=[];for(let k=0;k<3&&open.length<3;k++){const ids=ranked.slice(k*6,k*6+6).map(x=>x.r);if(!ids.length)break;
    const hr=await CRV.hydrate(ids);if(hr&&hr.error){if(hr.status===429){renderLocation('<p class="status">'+esc(v.hostName)+' is out of free picks today, so I can’t check hours. Try again tomorrow.</p>');return;}break;}
-   NOW=new Date();open=ranked.filter(x=>R[x.r].hyd&&openStatus(R[x.r]).open).slice(0,3);}
+   NOW=new Date();open=ranked.filter(x=>R[x.r].hyd&&openStatus(R[x.r]).open&&!wrongWay(R[x.r],v.how||"dine")).slice(0,3);}
   const win=open[0]||null;if(!win){renderLocation('<p class="status">The spots that fit everyone are closed right now. Try again later or pick a bigger “How far?”</p>');return;}
   const rr=R[win.r],res={rid:win.r,rest:rr.gn||rr.n,addr:rr.a||"",status:openStatus(rr).txt||"",
    dishes:L.map((p,i)=>{const d=by[i].get(win.r);return d?{who:p.name,key:d.key,name:d.name,pct:d.pct}:{who:p.name,key:"",name:"Something that sounds good to you",pct:0};}),
@@ -1334,8 +1463,8 @@ const GRP={
   document.getElementById("ghome").addEventListener("click",()=>{LS.set("cravings-group","");renderLocation();});window.scrollTo({top:0});}
 };
 // "Me + my person" / "Me + friends": pick the meal and who's coming, send invites, then play your part
-function groupSetup(kind,meal){if(!MEM.ready){whenReady(()=>groupSetup(kind,meal));return;}if(CRV.blockStart(()=>groupSetup(kind,meal)))return;if(!profileSet()){renderFoodSetup(0,()=>groupSetup(kind,meal));return;}
- SCREEN="home";document.onkeydown=null;const duo=kind==="duo",maxF=duo?1:4;let m=meal!=null?meal:mealGuess();const sel=new Set();const pp=myPerson();if(duo&&pp)sel.add(pp.email);let msg="";
+function groupSetup(kind,meal,pre){if(!MEM.ready){whenReady(()=>groupSetup(kind,meal,pre));return;}if(CRV.blockStart(()=>groupSetup(kind,meal,pre)))return;if(!profileSet()){renderFoodSetup(0,()=>groupSetup(kind,meal,pre));return;}
+ SCREEN="home";document.onkeydown=null;const duo=kind==="duo",maxF=duo?1:4;let m=meal!=null?meal:mealGuess();const sel=new Set();const pp=myPerson();if(duo&&pp)sel.add(pp.email);if(pre&&!duo)sel.add(pre);let msg="";
  const draw=()=>{const fr=friends();
   app.innerHTML='<div class="print">'+host(duo?"Who’s your person? They answer on their own phone, and I find one spot with a dish for each of you.":"Who’s eating? Pick up to 4 friends. Everyone answers on their own phone.","","wave")+
   '<p class="qt">'+(duo?"Pick together":"Group pick")+'</p>'+
@@ -1353,7 +1482,7 @@ function groupSetup(kind,meal){if(!MEM.ready){whenReady(()=>groupSetup(kind,meal
   document.getElementById("gx").addEventListener("click",()=>renderLocation());
   document.getElementById("ggo").addEventListener("click",async()=>{if(!sel.size){msg=duo?"Add your person first.":"Pick or add at least one friend.";draw();return;}
    const b=document.getElementById("ggo");b.disabled=true;b.textContent="Sending…";const a=CRV.area;
-   const r=await GRP.api({action:"create",kind,meal:m,name:myName(),area:{lat:a.lat,lng:a.lng,mi:a.mi||CRV.mi(),label:a.label==="you"?myName():a.label},invites:friends().filter(f=>sel.has(f.email)).map(f=>({email:f.email,name:f.name}))});
+   const r=await GRP.api({action:"create",kind,meal:m,how:howNow()==="cook"?"dine":howNow(),name:myName(),area:{lat:a.lat,lng:a.lng,mi:a.mi||CRV.mi(),label:a.label==="you"?myName():a.label},invites:friends().filter(f=>sel.has(f.email)).map(f=>({email:f.email,name:f.name}))});
    if(!r.ok){msg=r.j.error||"Couldn’t send invites. Try again.";draw();return;}
    const v=await GRP.view(r.j.id);if(!v.ok){msg="Couldn’t open the group. Try again.";draw();return;}
    GRP.remember(v.j,r.j.token);GRP.play(v.j);});};
@@ -1520,7 +1649,7 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  document.getElementById("copy").addEventListener("click",copyProfile);
  const cb=document.getElementById("claude");if(cb)cb.addEventListener("click",askClaude);
  const da=document.getElementById("duoagain");if(da)da.addEventListener("click",()=>startCouple(COUPLE.names));
- const my=document.getElementById("mindy");if(my)my.addEventListener("click",()=>{const b=document.getElementById("mindr");b.innerHTML='<b>Knew it. Enjoy your '+esc(w.name)+'.</b>';SCORE+=25;const sc=document.querySelector(".pts");if(sc)sc.textContent="★ "+SCORE;});
+ const my=document.getElementById("mindy");if(my)my.addEventListener("click",()=>{learnPick(w.src,true);FR.publish();const b=document.getElementById("mindr");b.innerHTML='<b>Knew it. Enjoy your '+esc(w.name)+'.</b>';SCORE+=25;const sc=document.querySelector(".pts");if(sc)sc.textContent="★ "+SCORE;});
  const mn=document.getElementById("mindn");if(mn)mn.addEventListener("click",keepGuessing);
  const cr=document.getElementById("crec");if(cr)cr.addEventListener("click",customRecipe);
  const gl=document.getElementById("golive");if(gl)gl.addEventListener("click",liveSearch);
@@ -1536,7 +1665,7 @@ function showReject(){const w=CARDS[0],box=document.getElementById("rej");
   if(o.w)ADJ.push({w:o.w});if(o.x)ADJ.push({w:{},x:o.x});
   if(o.k==="fam")ADJ.push({w:{},x:{fam:[x.it.f]}});
   if(o.k==="rest")REJ.rest.add(x.it.r);
-  if(o.k==="far"){const gi=pick("go"),gx=(gi>=0&&Q.go.o[gi].x)||{},lv=[3.5,8,14],m=gx.maxMi||14,nm=lv.filter(v=>v<m).pop()||1.5;ADJ.push({w:{},x:{maxMi:Math.min(nm,x.it.mi-0.1)}});}
+  if(o.k==="far"){const lv=[2,3.5,5,8,10,14,20],m=CRV.mi(),nm=lv.filter(v=>v<m).pop()||1.5;ADJ.push({w:{},x:{maxMi:Math.min(nm,x.it.mi-0.1)}});}
   if(o.k==="flavor"){const mq=pick("meal");renderQ(["bstyle","flavor","flavor","snackk","sweetf","cstyle"][mq>=0&&mq<6?mq:1],{reask:1});return;}
   if(o.k==="dislike"){renderQ("dislike",{reask:1});return;}
   showThinking();}));
@@ -1691,7 +1820,7 @@ CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
 CRV.boot=async function(){
  {const lm=document.getElementById("lmasc");if(lm)lm.innerHTML=mascot("h","wave");}
  try{const a=JSON.parse(LS.get("cravings-area")||"null");if(a&&a.label&&Number.isFinite(a.lat))CRV.lastArea=a;}catch(e){}
- if(!CRV.lastArea&&!window.CRAVINGS_DEMO&&!LS.get("cravings-warm")){LS.set("cravings-warm","1");fetch("/api/warm").then(r=>r.json()).then(j=>{if(j&&j.ok&&j.label){LS.set("cravings-near",j.label);if(SCREEN==="home"&&document.getElementById("locf")&&!document.querySelector("[data-near]"))renderLocation();}}).catch(()=>{});}
+ if(!CRV.lastArea&&!window.CRAVINGS_DEMO&&!LS.get("cravings-warm")){LS.set("cravings-warm","1");fetch("/api/warm").then(r=>r.json()).then(j=>{if(j&&j.ok&&j.label){LS.set("cravings-near",j.label);if(SCREEN==="home"&&document.getElementById("locf")&&!store.get("craving-loc")&&!(document.getElementById("loc")&&document.getElementById("loc").value))renderLocation();}}).catch(()=>{});}
  if(window.CRAVINGS_DEMO){CRV.mode="demo";CRV.demo=window.CRAVINGS_DEMO;CRV.cfg={free:5,demo:true};CRV.user=LS.get("cravings-demo-user")?{email:LS.get("cravings-demo-user")}:null;CRV.remaining=CRV.demoLeft();if(CRV.user&&CRV.lastArea)CRV.warm();return;}
  try{const r=await fetch("/api/config");CRV.cfg=await r.json();}catch(e){CRV.cfg=null;}
  if(!CRV.cfg||!("free" in CRV.cfg)){app.innerHTML='<div class="print"><p class="qt">Cravings can’t reach its kitchen right now.</p><p class="note">Check your connection and try again in a minute.</p></div>';throw new Error("no server");}
@@ -1816,7 +1945,7 @@ CRV.installBridge=function(){
 /* ---------- areas: everything nearby ---------- */
 CRV.warm=async function(){const a=CRV.lastArea;if(a.label==="you")LOC="near you";const r=await CRV.nearby(a,true);if(r&&!r.error&&r.status==="ready"&&!CRV.area){CRV.apply(r,a);LOC=a.label==="you"?"near you":a.label;MODE="dunn";}};
 CRV.newGame=()=>{CRV.game=Math.random().toString(36).slice(2,12);};
-CRV.mi=()=>{if(CRV.miOverride)return CRV.miOverride;const m=+((MEM.taste&&MEM.taste.filters&&MEM.taste.filters.mi)||10);return [5,10,20].includes(m)?m:10;};
+CRV.mi=()=>{if(CRV.miOverride)return CRV.miOverride;if(howNow()==="deliv")return 10;const m=+((MEM.taste&&MEM.taste.filters&&MEM.taste.filters.mi)||5);return [5,10,20].includes(m)?m:5;};
 CRV.geocode=async function(v){
  if(CRV.lastArea&&v.toLowerCase()===CRV.lastArea.label.toLowerCase())return CRV.lastArea;
  if(CRV.mode==="demo")return CRV.demoArea(v);
@@ -1861,6 +1990,7 @@ CRV.goTo=async function(v,fn){
  fn();};
 function miles(a,b,c,d){return hav(a,b,c,d);}
 CRV.blockStart=function(fn){
+ if(howNow()==="cook"&&who()==="solo"&&!GROUP){CRV.newGame();return false;}
  if(!CRV.area){CRV.pendingFn=fn;renderLocation('<p class="status">First, tell me where you are.</p>');return true;}
  if(CRV.remaining===0){CRV.limitScreen();return true;}
  CRV.newGame();return false;};
@@ -1880,7 +2010,7 @@ CRV.hydrate=async function(ids){
  ids=[...new Set(ids)].filter(id=>R[id]&&!R[id].kind&&!R[id].hyd).slice(0,8);if(!ids.length)return {};
  const r=await CRV.details(ids);if(r.error)return r;
  for(const id of ids){const d=r.places[id],x=R[id];x.hyd=1;if(!d)continue;
-  x.gn=d.gn||"";if(x.gnOnly&&d.gn)x.n=d.gn;x.a=d.a||"";x.ph=d.ph||"";if(d.h)x.h=d.h;x.p=d.p||x.p;x.rt=d.rt||0;x.rn=d.rn||0;x.web=d.web||"";x.maps=d.maps||"";x.gr=Array.isArray(d.gr)?d.gr:[];x.isNew=!!d.isNew;if(d.closed)x.closedPerm=1;
+  x.gn=d.gn||"";if(x.gnOnly&&d.gn)x.n=d.gn;x.a=d.a||"";x.ph=d.ph||"";if(d.h)x.h=d.h;x.p=d.p||x.p;x.rt=d.rt||0;x.rn=d.rn||0;x.web=d.web||"";x.maps=d.maps||"";x.gr=Array.isArray(d.gr)?d.gr:[];x.isNew=!!d.isNew;if(d.closed)x.closedPerm=1;x.del=typeof d.del==="boolean"?d.del:null;x.take=typeof d.take==="boolean"?d.take:null;x.dine=typeof d.dine==="boolean"?d.dine:null;
   if(d.lat!=null){x.lat=d.lat;x.lng=d.lng;for(const it of ITEMS)if(it.r===id)it.mi=Math.round(hav(ORIGIN[0],ORIGIN[1],x.lat,x.lng)*1.25*10)/10;}}
  return r;};
 CRV.topIds=(rk,n)=>{const out=[];for(const x of rk){const id=x.it.r;if(R[id].kind||out.includes(id))continue;out.push(id);if(out.length>=n)break;}return out;};
@@ -1910,10 +2040,11 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){
- GRP.home();const lv=document.getElementById("lvcard");if(lv)lv.addEventListener("click",renderProfile);
- const flip=key=>{const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
- document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:10},filters());f.mi=m;MEM.taste.filters=f;saveTaste();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. The sweet spot.");}));
- const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));const u=document.getElementById("useme");if(u)u.addEventListener("click",()=>setLoc("__me"));
+ GRP.home();FR.load();FR.publish();const lv=document.getElementById("lvcard");if(lv)lv.addEventListener("click",renderProfile);
+ const keep=()=>{const l=document.getElementById("loc");if(l&&l.value.trim())HOMEWHERE=l.value.trim();};
+ const flip=key=>{keep();const f=Object.assign({noFast:false,noChain:false,mi:5},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
+ document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:5},filters());f.mi=m;MEM.taste.filters=f;saveTaste();keep();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. More to pick from.");}));
+ const nf=document.getElementById("nofast"),nc=document.getElementById("nochain");if(nf)nf.addEventListener("click",()=>flip("noFast"));if(nc)nc.addEventListener("click",()=>flip("noChain"));
  const s=document.getElementById("sout");if(s)s.addEventListener("click",()=>CRV.signOut());if(!CRV.trend.length)CRV.loadTrending();};
 CRV.statusLine=()=>CRV.area?"Ready: "+CRV.area.n+" places near "+(CRV.area.label==="you"?"you":CRV.area.label)+" with menus online.":"";
 
