@@ -32,6 +32,29 @@ body{margin:0;color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;ove
 .link{background:none;border:0;color:var(--clay);font:600 15px "DM Sans",sans-serif;padding:10px 4px;cursor:pointer;min-height:44px;white-space:nowrap}
 .host{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.host.center{justify-content:center}
 .host svg{flex:none;width:44px;height:44px}
+.host svg.masc{width:72px;height:70px;margin:-10px -4px -6px -8px;overflow:visible}
+.masc{overflow:visible}.masc .fc{display:none}.masc.face-n .fc-n,.masc.face-h .fc-h,.masc.face-t .fc-t{display:inline}
+.masc .arm,.masc .hat,.masc .dbody{transform-box:view-box}
+.masc .al{transform-origin:5px 27px}.masc .ar{transform-origin:43px 27px}.masc .hat{transform-origin:24px 5px}.masc .finger{display:none}
+.masc .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.masc.p-idle .al{animation:swayL 2.6s ease-in-out infinite}.masc.p-idle .ar{animation:swayR 2.6s ease-in-out infinite}.masc.p-idle .hat{animation:hatbob 2.6s ease-in-out infinite}
+@keyframes swayL{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}@keyframes swayR{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg)}}
+@keyframes hatbob{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+.masc.p-wave .ar{animation:wave 1.1s ease-in-out infinite}.masc.p-wave .al{transform:rotate(8deg)}.masc.p-wave .hat{animation:hatbob 1.1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-118deg)}50%{transform:rotate(-158deg)}}
+.masc.p-shrug .al{animation:shrugL .9s ease-out both}.masc.p-shrug .ar{animation:shrugR .9s ease-out both}.masc.p-shrug .dbody,.masc.p-shrug .hat{animation:shrugB .9s ease-out both}
+@keyframes shrugL{0%{transform:rotate(0)}40%,100%{transform:rotate(78deg)}}@keyframes shrugR{0%{transform:rotate(0)}40%,100%{transform:rotate(-78deg)}}
+@keyframes shrugB{0%,100%{transform:translateY(0)}40%{transform:translateY(-2.5px)}}
+.masc.p-point .ar{animation:point .9s ease-out both}.masc.p-point .finger{display:inline}.masc.p-point .al{transform:rotate(-12deg)}
+@keyframes point{0%{transform:rotate(0)}35%{transform:rotate(-62deg)}55%{transform:rotate(-50deg)}75%,100%{transform:rotate(-58deg)}}
+.masc.p-cheer .al{animation:cheerL .7s ease-in-out infinite alternate}.masc.p-cheer .ar{animation:cheerR .7s ease-in-out infinite alternate}.masc.p-cheer .dbody,.masc.p-cheer .hat{animation:hop .7s ease-in-out infinite alternate}
+@keyframes cheerL{from{transform:rotate(112deg)}to{transform:rotate(132deg)}}@keyframes cheerR{from{transform:rotate(-112deg)}to{transform:rotate(-132deg)}}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.masc.p-think .ar{transform:rotate(96deg)}.masc.p-think .al{animation:swayL 2.6s ease-in-out infinite}.masc.p-think .hat{animation:hatbob 1.8s ease-in-out infinite}
+.dwait .masc{width:150px;height:146px}
+.stage{position:relative}.cheer{position:absolute;right:-6px;bottom:-14px;width:86px;height:84px;pointer-events:none}.cheer .masc{width:86px;height:84px}
+@media (prefers-reduced-motion:reduce){.masc *{animation:none!important}}
 .bubble{position:relative;color:var(--mute);font:italic 400 17px/1.4 Fraunces,Georgia,serif;margin:0}
 .hop{animation:breathe 2.4s ease-in-out infinite}.wait .host svg{animation:breathe 1.6s ease-in-out infinite}
 .qt{font-weight:600;font-size:clamp(25px,6.6vw,30px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance;font-variation-settings:"SOFT" 100,"opsz" 72}
@@ -101,7 +124,7 @@ h2{font-weight:600;font-size:23px;line-height:1.2;margin:32px 0 14px;padding-top
 .rp{font:600 15px/1 "DM Sans",sans-serif;white-space:nowrap;color:var(--sage)}
 details summary{cursor:pointer;color:var(--clay);font-weight:600;font-size:14.5px;margin-top:8px;min-height:32px}
 .wait{text-align:center;padding:24px 0}
-.dwait{width:120px;height:120px;margin:6px auto 10px;animation:bob 1.6s ease-in-out infinite}.dwait svg{width:120px;height:120px}
+.dwait{width:150px;height:146px;margin:0 auto 6px;animation:bob 1.6s ease-in-out infinite}.dwait svg{width:150px;height:146px}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
 .wbar{height:12px;max-width:340px;margin:12px auto 10px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);overflow:hidden}
 .wbar span{display:block;height:100%;width:3%;border-radius:999px;background:linear-gradient(90deg,var(--blush),var(--clay));transition:width .8s ease}
@@ -480,13 +503,17 @@ const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").m
 const RAYS='<svg class="rays" viewBox="0 0 190 190" aria-hidden="true">'+Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,b=(i*30+15)*Math.PI/180;return '<polygon points="95,95 '+(95+94*Math.cos(a)).toFixed(1)+','+(95+94*Math.sin(a)).toFixed(1)+' '+(95+94*Math.cos(b)).toFixed(1)+','+(95+94*Math.sin(b)).toFixed(1)+'" fill="#ffd166" opacity=".7"/>';}).join('')+'</svg>';
 function hud(reask){const done=ORDER.length,tot=Math.min(16,done+remaining());let segs='';for(let i=0;i<tot;i++)segs+='<i class="'+(i<done?'on':(i===done&&!reask?'cur':''))+'"></i>';
  return '<div class="hud"><span class="lvl">'+(reask?'Bonus':'Lv '+(done+1))+'</span><div class="meter" aria-hidden="true">'+segs+'</div><span class="pts" aria-label="'+SCORE+' flavor points">★ '+SCORE+(GAIN?'<span class="plus">+'+GAIN+'</span>':'')+'</span></div>';}
-function host(text,mood){const m=mood==="happy"?"m-donut-happy":mood==="tease"||(TEASEQ&&text===TEASEQ)?"m-donut-tease":"m-donut";return '<div class="host"><svg class="hop" role="img" aria-label="Donut"><use href="#'+m+'"/></svg><div class="bubble">'+esc(text)+'</div></div>';}
+const MASC_SVG="<g class=\"dbody\"><circle cx=\"24\" cy=\"25\" r=\"20\" fill=\"#f3c48f\" stroke=\"#cf9460\" stroke-width=\"1.4\"/><path d=\"M40.2 25.0 L40.8 26.7 L40.9 28.4 L40.4 30.0 L39.4 31.4 L38.0 32.5 L36.7 33.5 L35.7 34.6 L34.9 35.9 L34.2 37.4 L33.3 39.0 L32.1 40.2 L30.7 41.3 L29.1 41.8 L27.4 41.9 L25.7 41.8 L24.0 41.7 L22.3 41.8 L20.6 41.9 L18.9 41.8 L17.3 41.3 L15.9 40.2 L14.7 39.0 L13.8 37.4 L13.1 35.9 L12.3 34.6 L11.3 33.5 L10.0 32.5 L8.6 31.4 L7.6 30.0 L7.1 28.4 L7.2 26.7 L7.8 25.0 L8.6 23.5 L9.2 22.1 L9.4 20.6 L9.4 19.0 L9.4 17.2 L9.8 15.5 L10.6 14.0 L12.0 13.0 L13.7 12.4 L15.3 12.0 L16.9 11.6 L18.2 11.0 L19.4 10.0 L20.8 8.9 L22.3 8.0 L24.0 7.7 L25.7 8.0 L27.2 8.9 L28.6 10.0 L29.8 11.0 L31.1 11.6 L32.7 12.0 L34.3 12.4 L36.0 13.0 L37.4 14.0 L38.2 15.5 L38.6 17.2 L38.6 19.0 L38.6 20.6 L38.8 22.1 L39.4 23.5Z\" fill=\"#ffb8a6\" stroke=\"#ef8d7a\" stroke-width=\"1\"/><path d=\"M15 16 q4-5 11-5\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\".7\"/><circle cx=\"24\" cy=\"19\" r=\"5.6\" fill=\"#f3c48f\"/><ellipse cx=\"24\" cy=\"19\" rx=\"3.9\" ry=\"3.2\" fill=\"#fffaf5\" stroke=\"#cf9460\" stroke-width=\"1\"/><rect x=\"12.1\" y=\"14.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#16756d\" transform=\"rotate(30 14 15)\"/><rect x=\"31.6\" y=\"12.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#24324a\" transform=\"rotate(-25 33.5 13.5)\"/><rect x=\"35.1\" y=\"21.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#16756d\" transform=\"rotate(65 37 22)\"/><rect x=\"9.6\" y=\"21.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(-50 11.5 22.5)\"/><rect x=\"17.6\" y=\"9.8\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#d4472f\" transform=\"rotate(80 19.5 10.5)\"/><rect x=\"26.1\" y=\"9.3\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#fff\" transform=\"rotate(15 28 10)\"/><rect x=\"10.6\" y=\"30.9\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#d4472f\" transform=\"rotate(20 12.5 31.5)\"/><rect x=\"34.6\" y=\"30.4\" width=\"3.8\" height=\"1.3\" rx=\".65\" fill=\"#24324a\" transform=\"rotate(-35 36.5 31)\"/><ellipse cx=\"14.8\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><ellipse cx=\"33.2\" cy=\"31\" rx=\"2.3\" ry=\"1.3\" fill=\"#f0786a\" opacity=\".45\"/><g class=\"fc fc-n\"><g class=\"eyes\"><circle cx=\"18.6\" cy=\"27\" r=\"1.9\" fill=\"#24324a\"/><circle cx=\"29.4\" cy=\"27\" r=\"1.9\" fill=\"#24324a\"/><circle cx=\"19.2\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/><circle cx=\"30\" cy=\"26.4\" r=\".6\" fill=\"#fff\"/></g><path d=\"M21 31.2 q3 3 6 0\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-h\"><path d=\"M16.7 27.8 q1.9-2.6 3.8 0 M27.5 27.8 q1.9-2.6 3.8 0\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M20.3 30.6 q3.7 5 7.4 0 z\" fill=\"#24324a\"/><path d=\"M22.4 33 q1.6 1 3.2 0\" stroke=\"#f0786a\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"fc fc-t\"><circle cx=\"19.7\" cy=\"27.6\" r=\"1.7\" fill=\"#24324a\"/><circle cx=\"30.5\" cy=\"27.6\" r=\"1.7\" fill=\"#24324a\"/><path d=\"M16.6 26.1 h4.4 M27.4 26.1 h4.4\" stroke=\"#24324a\" stroke-width=\"1.7\" stroke-linecap=\"round\"/><path d=\"M27.6 23.4 q2-1.3 4-.3\" stroke=\"#24324a\" stroke-width=\"1.2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M21 32.4 q3.2 .9 6.2-1.6\" stroke=\"#24324a\" stroke-width=\"1.6\" stroke-linecap=\"round\" fill=\"none\"/></g></g><g class=\"arm al\"><path d=\"M5 27 Q-1 30.5 -3.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"-3.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/></g><g class=\"arm ar\"><path d=\"M43 27 Q49 30.5 51.6 37.5\" stroke=\"#cf9460\" stroke-width=\"2.9\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"51.9\" cy=\"38.6\" r=\"3\" fill=\"#fff\" stroke=\"#cf9460\" stroke-width=\"1\"/><path class=\"finger\" d=\"M51.9 38.6 l3.4 2.6\" stroke=\"#cf9460\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></g><g class=\"hat\"><g transform=\"rotate(-14 24 5)\"><path d=\"M14 2.5 C10 2.5 9 -4.5 14.5 -5.5 C15 -11 22 -12.5 24.5 -8.5 C27 -12.5 34 -11 33.5 -5.5 C39 -4.5 38 2.5 34 2.5 Z\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><path d=\"M19 -4 q1.5 3 1 6.5 M28.5 -4.5 q-1 3 -.5 7\" stroke=\"#efe4db\" stroke-width=\"1\" fill=\"none\"/><rect x=\"14\" y=\"1.5\" width=\"20\" height=\"5.2\" rx=\"1.6\" fill=\"#fff\" stroke=\"#e1d2c6\" stroke-width=\"1\"/><rect x=\"14\" y=\"3.3\" width=\"20\" height=\"1.4\" fill=\"#ffb8a6\" opacity=\".8\"/></g></g>";
+function mascot(face,pose,cls){return '<svg class="masc face-'+(face||"n")+' p-'+(pose||"idle")+(cls?' '+cls:'')+'" viewBox="-10 -16 68 66" role="img" aria-label="Donut the mascot">'+MASC_SVG+'</svg>';}
+function host(text,mood,pose){const tease=mood==="tease"||(TEASEQ&&text===TEASEQ),shrug=(typeof NQ!=="undefined"&&NQ.includes(text))||/^Tough crowd/.test(text||"");
+ const face=tease?"t":mood==="happy"||pose==="cheer"||pose==="wave"?"h":"n",ps=pose||(tease?"point":shrug?"shrug":"idle");
+ return '<div class="host">'+mascot(face,ps,"hop")+'<div class="bubble">'+esc(text)+'</div></div>';}
 function confetti(){return;if(RM())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d");
  const cols=["#ffd166","#f26b5b","#5cc8bd","#ffb8a6","#24324a"];const P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.35,y:H*.32,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:7+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
  let t=0;const fr=()=>{t++;g.clearRect(0,0,W,H);for(const q of P){q.vy+=.34;q.x+=q.vx;q.y+=q.vy;q.vx*=.99;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore();}if(t<130)requestAnimationFrame(fr);else c.remove();};requestAnimationFrame(fr);}
 function reveal(){document.onkeydown=null;if(RM()){renderCards(true);return;}
  const win=CARDS[0].name,pool=CARDS.slice(1).map(c=>c.name).filter(n=>n!==win).slice(0,3);
- app.innerHTML='<div class="wait print"><div class="orbwait" aria-hidden="true"></div><p class="qt sm">'+(COUPLE?"Finding your overlap…":"Reading your mind…")+'</p><div class="reelbox"><div class="reel" id="reel" aria-live="polite"></div></div></div>';
+ app.innerHTML='<div class="wait print"><div class="dwait" aria-hidden="true">'+mascot("n","think")+'</div><p class="qt sm">'+(COUPLE?"Finding your overlap…":"Reading your mind…")+'</p><div class="reelbox"><div class="reel" id="reel" aria-live="polite"></div></div></div>';
  let i=0;const tick=()=>{const reel=document.getElementById("reel");if(!reel)return;if(i>=pool.length){renderCards(true);return;}reel.innerHTML='<span>'+esc(pool[i++])+'…?</span>';setTimeout(tick,420);};setTimeout(tick,250);}
 /* ---------- ratings, taste learning, community ----------
    Each person's taste profile lives at data/users/<id>/taste (private to them).
@@ -869,7 +896,7 @@ function teaseFor(o,it){const rated=(MEM.taste&&MEM.taste.rated)||[];
  const lo=rated.find(x=>x.r<=2&&hit(x));if(lo)return "Really? You gave the "+lo.n+" "+lo.r+" star"+(lo.r>1?"s":"")+" last time.";
  const hi=rated.find(x=>x.r>=5&&hit(x));if(hi&&Math.random()<.5)return "Ooh, like the "+hi.n+" you gave 5 stars? Fine. Respect.";
  return TEASE[Math.floor(Math.random()*TEASE.length)];}
-window.CRAVINGS_T={allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
+window.CRAVINGS_T={mascot:(f,p)=>mascot(f,p),allergy:n=>{const it=ITEMS.find(x=>x.n===n);return it?allergyCheck(it):"no item";},items:()=>ITEMS.map(x=>x.n),teaseFor:(...a)=>teaseFor(...a),setRated:r=>{MEM.taste.rated=r;},item:n=>ITEMS.find(x=>x.n===n),opt:(id,i)=>Q[id].o[i]};
 function maybeTease(quip,o,it){TAPS++;const since=TAPS-LASTTEASE,rated=(MEM.taste&&MEM.taste.rated)||[];
  const lowHit=rated.some(x=>x.r<=2)&&since>=2&&/^Really\?/.test(teaseFor(o,it));
  if(!lowHit&&!(since>=3&&Math.random()<.75))return quip;
@@ -906,7 +933,7 @@ function renderLocation(msg){if(CRV.needSignIn()){CRV.signInScreen();return;}if(
 function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const last=store.get("craving-loc")||"";
  const nr=MEM.taste.rated.length;
- app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.")+
+ app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back. I've learned from your "+nr+" rating"+(nr>1?"s":"")+". Where are we eating?":"Hey there! Tell me where you are and I’ll help you figure out what you’re craving.","","wave")+
  '<p class="qt">Where are you eating today?</p><p class="hint">Type your town, ZIP code or address.</p>'+
  '<form class="field" id="locf"><input id="loc" name="loc" maxlength="120" autocomplete="off" placeholder="e.g. Dunn, NC or 28334" aria-label="Your location" value="'+esc(last)+'"><div class="seg" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+(who()==="solo")+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(who()==="duo")+'">💞 Me + '+esc(partner()?partner().name:"my person")+'</button></div><button class="btn" type="submit">'+(who()==="duo"?"Read our minds":"Read my mind")+'</button><button class="btn ghost" type="button" id="surp">Surprise me</button>'+(partner()?'<button class="link" type="button" id="edpa">Edit '+esc(partner().name)+'\'s food profile</button>':'')+'</form>'+
  '<div class="pills"><button class="pill" type="button" id="useme">📍 Use my location</button>'+(last?'<button class="pill" type="button" data-loc="'+esc(last)+'">'+esc(last)+'</button>':'')+'</div>'+
@@ -1211,7 +1238,7 @@ function renderCards(celebrate){document.onkeydown=null;SCREEN="results";const w
  if(celebrate){if(!COUNTED){COUNTED=true;MEM.taste.games=(+MEM.taste.games||0)+1;}const m=META[w.key]||{};MEM.taste.pending={k:w.key,n:w.name,rest:(m.rest!==undefined?m.rest:w.rest),tags:m.tags||[],f:m.f||"",loc:m.loc||LOC,at:Date.now()};saveTaste();}
  const kdw=w.src?R[w.src.it.r].kind:"",mindAsk=!COUPLE&&!live&&!CL&&!SURP&&!w.custom&&w.src&&ORDER.some(id=>id==="duel"||(Q[id]&&Q[id].bin));
  app.innerHTML='<div class="prize pop"><div class="ribbon">'+(COUPLE?"Where to eat":CL?"Claude's pick":w.recipe?"Cook this tonight":kdw==="store"?"Snack time":"Your craving, revealed")+'</div><p class="where">'+esc(where)+'</p>'+
- '<div class="stage">'+RAYS+'<div class="plate"><svg aria-hidden="true"><use href="#i-'+w.icon+'"/></svg></div></div>'+
+ '<div class="stage">'+RAYS+'<div class="plate"><svg aria-hidden="true"><use href="#i-'+w.icon+'"/></svg></div>'+(celebrate?'<div class="cheer" aria-hidden="true">'+mascot("h","cheer")+'</div>':'')+'</div>'+
  (COUPLE?'<p class="mindq">💞 Your spot, with a dish for each of you</p>':mindAsk?'<p class="mindq">I read your mind… you\'re craving</p>':'')+'<p class="wn">'+esc(w.name)+'</p><p class="rest">'+(w.noat?'':'at ')+esc(w.rest)+'</p>'+
  (COUPLE&&w.duo?'<div class="duo"><span>'+esc(COUPLE.names[0])+' <b>'+w.duo[0]+'%</b></span><span>'+esc(COUPLE.names[1])+' <b>'+w.duo[1]+'%</b></span></div>':'')+
  (mindAsk?'<div class="mindr" id="mindr"><b>Did I get it right?</b><div class="row center"><button class="btn sage" id="mindy" type="button">Yes! That’s it</button><button class="btn" id="mindn" type="button">Not quite, keep guessing</button></div></div>':'')+
@@ -1394,15 +1421,15 @@ function waitScreen(title,sub,extra){app.innerHTML='<div class="wait print"><div
 const WAITJOKES=["Counting every french fry in town…","Asking the pizza places how cheesy they really are…","Reading menus so you don't have to.","Interrogating the taco trucks…","Checking which wings are actually hot…","Smelling the barbecue from here…","Still faster than deciding on your own. Probably.","Sorting the great fries from the just-okay fries…","Your stomach called. I told it I'm working on it.","Peeking into every kitchen. Politely.","Rating the gravy. Professionally.","Making a list. Checking it twice. Food list.","Asking the sushi place if it's fresh. It said yes. Rude to ask, really.","Untangling the spaghetti menus…","Grading biscuits on a curve…","Finding the sauce. There's always a sauce."];
 CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
  if(!document.getElementById("wbar")){
-  app.innerHTML='<div class="wait print fun"><div class="dwait" aria-hidden="true"><svg><use id="wface" href="#m-donut"/></svg></div>'+
+  app.innerHTML='<div class="wait print fun"><div class="dwait" id="dwait" aria-hidden="true">'+mascot("h","wave")+'</div>'+
    '<p class="qt sm">Getting to know '+esc(place)+'…</p>'+
    '<div class="wbar" id="wbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="wfill"></span></div>'+
    '<p class="wjoke" id="wjoke" aria-live="polite"></p><p class="note" id="wsub"></p>'+
    '<p class="note sm2">First visit here. After this, '+esc(place)+' loads instantly for everyone.</p>'+
    '<div class="row center"><button class="btn ghost" id="gonow" type="button" disabled>Start with what’s ready</button></div></div>';
   document.getElementById("gonow").addEventListener("click",()=>{CRV.goNow=true;});
-  let j=Math.floor(Math.random()*WAITJOKES.length),f=0;const faces=["m-donut","m-donut-happy","m-donut-tease"];
-  const tick=()=>{const el=document.getElementById("wjoke");if(!el){clearInterval(CRV.jokeT);return;}j=(j+1)%WAITJOKES.length;f=(f+1)%3;el.textContent=WAITJOKES[j];const fc=document.getElementById("wface");if(fc)fc.setAttribute("href","#"+faces[f]);};
+  let j=Math.floor(Math.random()*WAITJOKES.length),f=0;const faces=["h","n","t"];
+  const tick=()=>{const el=document.getElementById("wjoke");if(!el){clearInterval(CRV.jokeT);return;}j=(j+1)%WAITJOKES.length;f=(f+1)%3;el.textContent=WAITJOKES[j];const sv=document.querySelector("#dwait .masc");if(sv)sv.setAttribute("class","masc face-"+faces[f]+" p-"+(faces[f]==="t"?"point":"wave"));};
   clearInterval(CRV.jokeT);document.getElementById("wjoke").textContent=WAITJOKES[j];CRV.jokeT=setInterval(tick,3800);}
  const fill=document.getElementById("wfill"),bar=document.getElementById("wbar"),v=Math.max(3,Math.min(100,Math.round(pct)));
  if(fill)fill.style.width=v+"%";if(bar)bar.setAttribute("aria-valuenow",v);

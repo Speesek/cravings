@@ -18,6 +18,7 @@ const T = (f, ...a) => pg.evaluate(([f, a]) => window.CRAVINGS_T[f](...a), [f, a
 await t("sign in", async () => {
   await pg.goto(B); await pg.waitForSelector("#signf"); await pg.fill("#em", "allergy@example.com"); await pg.fill("#pw", "pizza123");
   await pg.click("#signf button"); await pg.waitForSelector("#locf");
+  await pg.waitForSelector(".host svg.masc.p-wave"); // waves hello on the home screen
 });
 await t("the food profile has an Allergies section; picks are saved and come back after a reload", async () => {
   await pg.click("#prof"); await pg.waitForSelector("#fpme"); await pg.click("#fpme"); await pg.waitForSelector("#fpa");
@@ -62,6 +63,7 @@ await t("a whole game never offers a dish that lists your allergen", async () =>
   const res = await pg.textContent("#app");
   for (const txt of seen.concat([res.split("Why")[0]])) assert.ok(!/peanut|shrimp|crab|lobster|scallop|coconut/i.test(txt), "allergen showed up: " + txt.slice(0, 200));
   assert.match(res, /Tell them about your|Check the label|often has/, "the result reminds about the allergy");
+  assert.ok(await pg.$(".cheer svg.masc.p-cheer"), "the donut cheers for the pick");
 });
 console.log("\n" + ok + " allergy checks passed. Page errors: " + (errs.length ? errs.join(" | ") : "none"));
 await browser.close(); server.close(); process.exit(errs.length ? 1 : 0);

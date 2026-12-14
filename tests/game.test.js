@@ -55,15 +55,17 @@ await t("Neither rules both out and shows a new pair on the same topic", async (
 await t("Back after Neither works", async () => {
   await newGame(); let s;
   for (let i = 0; i < 10; i++) { await pg.waitForTimeout(300); s = await screen(); if (s.pair) break; if (s.opts) await tapSetup(s); }
-  const title = s.title; await pg.click("#neither"); await pg.waitForTimeout(400); await pg.click("#back"); await pg.waitForTimeout(400);
+  const title = s.title; await pg.click("#neither"); await pg.waitForTimeout(400);
+  assert.match(await pg.evaluate(() => document.querySelector(".host svg.masc").getAttribute("class")), /p-shrug/, "shrugs after Neither");
+  await pg.click("#back"); await pg.waitForTimeout(400);
   assert.equal((await screen()).title, title);
 });
 await t("the donut mascot is on every question and teases every few taps", async () => {
   await newGame(); let teases = 0, screens = 0, s;
   for (let i = 0; i < 25; i++) {
     await pg.waitForTimeout(300); s = await screen(); if (s.win) break;
-    const hostUse = await pg.evaluate(() => { const u = document.querySelector(".host use"); return u && u.getAttribute("href"); });
-    if (s.pair || s.duel) { screens++; assert.match(hostUse || "", /#m-donut/); if (hostUse === "#m-donut-tease") teases++; }
+    const m = await pg.evaluate(() => { const v = document.querySelector(".host svg.masc"); return v && v.getAttribute("class"); });
+    if (s.pair || s.duel) { screens++; assert.match(m || "", /masc/, "mascot on screen"); if (/face-t/.test(m)) { teases++; assert.match(m, /p-point/, "points when teasing"); } }
     if (s.pair) { await (await pg.$$(".side"))[1].click(); continue; }
     if (s.duel) { await (await pg.$$(".dcard"))[0].click(); continue; }
     if (s.opts) { await tapSetup(s); continue; }
