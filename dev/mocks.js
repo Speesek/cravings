@@ -77,6 +77,19 @@ export const claude = {
   async read(system, content) {
     await slow();
     calls.claude++;
+    if (String(system).startsWith("You check profile pictures")) return process.env.MOCK_REJECT_PHOTOS === "1" ? '{"ok":false,"why":"it looks like a photo of an ID card"}' : '{"ok":true}';
+    if (String(system).startsWith("You write home recipes")) {
+      // Pretend recipe writer: echoes the request, and swaps peanuts out when they're an allergy
+      const t = content.map(c => c.text || "").join("\n"), fridge = /^Fridge mode/.test(t);
+      const q = (t.match(/(?:Recipe for|Ingredients I have): (.*)/) || [])[1] || "";
+      if (/rock|shoe|gasoline/i.test(q)) return JSON.stringify({ error: "not_food" });
+      const pnut = /ALLERGIES \(never include\): .*peanut/i.test(t) && /peanut/i.test(q);
+      const name = fridge ? "Skillet " + q.split(/,| and /)[0].trim() + " Bowl" : q.replace(/\b\w/g, c => c.toUpperCase());
+      return JSON.stringify({ name: pnut ? name.replace(/peanut/i, "Sunflower") : name, time: "25 min", serves: "2", description: "A cozy, easy version made at home.",
+        ingredients: [pnut ? "3 tbsp sunflower seed butter" : "2 cups main ingredient", "1 tbsp olive oil", "1 clove garlic", "Salt and pepper"],
+        steps: ["Prep everything.", "Cook it in a skillet for 10 minutes.", "Season and serve."], note: pnut ? "Swapped peanut butter for sunflower seed butter." : "",
+        uses: fridge ? q.split(/,| and /).map(x => x.trim()).filter(Boolean).slice(0, 3) : [], extra: fridge ? ["Rice"] : [], category: "pot" });
+    }
     const text = content.map(c => c.text || "").join("\n");
     const f = FX.find(x => text.includes(x.name + "\n") || text.includes("\n" + x.name));
     let list = f ? f.dishes : []; if (typeof list === "string") list = BY.get("ChIJmockStarbucksLongNeck01").dishes;

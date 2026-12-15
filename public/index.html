@@ -330,6 +330,61 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .favs li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border:1px solid var(--edge);border-radius:16px;background:var(--paper)}
 .favs li span{grid-column:1;font-size:13.5px;color:var(--mute)}.favs li em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:#e0a100;letter-spacing:1px}
 .note.center{text-align:center}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--edge);box-shadow:0 -6px 20px rgba(46,37,72,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar[hidden]{display:none}
+.tabbar button{display:grid;justify-items:center;gap:2px;min-height:54px;padding:4px 0;border:0;background:none;color:var(--mute);font:700 12.5px "DM Sans",sans-serif;cursor:pointer;border-radius:14px}
+.tabbar .ti{display:grid;place-items:center;width:30px;height:30px;font-size:22px;line-height:1}
+.tabbar button[aria-current=page]{color:var(--clay)}.tabbar button[aria-current=page] .ti{transform:scale(1.12)}
+.tabbar .tav{border-radius:50%;overflow:hidden}.tabbar .tav img{width:30px;height:30px;object-fit:cover;border-radius:50%}
+.tabbar button[aria-current=page] .tav img{box-shadow:0 0 0 2px var(--clay)}
+body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+/* photos */
+.av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--soft);color:var(--clay);font-weight:800;font-size:20px}
+.av.big{width:92px;height:92px;font-size:38px}
+.fav img{width:100%;height:100%;border-radius:50%;object-fit:cover}.fav{overflow:hidden}
+.phead{display:flex;align-items:center;gap:16px;margin:4px 0 10px}.pmeta .qt{margin:0}.pmeta .hint{margin:2px 0}.plinks{margin:2px 0 0;font-size:14px}
+.avbtn{position:relative;flex:none;padding:0;border:3px solid var(--paper);border-radius:50%;background:none;box-shadow:0 0 0 2px var(--blush);cursor:pointer}
+.avbtn .avcam{position:absolute;right:-4px;bottom:-2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--clay);color:#fff;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.avbtn.busy{opacity:.55;animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.9}}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;text-align:center}
+.pstats span{display:grid;padding:8px 2px;border:1px solid var(--edge);border-radius:14px;background:var(--paper);font-size:12px;color:var(--mute)}.pstats b{font-size:20px;color:var(--ink)}
+/* settings list */
+.setlist{display:grid;border:1px solid var(--edge);border-radius:20px;background:var(--paper);overflow:hidden}
+.setrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.setrow:last-child{border-bottom:0}.setrow .si{font-size:22px}.setrow .sm{display:grid;gap:1px}.setrow .sm b{font-size:15.5px}.setrow .sm span{font-size:13px;color:var(--mute)}
+.setrow input[type=checkbox]{width:24px;height:24px;accent-color:var(--clay)}
+.setrow.dt{display:block;padding:0}.setrow.dt summary{color:var(--ink);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none}
+.setrow.dt summary::-webkit-details-marker{display:none}.setrow.dt summary::after{content:"›";color:var(--mute);font-size:20px;transition:transform .2s}.setrow.dt[open] summary::after{transform:rotate(90deg)}
+.dtin{padding:0 16px 14px}
+.fgo{color:var(--mute);font-size:20px}
+/* recipes */
+.rsf{display:grid;gap:8px;margin:6px 0}.rsf .seg{margin:0}.rsf .field{margin:0}
+.rsf.big .rsq{min-height:52px;font-size:17px}
+.cookrs{margin-top:12px;padding:12px;border:1.5px dashed var(--edge);border-radius:18px;background:var(--chip)}.cookrs .note{margin:0 0 8px}
+.rdesc{margin:4px 0 10px;color:var(--ink)}
+.swap{margin:8px 0;padding:10px 14px;border-radius:14px;background:var(--clay-t);color:var(--ink);font-size:15px}
+.warn{margin:8px 0;padding:10px 14px;border-radius:14px;background:#fff1ec;border:1.5px solid #f2b8a6;color:#8a2f1a;font-weight:600;font-size:15px}.warn.soft{font-weight:500;border-style:dashed}
+.fav svg{width:28px;height:28px}.fav.big svg{width:40px;height:40px}
+.dots{display:flex;justify-content:center;gap:8px;margin:18px 0}.dots i{width:12px;height:12px;border-radius:50%;background:var(--clay);animation:dot 1s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}
+.pills.center{justify-content:center}.qt.center{text-align:center}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+
+/* food map */
+.fmap{position:relative;height:min(62vh,520px);min-height:340px;margin:10px 0 6px;border-radius:22px;overflow:hidden;border:1.5px solid var(--edge);background:#e8e4f0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.fmap:active{cursor:grabbing}
+.mtiles,.mpins{position:absolute;inset:0}.mt{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
+.mfog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpin{position:absolute;left:0;top:0;display:grid;place-items:center;min-width:34px;height:34px;margin:-38px 0 0 -17px;padding:0 6px;border-radius:17px 17px 17px 4px;background:var(--clay);color:#fff;font:800 13px "DM Sans",sans-serif;box-shadow:0 3px 8px rgba(46,37,72,.3);border:2px solid #fff;cursor:pointer}
+.mpin.fr{background:var(--sage)}
+.mpop{position:absolute;left:0;top:0;z-index:3;display:grid;gap:3px;width:max-content;max-width:230px;margin:-48px 0 0 0;padding:10px 12px;border-radius:14px;background:#fff;color:var(--ink);font-size:13.5px;box-shadow:0 6px 18px rgba(46,37,72,.25);translate:-50% -100%}
+.mpop b{font-size:14.5px}.mpop em{font-style:normal;color:#e0a100;letter-spacing:1px}
+.mctl{position:absolute;right:10px;top:10px;z-index:4;display:grid;gap:6px}.mctl button{width:40px;height:40px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink);font:700 20px/1 "DM Sans",sans-serif;box-shadow:0 2px 6px rgba(46,37,72,.15);cursor:pointer}
+.mattr{position:absolute;right:6px;bottom:4px;z-index:4;margin:0;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.85);font-size:10.5px;color:#444}.mattr a{color:#444}
+.mpin[hidden],.mpop[hidden]{display:none}.mtoggles{margin:6px 0 0}.pstats.three{grid-template-columns:repeat(3,1fr)}
+.mleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.lg{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:middle}.lg.mine{background:var(--clay)}.lg.fr{background:var(--sage)}.lg.town{background:rgba(123,82,207,.18);border:1px solid rgba(123,82,207,.4)}
 </style>
 </head>
 <body>
@@ -364,6 +419,7 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
   <p>Hungry but can’t decide? A few fun taps and I’ll find the exact dish you’re craving nearby.</p>
 </header>
 <main class="card" id="app" aria-live="polite"><p>Warming up the grill…</p></main>
+<nav class="tabbar" id="tabbar" aria-label="Main" hidden><button type="button" data-tab="home" id="tabhome"><span class="ti" aria-hidden="true">🏠</span><span>Home</span></button><button type="button" data-tab="recipes" id="tabrec"><span class="ti" aria-hidden="true">🍳</span><span>Recipes</span></button><button type="button" data-tab="map" id="tabmap"><span class="ti" aria-hidden="true">🗺️</span><span>Map</span></button><button type="button" data-tab="profile" id="prof"><span class="ti tav" id="tav" aria-hidden="true">👤</span><span>Profile</span></button></nav>
 <p class="foot">Cravings looks at every restaurant and coffee shop near you. Dish lists come from each place’s own online menu, and player ratings are about the food, not the restaurant. Hours, addresses and Google ratings come from Google Maps when you pick. Confirm hours before you go. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
 
 <script>
@@ -602,12 +658,12 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const slug=x=>String(x).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"x";
 const META={};
 let MEM={mode:"none",ready:false,db:null,uid:null,taste:{tags:{},dish:{},rated:[],games:0,pending:null},votes:{},pvotes:{},comm:{},w:false,wd:false,v:false,vd:false},COUNTED=false,LASTQ="";
-function metaItems(){ITEMS.forEach(it=>{it.key="B:"+it.r+":"+slug(it.n);META[it.key]={n:it.n,rest:R[it.r].gnOnly?"":R[it.r].n,tags:[...it.T].filter(t=>LEARN.has(t)),f:it.f,loc:META_LOC};});}let META_LOC="";metaItems();
+function metaItems(){ITEMS.forEach(it=>{it.key="B:"+it.r+":"+slug(it.n);const rr=R[it.r];META[it.key]={n:it.n,rest:rr.gnOnly?"":rr.n,tags:[...it.T].filter(t=>LEARN.has(t)),f:it.f,loc:META_LOC,ll:rr.lat!=null&&rr.lng!=null&&!rr.kind?[+(+rr.lat).toFixed(5),+(+rr.lng).toFixed(5)]:null};});}let META_LOC="";metaItems();
 function rebuildItems(){ITEMS=I.map((x,i)=>{const r=R[x[0]],T=new Set(x[3].split(" "));if(T.has("crispy"))T.add("crunchy");if(r.p>=2)T.add("treat");return {id:"d"+i,r:x[0],n:x[1],d:x[2],T,f:x[4],days:x[5]&&x[5].days,pn:x[5]&&x[5].pn,rv:(x[5]&&x[5].rv)||[0,0],say:(x[5]&&x[5].say)||"",rec:(x[5]&&x[5].rec)||null,hay:(x[1]+" "+x[2]+" "+((x[5]&&x[5].rec)?x[5].rec.ing.join(" "):"")).toLowerCase(),mi:Math.round(hav(ORIGIN[0],ORIGIN[1],r.lat,r.lng)*1.25*10)/10};});IBY={};ITEMS.forEach(it=>{IBY[it.id]=it;});metaItems();}
 function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
  if(t.tags&&typeof t.tags==="object")for(const k in t.tags){const v=+t.tags[k];if((LEARN.has(k)||/^f:[a-z]+$/.test(k))&&isFinite(v))tags[k]=clamp(v,-4,4);}
  if(t.dish&&typeof t.dish==="object")for(const k in t.dish){const v=+t.dish[k];if(v>=1&&v<=5)dish[k]=Math.round(v);}
- const rated=(Array.isArray(t.rated)?t.rated:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string").slice(0,40).map(x=>({k:x.k.slice(0,140),n:str(x.n),rest:str(x.rest),r:clamp(Math.round(+x.r||3),1,5),at:+x.at||0,tags:(Array.isArray(x.tags)?x.tags:[]).filter(y=>LEARN.has(y)),f:str(x.f),loc:str(x.loc),w:(Array.isArray(x.w)?x.w.slice(0,4):[-1,-1,-1,-1]).map(v=>Number.isInteger(v)&&v>=-1&&v<6?v:-1),note:str(x.note).slice(0,120)}));
+ const rated=(Array.isArray(t.rated)?t.rated:[]).filter(x=>x&&typeof x==="object"&&typeof x.k==="string").slice(0,40).map(x=>({k:x.k.slice(0,140),n:str(x.n),rest:str(x.rest),r:clamp(Math.round(+x.r||3),1,5),at:+x.at||0,tags:(Array.isArray(x.tags)?x.tags:[]).filter(y=>LEARN.has(y)),f:str(x.f),loc:str(x.loc),w:(Array.isArray(x.w)?x.w.slice(0,4):[-1,-1,-1,-1]).map(v=>Number.isInteger(v)&&v>=-1&&v<6?v:-1),note:str(x.note).slice(0,120),ll:Array.isArray(x.ll)&&x.ll.length===2&&Math.abs(+x.ll[0])<=85&&Math.abs(+x.ll[1])<=180&&(+x.ll[0]||+x.ll[1])?[+x.ll[0],+x.ll[1]]:null}));
  const pd=t.pending&&typeof t.pending==="object"&&typeof t.pending.k==="string"?{k:t.pending.k.slice(0,140),n:str(t.pending.n),rest:str(t.pending.rest),tags:(Array.isArray(t.pending.tags)?t.pending.tags:[]).filter(y=>LEARN.has(y)),f:str(t.pending.f),loc:str(t.pending.loc),at:+t.pending.at||0}:null;
  const alk=v=>(Array.isArray(v)?v:[]).filter(k=>typeof k==="string"&&ALGBY[k]).slice(0,12);
  const ng=t.nogo&&typeof t.nogo==="object"?{sel:(Array.isArray(t.nogo.sel)?t.nogo.sel:[]).filter(v=>typeof v==="string").slice(0,20).map(v=>v.slice(0,40)),txt:str(t.nogo.txt).slice(0,80),al:alk(t.nogo.al),atxt:str(t.nogo.atxt).slice(0,60)}:null;
@@ -623,9 +679,11 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
  const sk=t.streak&&typeof t.streak==="object"?{d:/^\d{4}-\d{2}-\d{2}$/.test(String(t.streak.d))?String(t.streak.d):"",n:Math.max(0,Math.min(9999,Math.round(+t.streak.n||0))),best:Math.max(0,Math.min(9999,Math.round(+t.streak.best||0)))}:{d:"",n:0,best:0};
  const seen=(Array.isArray(t.seen)?t.seen:[]).filter(x=>typeof x==="string"&&/^[a-z0-9_]{2,20}$/.test(x)).slice(0,40),hosted=Math.max(0,Math.round(+t.hosted||0));
  const em=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,fr=(Array.isArray(t.friends)?t.friends:[]).filter(f=>f&&typeof f==="object"&&em.test(String(f.email||""))).slice(0,20).map(f=>({name:str(f.name).slice(0,24)||String(f.email).split("@")[0],email:String(f.email).toLowerCase().slice(0,254),partner:!!f.partner}));
+ const sl=(v,n,len)=>(Array.isArray(v)?v:[]).filter(x=>typeof x==="string").slice(0,n).map(x=>x.trim().slice(0,len)).filter(Boolean);
+ const recipes=(Array.isArray(t.recipes)?t.recipes:[]).filter(x=>x&&typeof x==="object").slice(0,30).map(x=>({id:String(x.id||"").slice(0,80),name:String(x.name||"").trim().slice(0,70),time:String(x.time||"").slice(0,20),serves:String(x.serves||"").slice(0,12),desc:String(x.desc||"").slice(0,200),ing:sl(x.ing,16,120),st:sl(x.st,10,400),note:String(x.note||"").slice(0,200),uses:sl(x.uses,16,60),extra:sl(x.extra,16,60),cat:String(x.cat||"").slice(0,12),q:String(x.q||"").slice(0,240),mode:x.mode==="fridge"?"fridge":"dish",at:+x.at||0})).filter(x=>x.name&&x.ing.length&&x.st.length);
  const picks=(Array.isArray(t.picks)?t.picks:[]).filter(x=>x&&typeof x==="object").slice(0,30).map(x=>({n:str(x.n),rest:str(x.rest),f:str(x.f),at:+x.at||0}));
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted,picks};}
-function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||""};}
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted,picks,recipes};}
+function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||"",ll:x.ll||null};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
  if(MEM.mode!=="db")return;if(MEM.w){MEM.wd=true;return;}MEM.w=true;
@@ -656,7 +714,7 @@ function rateDish(k,r,extra){const m=META[k];if(!m)return;const prev=myRating(k)
  const pe=MEM.taste.rated.find(x=>x.k===k)||{},w=extra&&Array.isArray(extra.w)?extra.w.slice(0,4):(pe.w||[-1,-1,-1,-1]),note=extra&&typeof extra.note==="string"?extra.note.slice(0,120):(pe.note||"");
  if(extra&&extra.w)WHY.forEach((q,i)=>{const v=extra.w[i];if(v>=0&&q.learn[v])for(const t in q.learn[v])MEM.taste.tags[t]=clamp((+MEM.taste.tags[t]||0)+q.learn[v][t],-4,4);});
  MEM.taste.dish[k]=r;
- MEM.taste.rated=[{k,n:m.n,rest:m.rest,r,at:Date.now(),tags:m.tags,f:m.f||"",loc:m.loc||"",w,note}].concat(MEM.taste.rated.filter(x=>x.k!==k)).slice(0,40);
+ const old=MEM.taste.rated.find(x=>x.k===k);MEM.taste.rated=[{k,n:m.n,rest:m.rest,r,at:Date.now(),tags:m.tags,f:m.f||"",loc:m.loc||"",w,note,ll:m.ll||(old&&old.ll)||null}].concat(MEM.taste.rated.filter(x=>x.k!==k)).slice(0,40);
  const dk=Object.keys(MEM.taste.dish);if(dk.length>400){const keep=new Set(MEM.taste.rated.map(x=>x.k));for(const x of dk){if(!keep.has(x))delete MEM.taste.dish[x];if(Object.keys(MEM.taste.dish).length<=300)break;}}
  if(MEM.taste.pending&&MEM.taste.pending.k===k)MEM.taste.pending=null;
  saveTaste();
@@ -804,29 +862,51 @@ function doSearch(q){q=String(q||"").trim().slice(0,60);if(!q)return;LASTQ=q;
  else if(liveOK())liveBoard(q);else renderNoLive();}
 
 /* ---------- taste profile ---------- */
-function renderProfile(){document.onkeydown=null;SCREEN="profile";const t=MEM.taste,lab=k=>k.startsWith("f:")?(FAMNAME[k.slice(2)]||k.slice(2)):(WORD[k]||k);
+function renderProfile(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=null;SCREEN="profile";window.scrollTo({top:0});const t=MEM.taste;
  const ent=Object.entries(t.tags).map(e=>[e[0],+e[1]||0]);
  const loves=ent.filter(e=>e[1]>=.5).sort((a,b)=>b[1]-a[1]).slice(0,10),nopes=ent.filter(e=>e[1]<=-.5).sort((a,b)=>a[1]-b[1]).slice(0,8);
- app.innerHTML='<div class="print">'+host(t.rated.length?"Here's what I've learned about you so far!":"Rate a few dishes and I'll start learning your taste.","happy")+
- '<p class="qt">Your taste profile</p><div class="statrow"><span class="lvl">'+t.games+' game'+(t.games===1?'':'s')+'</span><span class="pts">★ '+t.rated.length+' rated</span></div>'+levelCard()+'<p class="sh">Badges</p>'+badgesHtml()+
- '<p class="sh">Foods you never eat</p><div class="chips">'+(nogoText()?nogoText().split(", ").map(v=>'<span class="chip off">'+esc(v)+'</span>').join(''):'<span class="note">Not set yet. You\'ll be asked once in the quiz.</span>')+'</div><button class="link" id="pnogo" type="button">Edit never-eat list</button>'+
- '<p class="sh">Loves</p><div class="chips">'+(loves.length?loves.map(e=>'<span class="chip">'+esc(lab(e[0]))+'</span>').join(''):'<span class="note">Nothing yet. Rate a dish you loved 4 or 5 stars.</span>')+'</div>'+
- '<p class="sh">Not a fan</p><div class="chips">'+(nopes.length?nopes.map(e=>'<span class="chip off">'+esc(lab(e[0]))+'</span>').join(''):'<span class="note">Nothing yet.</span>')+'</div>'+
- '<p class="sh">Your ratings</p>'+(t.rated.length?'<ul class="board">'+t.rated.map(x=>{regMeta(x);const d=whyDesc(x.w);return '<li><h3 style="margin:0;font-size:17px">'+esc(x.n)+'</h3><p class="note" style="margin:0">'+esc(x.rest)+'</p>'+starsHtml(x.k)+(d||x.note?'<p class="desc" style="margin:4px 0">'+esc(d)+(x.note?' Note: '+esc(x.note):'')+'</p>':'')+'<button class="link" type="button" data-ew="'+esc(x.k)+'">'+(d?'Edit why':'Add why (3 quick taps)')+'</button></li>';}).join('')+'</ul>':'<p class="note">No ratings yet. After you eat, come back and rate your pick!</p>')+
- '<p class="sh">Food profiles</p><div class="row"><button class="btn ghost" id="fpme" type="button">Edit your food profile</button></div>'+(friends().length?'<p class="sh">Friends</p><div class="pills">'+friends().map(f=>'<span class="fchip"><span class="pill">'+(f.partner?"💞 ":"")+esc(f.name)+'</span><button type="button" class="fx" data-px="'+esc(f.email)+'" aria-label="Remove '+esc(f.name)+'">×</button></span>').join('')+'</div>':'')+
- '<p class="sh">Optional questions</p><label class="toggle"><input type="checkbox" id="cyc"'+(cycleOn()?' checked':'')+'><span><b>Ask about period cravings</b><br><span class="note">Adds a "🌸 Period cravings" choice to the body check. Your answer is used for that one game and never saved. This setting stays on this device.</span></span></label>'+
- '<p class="note">'+(MEM.mode==="db"?"Saved to your Cravings account, so it follows you to any device. Your star ratings count toward the app's rankings anonymously, without your name.":"Saved in this browser only on this device.")+' One-star dishes never come up again.</p>'+
- '<div class="row"><button class="btn" id="pback">Back</button><button class="btn ghost" id="prate">Rate a dish you\'ve tried</button><button class="btn ghost" id="preset">Reset my taste profile</button></div></div>';
- document.getElementById("pnogo").addEventListener("click",()=>{ANS={};TXT={};applyNogo();renderQ("dislike",{edit:1,back:"profile"});});
+ const L=levelOf(t),best=(t.streak&&t.streak.best)||0,signed=FR.on();
+ const row=(id,icon,title,sub,tail)=>'<button type="button" class="setrow" id="'+id+'"><span class="si" aria-hidden="true">'+icon+'</span><span class="sm"><b>'+title+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span>'+(tail==null?'<span class="fgo" aria-hidden="true">›</span>':tail)+'</button>';
+ app.innerHTML='<div class="print">'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+
+ '<div class="phead"><button type="button" class="avbtn" id="avbtn" aria-label="'+(AV.me?"Change your photo":"Add a photo")+'"'+(signed?'':' disabled')+'>'+AV.html(AV.me,myName(),"big")+(signed?'<span class="avcam" aria-hidden="true">📷</span>':'')+'</button>'+
+ '<div class="pmeta"><p class="qt">'+esc(myName())+'</p><p class="hint">'+esc(L.icon+" Level "+(L.i+1)+" · "+L.name)+'</p>'+(signed?'<p class="plinks"><button class="link" id="avpick" type="button">'+(AV.me?"Change photo":"Add a photo")+'</button>'+(AV.me?' · <button class="link" id="avdel" type="button">Remove</button>':'')+'</p>':'')+'</div></div>'+
+ (signed?'<input type="file" id="avfile" accept="image/*" hidden><p class="note">Only you and your food friends see your photo. Every photo is checked automatically before it’s saved.</p>':'')+
+ levelCard()+
+ '<div class="pstats"><span><b>'+(+t.games||0)+'</b>games</span><span><b>'+streakNow()+'</b>day streak</span><span><b>'+best+'</b>best streak</span><span><b>'+t.rated.length+'</b>rated</span></div>'+
+ '<p class="sh">Badges</p>'+badgesHtml()+
+ '<div class="row"><button class="btn ghost" id="pfr" type="button">👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'')+'</button><button class="btn ghost" id="prate" type="button">⭐ Rate a dish</button></div>'+
+ '<p class="sh">Settings</p><div class="setlist">'+
+ row("fpme","🍽️","Food profile",nogoText()||"Never-eats, allergies and heat level")+
+ '<label class="setrow"><span class="si" aria-hidden="true">🌸</span><span class="sm"><b>Ask about period cravings</b><span>Adds a choice to the body check. Used for that one game, never saved.</span></span><input type="checkbox" id="cyc"'+(cycleOn()?' checked':'')+'></label>'+
+ '<details class="setrow dt"><summary><span class="si" aria-hidden="true">🧠</span><span class="sm"><b>What I’ve learned about you</b><span>From your taps, picks and ratings</span></span></summary><div class="dtin">'+
+  '<p class="sh">Loves</p><div class="chips">'+(loves.length?loves.map(e=>'<span class="chip">'+esc(tagWord(e[0]))+'</span>').join(''):'<span class="note">Nothing yet. Play a few games or rate a dish.</span>')+'</div>'+
+  '<p class="sh">Not a fan</p><div class="chips">'+(nopes.length?nopes.map(e=>'<span class="chip off">'+esc(tagWord(e[0]))+'</span>').join(''):'<span class="note">Nothing yet.</span>')+'</div></div></details>'+
+ '<details class="setrow dt"><summary><span class="si" aria-hidden="true">⭐</span><span class="sm"><b>Your ratings</b><span>'+t.rated.length+' dish'+(t.rated.length===1?'':'es')+' rated</span></span></summary><div class="dtin">'+
+  (t.rated.length?'<ul class="board">'+t.rated.map(x=>{regMeta(x);const d=whyDesc(x.w);return '<li><h3 style="margin:0;font-size:17px">'+esc(x.n)+'</h3><p class="note" style="margin:0">'+esc(x.rest)+'</p>'+starsHtml(x.k)+(d||x.note?'<p class="desc" style="margin:4px 0">'+esc(d)+(x.note?' Note: '+esc(x.note):'')+'</p>':'')+'<button class="link" type="button" data-ew="'+esc(x.k)+'">'+(d?'Edit why':'Add why (3 quick taps)')+'</button></li>';}).join('')+'</ul>':'<p class="note">No ratings yet. After you eat, come back and rate your pick!</p>')+'</div></details>'+
+ row("preset","🔄","Reset my taste profile","Keeps your never-eats and allergies","")+
+ '<a class="setrow" href="/privacy.html"><span class="si" aria-hidden="true">🔒</span><span class="sm"><b>Privacy</b></span><span class="fgo" aria-hidden="true">›</span></a>'+
+ '<a class="setrow" href="/terms.html"><span class="si" aria-hidden="true">📄</span><span class="sm"><b>Terms</b></span><span class="fgo" aria-hidden="true">›</span></a>'+
+ (CRV.user?row("psout","🚪","Sign out",CRV.user.email&&CRV.user.email!=="google-preview"?CRV.user.email:"",""):'')+'</div>'+
+ '<p class="note">'+(MEM.mode==="db"?"Saved to your Cravings account, so it follows you to any device. Your star ratings count toward the app's rankings anonymously, without your name.":"Saved in this browser only on this device.")+' One-star dishes never come up again.</p></div>';
+ document.getElementById("pfr").addEventListener("click",()=>renderFriends());
  document.getElementById("prate").addEventListener("click",renderRatePick);
  document.getElementById("fpme").addEventListener("click",()=>renderFoodSetup(0,renderProfile));
- app.querySelectorAll("[data-px]").forEach(b=>b.addEventListener("click",()=>{MEM.taste.friends=friends().filter(f=>f.email!==b.dataset.px);saveTaste();renderProfile();}));
  document.getElementById("cyc").addEventListener("change",e=>{MEM.taste.me=Object.assign({set:true,heat:1},MEM.taste.me||{},{cycle:e.target.checked});saveTaste();store.set("craving-cycle",e.target.checked?"1":"0");toast(e.target.checked?"Got it. I'll offer it in the body check.":"Turned off.");});
  app.querySelectorAll("[data-ew]").forEach(b=>b.addEventListener("click",()=>startRate(b.dataset.ew,myRating(b.dataset.ew),"profile")));
- document.getElementById("pback").addEventListener("click",()=>renderLocation());
- const rb=document.getElementById("preset");let armed=false;rb.addEventListener("click",()=>{if(!armed){armed=true;rb.textContent="Tap again to erase it all";return;}
-  const keepNogo=MEM.taste.nogo;MEM.taste=normTaste(null);MEM.taste.nogo=keepNogo;MEM.votes={};saveTaste();saveVotes();toast("Fresh start. I forgot everything.");renderProfile();});
- window.scrollTo({top:0});}
+ const so=document.getElementById("psout");if(so)so.addEventListener("click",()=>CRV.signOut());
+ const rb=document.getElementById("preset");let armed=false;rb.addEventListener("click",()=>{if(!armed){armed=true;rb.querySelector("b").textContent="Tap again to erase it all";return;}
+  const keepNogo=MEM.taste.nogo,keepR=MEM.taste.recipes,keepF=MEM.taste.friends;MEM.taste=normTaste(null);MEM.taste.nogo=keepNogo;MEM.taste.recipes=keepR;MEM.taste.friends=keepF;MEM.votes={};saveTaste();saveVotes();toast("Fresh start. I forgot everything.");renderProfile();});
+ if(!signed)return;
+ const f=document.getElementById("avfile"),pickIt=()=>f.click();
+ document.getElementById("avbtn").addEventListener("click",pickIt);document.getElementById("avpick").addEventListener("click",pickIt);
+ const del=document.getElementById("avdel");if(del)del.addEventListener("click",async()=>{if(!del.dataset.sure){del.dataset.sure="1";del.textContent="Tap again to remove";return;}
+  const r=await CRV.api("/api/group",{method:"POST",body:{action:"avatar",img:null}});if(r.ok){AV.me="";LS.del(AV.key());AV.tab();}renderProfile(r.ok?"Photo removed.":"That didn’t work. Try again.");});
+ f.addEventListener("change",async()=>{const file=f.files&&f.files[0];if(!file)return;const ab=document.getElementById("avbtn");ab.classList.add("busy");ab.disabled=true;
+  let img;try{img=await shrinkPhoto(file);}catch(e){renderProfile("I couldn’t open that photo. Try a different one.");return;}
+  toast("Checking your photo…");const r=await CRV.api("/api/group",{method:"POST",body:{action:"avatar",img}});if(SCREEN!=="profile")return;
+  if(!r.ok){renderProfile((r.j&&r.j.error)||"That didn’t upload. Try again.");return;}
+  AV.me=img;LS.set(AV.key(),img);AV.tab();renderProfile("Looking good! 📸");});
+ if(AV.me==null)AV.loadMe().then(()=>{if(SCREEN==="profile"&&AV.me)renderProfile(msg);});}
 function pendingCard(){const p=MEM.taste.pending;if(!p||!p.k||Date.now()-(+p.at||0)<15*60*1000)return "";regMeta(p);
  return '<div class="rate ratecard"><b>Welcome back! How was the '+esc(p.n)+(p.rest?' from '+esc(p.rest):'')+'?</b>'+starsHtml(p.k)+'<button class="link" id="skipp" type="button">I didn\'t go</button></div>';}
 function liveOK(){return !!(SAMPLE&&MCP&&TOOLS_MAX>0&&CONNECTED.size);}
@@ -1054,12 +1134,14 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  const hows=HOWS.filter(h=>solo||h!=="cook");
  const places=[["__me","📍 My location"]];if(last)places.push([last,last]);else if(near)places.push([near,near+"?"]);
  const typed=wh&&!places.some(x=>x[0]===wh)?wh:"";
+ const skind=store.get("craving-srch")==="recipes"?"recipes":"food";
  const goL=how==="cook"&&cof?"☕ Make it at home":mode==="surp"?"🎲 Surprise me":cof?"☕ Find my coffee":solo?"🔮 Read my mind":"🔮 Read our minds";
  app.innerHTML='<div class="print">'+pendingCard()+host(nr?"Welcome back! Set it up and I’ll read your mind.":"Hey! Pick your options and I’ll figure out what you’re craving.","","wave")+'<div id="ginv"></div>'+
  '<form class="homef" id="locf">'+
  step("Who’s eating?")+'<div class="seg seg3" role="group" aria-label="Who is eating?"><button type="button" class="segb" data-who="solo" aria-pressed="'+solo+'">Just me</button><button type="button" class="segb" data-who="duo" aria-pressed="'+(w==="duo")+'">💞 '+esc(myPerson()?myPerson().name:"My person")+'</button><button type="button" class="segb" data-who="group" aria-pressed="'+(w==="group")+'">👥 Friends</button></div>'+
  step("What do you want?")+'<div class="tiles t'+modes.length+'" role="group" aria-label="What do you want?">'+modes.map(m=>tile('data-mode="'+m[0]+'"',m[0]===mode,m[1],m[2])).join('')+'</div>'+
  step("How are you getting it?")+'<div class="tiles t'+hows.length+'" role="group" aria-label="How are you getting it?">'+hows.map(h=>tile('data-how="'+h+'"',h===how,HOWE[h],h==="cook"&&cof?"Make it":HOWL[h])).join('')+'</div>'+
+ (how==="cook"&&solo?'<div class="cookrs"><p class="note">Know what you want to make? Search it, or tell me what’s in your fridge. Or tap Start and I’ll read your mind.</p>'+recipeSearchHtml("cook")+'</div>':'')+
  (needLoc?step(needFar?"How far?":"Skip any?")+(needFar?'<div class="seg far" role="group" aria-label="How far to look">'+[5,10,20].map(m=>'<button type="button" class="segb" data-mi="'+m+'" aria-pressed="'+(CRV.mi()===m)+'">'+m+' mi</button>').join('')+'</div>':'')+
   '<div class="pills sw" role="group" aria-label="Skip these places"><button class="pill tg" type="button" id="nofast" aria-pressed="'+!!filters().noFast+'">'+(filters().noFast?"✓ ":"")+'No fast food</button><button class="pill tg" type="button" id="nochain" aria-pressed="'+!!filters().noChain+'">'+(filters().noChain?"✓ ":"")+'No chains</button></div>'+
   step("Where are you?")+'<div class="pills wpl">'+places.map(x=>'<button class="pill tg" type="button" '+(x[0]==="__me"?'id="useme" ':'')+'data-where="'+esc(x[0])+'" aria-pressed="'+(!typed&&wh===x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>'+
@@ -1067,9 +1149,11 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  '<button class="btn gobtn" id="go" type="submit">'+goL+'</button></form>'+
  (msg||'')+levelCard()+
  '<div class="or">or</div><p class="qt sm">Already know what you want?</p>'+
+ '<div class="seg skind" role="group" aria-label="Search"><button type="button" class="segb" data-sk="food" aria-pressed="'+(skind==="food")+'">🍽️ Restaurants</button><button type="button" class="segb" data-sk="recipes" aria-pressed="'+(skind==="recipes")+'">🍳 Recipes</button></div>'+
+ (skind==="recipes"?recipeSearchHtml("home"):
  '<form class="field" id="srchf"><input id="srch" maxlength="60" autocomplete="off" placeholder="Search a food: tacos, wings…" aria-label="Food to search"><button class="btn red" type="submit">Find the best</button></form>'+
- '<div class="pills">'+QUICK.map(q=>'<button class="pill" type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
- '<div class="row"><button class="pill" id="rated" type="button">⭐ Rate a dish</button><button class="pill" id="prof" type="button">Your profile'+(nr?' · '+nr+' rated':'')+'</button><button class="pill" id="frpage" type="button">👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'')+'</button></div>'+
+ '<div class="pills">'+QUICK.map(q=>'<button class="pill" type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>')+
+ '<div class="row"><button class="pill" id="rated" type="button">⭐ Rate a dish</button><button class="pill" id="frpage" type="button">👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'')+'</button></div>'+
  '<p class="status" id="lstat"></p>'+CRV.homeExtras()+'</div>';
  updateStatus();
  const li=()=>document.getElementById("loc");
@@ -1081,9 +1165,10 @@ function renderLocation0(msg){document.onkeydown=null;SCREEN="home";
  if(li())li().addEventListener("input",()=>{if(li().value.trim())app.querySelectorAll("[data-where]").forEach(x=>x.setAttribute("aria-pressed","false"));});
  document.getElementById("locf").addEventListener("submit",e=>{e.preventDefault();homeGo();});
  const locOr=()=>{const v=li()?li().value.trim():"";if(v)return v;const h=homeWhere();if(h)return h;if(CRV.area)return " ";return "";};
- document.getElementById("srchf").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("srch").value.trim(),l=locOr();if(q&&l)setLoc(l,()=>doSearch(q));});
+ const sf=document.getElementById("srchf");if(sf)sf.addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("srch").value.trim(),l=locOr();if(q&&l)setLoc(l,()=>doSearch(q));});
+ app.querySelectorAll("[data-sk]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-srch",b.dataset.sk);redraw();}));
+ bindRecipeSearch(()=>renderLocation());
  app.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{const l=locOr();if(l)setLoc(l,()=>doSearch(b.dataset.q));}));
- document.getElementById("prof").addEventListener("click",renderProfile);
  document.getElementById("rated").addEventListener("click",renderRatePick);
  document.getElementById("frpage").addEventListener("click",()=>renderFriends());
  const sk=document.getElementById("skipp");if(sk)sk.addEventListener("click",()=>{MEM.taste.pending=null;saveTaste();renderLocation();});
@@ -1228,7 +1313,7 @@ async function customRecipe(){const btn=document.getElementById("crec"),msg=docu
 function keepGuessing(){const w=CARDS[0];if(!w||!w.src)return;learnPick(w.src,false);const id=w.src.it.id;DUELS.push({ids:[id],pick:-1,soft:1});ORDER.push("duel");REJ.items.add(id);
  const fl=flowFor(),inf=fl.pool.filter(x=>asked(x)&&!ANS[x].every(i=>Q[x].o[i].ns)).length+DUELS.length;EXTRA+=3;MINX=inf+2;QUIP="Hmm, not that. Let me dig deeper…";
  const n=nextQ();if(n==="duel")renderDuel();else if(n)renderQ(n);else finish();}
-function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="home";const isP=w===1,pa=partner(),src=isP?(pa||{}):(MEM.taste.me||{}),ng=isP?(pa&&pa.nogo):MEM.taste.nogo;
+function renderFoodSetup(w,after){document.onkeydown=null;SCREEN="setup";const isP=w===1,pa=partner(),src=isP?(pa||{}):(MEM.taste.me||{}),ng=isP?(pa&&pa.nogo):MEM.taste.nogo;
  const sel=new Set((ng&&ng.sel)||[]);let heat=[0,1,2,3,4].includes(src.heat5)?src.heat5:[0,2,3][[0,1,2].includes(src.heat)?src.heat:1];const opts=Q.dislike.o.filter(o=>o.l!=="I'm not sure");const alg=new Set((ng&&ng.al)||[]);
  app.innerHTML='<div class="print">'+host(isP?"Set up your person's food profile once. I'll remember it.":"One-time setup: tell me what you never eat, and I'll never suggest it.")+
  '<p class="qt">'+(isP?"Your person's food profile":"Your food profile")+'</p><p class="hint">'+(isP?"Answer these with them. It's saved, so you only do this once.":"Saved to your profile, so you only do this once. Change it anytime.")+'</p>'+
@@ -1275,7 +1360,7 @@ const BADGES=[
  ["bean","Bean Scene","☕","Rate 3 coffee drinks",t=>t.rated.filter(x=>x.f==="coffee").length>=3],
  ["explore","Explorer","🗺️","Rate dishes from 6 kinds of food",t=>new Set(t.rated.map(x=>x.f).filter(Boolean)).size>=6],
  ["squad","Squad Leader","👥","Host a group pick",t=>(t.hosted||0)>=1]];
-function xpOf(t){return (t.games||0)*10+t.rated.length*25+(t.streak.best||0)*5+(t.hosted||0)*15;}
+function xpOf(t){return (t.games||0)*10+(t.rated||[]).length*25+((t.streak&&t.streak.best)||0)*5+(t.hosted||0)*15;}
 function levelOf(t){const xp=xpOf(t);let i=0;while(i+1<LEVELS.length&&xp>=LEVELS[i+1][0])i++;const nx=LEVELS[i+1];return {i,xp,name:LEVELS[i][1],icon:LEVELS[i][2],lo:LEVELS[i][0],hi:nx?nx[0]:null,next:nx?nx[1]:""};}
 function earned(){const t=MEM.taste;if(!t.streak)t.streak={d:"",n:0,best:0};return BADGES.filter(b=>{try{return b[4](t);}catch(e){return false;}}).map(b=>b[0]);}
 function checkBadges(){const t=MEM.taste,seen=new Set(t.seen||[]),fresh=earned().filter(id=>!seen.has(id));if(!fresh.length)return;
@@ -1324,10 +1409,10 @@ const FR={data:null,reqs:0,lastPub:"",
   const b=document.getElementById("frpage");if(b)b.innerHTML='👥 Friends'+(FR.reqs?' <span class="dot">'+FR.reqs+'</span>':'');return r.j;},
  publish(){if(!FR.on()||!MEM.ready)return;const t=MEM.taste;if(!t.streak)return;const L=levelOf(t);
   const pub={name:myName(),lv:L.i,lvn:L.name,icon:L.icon,xp:L.xp,st:streakNow(),best:t.streak.best||0,badges:earned(),games:+t.games||0,
-   favs:t.rated.filter(x=>x.r>=4).sort((a,b)=>b.r-a.r||b.at-a.at).slice(0,6).map(x=>({n:x.n,rest:x.rest,r:x.r,f:x.f})),tv:t.tags};
+   favs:t.rated.filter(x=>x.r>=4).sort((a,b)=>b.r-a.r||b.at-a.at).slice(0,6).map(x=>({n:x.n,rest:x.rest,r:x.r,f:x.f,ll:x.ll||null})),tv:t.tags};
   const k=JSON.stringify(pub);if(k===FR.lastPub)return;FR.lastPub=k;FR.api({action:"fpub",pub}).then(r=>{if(!r.ok)FR.lastPub="";});}};
 function tagWord(k){return k.startsWith("f:")?(FAMNAME[k.slice(2)]||k.slice(2)):(WORD[k]||k);}
-async function renderFriends(msg){document.onkeydown=null;SCREEN="friends";window.scrollTo(0,0);
+async function renderFriends(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=null;SCREEN="friends";window.scrollTo(0,0);
  if(!FR.on()){app.innerHTML='<div class="print">'+host("Sign in to add food friends.")+'<div class="row"><button class="btn ghost" id="fback" type="button">Home</button></div></div>';document.getElementById("fback").addEventListener("click",()=>renderLocation());return;}
  if(!FR.data)app.innerHTML='<div class="print">'+host("Finding your food friends…","","think")+'</div>';
  const d=(await FR.load())||FR.data;if(SCREEN!=="friends")return;
@@ -1337,13 +1422,13 @@ async function renderFriends(msg){document.onkeydown=null;SCREEN="friends";windo
  app.innerHTML='<div class="print">'+host(inc.length?"Someone wants to be food friends!":fs.length?"Your food friends! Tap one to see their favorite dishes.":"Add friends to compare tastes and pick food together.","happy","wave")+
  '<p class="qt">Food friends</p>'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+
  inc.map(r=>'<div class="gcard"><b>👋 '+esc(r.name)+' wants to be food friends</b><span>'+esc(r.email)+'</span><div class="row"><button class="btn sage" type="button" data-fyes="'+esc(r.uid)+'">Accept</button><button class="btn ghost" type="button" data-fno="'+esc(r.uid)+'">No thanks</button></div></div>').join('')+
- (fs.length?'<div class="flist">'+fs.map(f=>'<button type="button" class="fcard" data-f="'+esc(f.uid)+'"><span class="fav" aria-hidden="true">'+esc(f.icon||"🥨")+'</span><span class="fm"><b>'+esc(f.name)+'</b><span>Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st:'')+' · 🏅 '+(+f.nb||0)+'</span></span><span class="fpct">'+(f.match!=null?f.match+'%<em>match</em>':'')+'</span></button>').join('')+'</div>':'')+
+ (fs.length?'<div class="flist">'+fs.map(f=>'<button type="button" class="fcard" data-f="'+esc(f.uid)+'"><span class="fav" aria-hidden="true"'+(f.av?' data-avu="'+esc(f.uid)+'" data-avv="'+(+f.av)+'"':'')+'>'+esc(f.icon||"🥨")+'</span><span class="fm"><b>'+esc(f.name)+'</b><span>Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st:'')+' · 🏅 '+(+f.nb||0)+'</span></span><span class="fpct">'+(f.match!=null?f.match+'%<em>match</em>':'')+'</span></button>').join('')+'</div>':'')+
  '<p class="sh">Add a friend</p><form class="field stack" id="fadd"><input class="tin" id="fname" maxlength="24" placeholder="Their name" autocomplete="off"><input class="tin" id="fmail" type="email" maxlength="120" placeholder="Their email (the one they use for Cravings)" autocomplete="off"><button class="btn" type="submit">Send friend request</button></form>'+
  '<p class="note">Once they say yes, you can both see each other’s level, badges and favorite dishes, plus your taste match. Game answers, never-eats and allergies stay private.</p>'+
  (out.length?'<p class="sh">Waiting on</p><div class="pills">'+out.map(o=>'<span class="pill">⏳ '+esc(o.name)+'</span>').join('')+'</div>':'')+
  '<p class="sh">Not on Cravings yet?</p><p class="note">Send them a request above, then the link. It’ll be waiting when they sign up with that email.</p><div class="row"><button class="btn ghost" id="finv" type="button">📤 Invite a friend</button><button class="btn ghost" id="fback" type="button">Home</button></div></div>';
  document.getElementById("fback").addEventListener("click",()=>renderLocation());
- document.getElementById("finv").addEventListener("click",inviteFriend);
+ document.getElementById("finv").addEventListener("click",inviteFriend);AV.fill();
  app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>renderFriend(b.dataset.f)));
  const ans=async(uid,yes)=>{const r=await FR.api({action:yes?"fyes":"fno",uid});renderFriends(r.ok?(yes?"You’re food friends now!":"Request declined."):(r.j&&r.j.error)||"That didn’t work. Try again.");if(r.ok&&yes){confetti(40);FR.publish();}};
  app.querySelectorAll("[data-fyes]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;ans(b.dataset.fyes,true);}));
@@ -1361,16 +1446,171 @@ async function renderFriend(uid){document.onkeydown=null;SCREEN="friend";window.
  if(!r.ok){renderFriends((r.j&&r.j.error)||"I couldn’t open that profile.");return;}
  const f=r.j,have=new Set(f.badges||[]),bs=BADGES.filter(b=>have.has(b[0]));
  app.innerHTML='<div class="print">'+host(f.match!=null?"You and "+f.name+" are a "+f.match+"% taste match!":f.name+" hasn’t played enough for a taste match yet.",f.match>=75?"happy":"","cheer")+
- '<div class="fhead"><span class="fav big" aria-hidden="true">'+esc(f.icon||"🥨")+'</span><div><p class="qt">'+esc(f.name)+'</p><p class="hint">'+(f.empty?"Hasn’t played yet":'Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st+'-day streak':''))+'</p></div></div>'+
+ '<div class="fhead"><span class="fav big" aria-hidden="true"'+(f.av?' data-avu="'+esc(f.uid)+'" data-avv="'+(+f.av)+'"':'')+'>'+esc(f.icon||"🥨")+'</span><div><p class="qt">'+esc(f.name)+'</p><p class="hint">'+(f.empty?"Hasn’t played yet":'Level '+((+f.lv||0)+1)+(f.lvn?' · '+esc(f.lvn):'')+(f.st?' · 🔥 '+f.st+'-day streak':''))+'</p></div></div>'+
  (f.match!=null?'<div class="xp"><div class="xpbar"><i style="width:'+f.match+'%"></i></div><span class="xpn">'+f.match+'%</span></div><p class="score">taste match</p>'+(f.both&&f.both.length?'<p class="note center">You both love '+esc(f.both.map(tagWord).join(", "))+'.</p>':''):'')+
  '<p class="sh">Favorite dishes</p>'+(f.favs&&f.favs.length?'<ul class="favs">'+f.favs.map(x=>'<li><b>'+esc(x.n)+'</b>'+(x.rest?'<span>at '+esc(x.rest)+'</span>':'')+'<em aria-label="'+x.r+' stars">'+"★".repeat(x.r)+'</em></li>').join('')+'</ul>':'<p class="note">No favorites yet. They show up when '+esc(f.name)+' rates a dish 4 or 5 stars.</p>')+
  '<p class="sh">Badges</p>'+(bs.length?'<div class="badges">'+bs.map(b=>'<div class="badge"><span class="bi" aria-hidden="true">'+b[2]+'</span>'+esc(b[1])+'</div>').join('')+'</div>':'<p class="note">No badges yet.</p>')+
  '<div class="row"><button class="btn" id="fgrp" type="button">👥 Pick food with '+esc(f.name)+'</button><button class="btn ghost" id="fb" type="button">Back</button></div>'+
  '<p class="note"><button class="link" id="frm" type="button">Remove friend</button></p></div>';
- document.getElementById("fb").addEventListener("click",()=>renderFriends());
+ document.getElementById("fb").addEventListener("click",()=>renderFriends());AV.fill();
  document.getElementById("fgrp").addEventListener("click",()=>{saveFriend({name:f.name,email:f.email});store.set("craving-who","group");groupSetup("group",undefined,f.email);});
  document.getElementById("frm").addEventListener("click",async()=>{if(!confirmRemove())return;const x=await FR.api({action:"fdel",uid:f.uid});renderFriends(x.ok?f.name+" was removed.":"That didn’t work. Try again.");});}
 function confirmRemove(){const b=document.getElementById("frm");if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to remove";return false;}
+/* ---------- tab bar: Home · Recipes · Profile ---------- */
+const TABOF={home:"home",results:"home",board:"home",ratepick:"home",rate:"home",limit:"home",recipes:"recipes",recipe:"recipes",map:"map",profile:"profile",friends:"profile",friend:"profile"};
+function navSync(){const n=document.getElementById("tabbar");if(!n)return;const t=TABOF[SCREEN],on=!!t&&!CRV.needSignIn();n.hidden=!on;document.body.classList.toggle("tabs",on);
+ if(on)n.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t?"page":"false"));}
+new MutationObserver(()=>navSync()).observe(app,{childList:true});
+document.getElementById("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)goTab(b.dataset.tab);});
+function goTab(t){if(t==="home"){if(SCREEN==="home"){window.scrollTo({top:0,behavior:RM()?"auto":"smooth"});return;}renderLocation();}else if(t==="recipes")renderRecipes();else if(t==="map")renderMap();else renderProfile();}
+
+/* ---------- profile photos: shrunk on the phone, checked before saving, friends-only ---------- */
+const AV={me:null,cache:{},
+ ok:img=>typeof img==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(img),
+ html(img,name,cls){return AV.ok(img)?'<img class="av '+(cls||"")+'" src="'+img+'" alt="">':'<span class="av ini '+(cls||"")+'" aria-hidden="true">'+esc(String(name||"?").trim().charAt(0).toUpperCase()||"?")+'</span>';},
+ key:()=>"cravings-av:"+((CRV.user&&CRV.user.id)||""),
+ async loadMe(){if(!FR.on())return;if(AV.me==null){const c=LS.get(AV.key());if(AV.ok(c)){AV.me=c;AV.tab();}}
+  const r=await CRV.api("/api/group?av=me");if(r.ok){AV.me=AV.ok(r.j.img)?r.j.img:"";if(AV.me)LS.set(AV.key(),AV.me);else LS.del(AV.key());AV.tab();}},
+ tab(){const t=document.getElementById("tav");if(t)t.innerHTML=AV.me?'<img src="'+AV.me+'" alt="">':'👤';},
+ async friend(uid,v,el){if(!v||!el)return;const k=uid+":"+v;let img=AV.cache[k];if(img==null){const r=await CRV.api("/api/group?av="+encodeURIComponent(uid));img=r.ok&&AV.ok(r.j.img)?r.j.img:"";AV.cache[k]=img;}
+  if(img&&el.isConnected)el.innerHTML='<img src="'+img+'" alt="">';},
+ fill(){app.querySelectorAll("[data-avu]").forEach(el=>AV.friend(el.dataset.avu,+el.dataset.avv,el));}};
+async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
+ const S=320,c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight);
+ g.fillStyle="#fff";g.fillRect(0,0,S,S);g.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);
+ let q=.85,d=c.toDataURL("image/jpeg",q);while(d.length>140000&&q>.45){q-=.1;d=c.toDataURL("image/jpeg",q);}return d;}finally{URL.revokeObjectURL(url);}}
+
+/* ---------- recipe search: a dish or what's in your fridge. Claude writes it (10 a day), skipping never-eats and allergies ---------- */
+const RECIPE_MAX=10,RQUICK=["Chicken alfredo","Banana bread","Fried rice","Chili","Pancakes","Chicken tacos"];
+const RCP={left:null,
+ mode:()=>store.get("craving-rmode")==="fridge"?"fridge":"dish",
+ prefs(){const ng=MEM.taste.nogo||{},A=allergyNow();return {never:(ng.sel||[]).concat(ng.txt?[ng.txt]:[]).slice(0,20),allergies:allergyNames(A).slice(0,12),heat:MEM.taste.me&&MEM.taste.me.heat5!=null?MEM.taste.me.heat5:2};},
+ async run(mode,q,again,back){q=String(q||"").trim();if(q.length<2){toast(mode==="fridge"?"List a few things you have.":"Type a dish to make.");return;}
+  if(!FR.on()){toast("Sign in to get recipes.");return;}
+  const prev=back||renderRecipes;document.onkeydown=null;SCREEN="recipe";window.scrollTo(0,0);
+  app.innerHTML='<div class="print">'+host(mode==="fridge"?"Digging through your fridge…":"Writing your recipe…","","think")+'<p class="qt center">'+esc(q)+'</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+  const r=await CRV.api("/api/group",{method:"POST",body:{action:"recipe",mode,q,again:!!again,prefs:RCP.prefs()}});
+  if(SCREEN!=="recipe")return;
+  if(!r.ok){prev();toast((r.j&&r.j.error)||"I couldn’t write that one. Try again.");return;}
+  RCP.left=r.j.left;renderRecipe(Object.assign({},r.j.recipe),{back:prev});}};
+function recipeSearchHtml(id,big){const m=RCP.mode();
+ return '<div class="rsf'+(big?' big':'')+'" data-rs="'+id+'"><div class="seg rmode" role="group" aria-label="Search by"><button type="button" class="segb" data-rm="dish" aria-pressed="'+(m==="dish")+'">🍳 A dish</button><button type="button" class="segb" data-rm="fridge" aria-pressed="'+(m==="fridge")+'">🧊 What’s in my fridge</button></div>'+
+ '<div class="field"><input class="rsq" maxlength="'+(m==="fridge"?240:80)+'" autocomplete="off" enterkeyhint="search" aria-label="'+(m==="fridge"?"What you have":"Dish to make")+'" placeholder="'+(m==="fridge"?"e.g. chicken, rice, broccoli":"e.g. chicken alfredo, banana bread")+'"><button class="btn" type="button" data-rgo>'+(m==="fridge"?"Find a recipe":"Get a recipe")+'</button></div></div>';}
+function bindRecipeSearch(back){app.querySelectorAll(".rsf").forEach(b=>bindRS(b,back));}
+function bindRS(box,back){const inp=box.querySelector(".rsq"),go=()=>RCP.run(RCP.mode(),inp.value,false,back);
+ box.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-rmode",b.dataset.rm);const v=inp.value,t=document.createElement("div");
+  t.innerHTML=recipeSearchHtml(box.dataset.rs,box.classList.contains("big"));const nb=t.firstChild;box.replaceWith(nb);nb.querySelector(".rsq").value=v;bindRS(nb,back);}));
+ box.querySelector("[data-rgo]").addEventListener("click",go);
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});}
+function recipeWarn(r){const A=allergyNow();if(!A.al.length&&!A.txt)return "";const h=(r.name+" "+r.ing.join(" ")).toLowerCase(),has=[],may=[];
+ for(const k of A.al){const a=ALGBY[k];if(a.list.test(h))has.push(a.n);else if(a.risk.test(h))may.push(a.n);}
+ if(A.txt)for(const w of allergyWords(A.txt))if(h.includes(w)&&!has.includes(w))has.push(w);
+ return (has.length?'<p class="warn">⚠️ This recipe lists '+esc(andList(has))+'. Don’t make it as written. Swap it out or try another.</p>':'')+(may.length?'<p class="warn soft">Heads up: check labels for '+esc(andList(may))+'.</p>':'');}
+function saveRecipe(r){const box=MEM.taste.recipes||[];const x={id:slug(r.name)+"-"+Date.now().toString(36),name:r.name,time:r.time||"",serves:r.serves||"",desc:r.desc||"",ing:r.ing,st:r.st,note:r.note||"",uses:r.uses||[],extra:r.extra||[],cat:r.cat||"",q:r.q||"",mode:r.mode||"dish",at:Date.now()};
+ MEM.taste.recipes=[x].concat(box.filter(y=>y.name!==r.name)).slice(0,30);saveTaste();return x;}
+function renderRecipe(r,opt){opt=opt||{};document.onkeydown=null;SCREEN="recipe";window.scrollTo(0,0);const box=MEM.taste.recipes||[],saved=box.some(x=>x.name===r.name);
+ const yt="https://www.youtube.com/results?search_query="+encodeURIComponent(r.name+" recipe"),gg="https://www.google.com/search?q="+encodeURIComponent(r.name+" recipe");
+ app.innerHTML='<div class="print">'+host(opt.saved?"From your recipe box. Let’s cook!":r.note?"I made a swap so it works for you.":"Ooh, this one’s good. Let’s cook!","happy","cheer")+
+ '<div class="fhead"><span class="fav big" aria-hidden="true"><svg><use href="#i-'+(ICON[r.cat]||"pot")+'"/></svg></span><div><p class="qt">'+esc(r.name)+'</p><p class="hint">'+esc([r.time?"⏱ "+r.time:"",r.serves?"🍽️ Serves "+r.serves:""].filter(Boolean).join(" · "))+'</p></div></div>'+
+ (r.desc?'<p class="rdesc">'+esc(r.desc)+'</p>':'')+recipeWarn(r)+(r.note?'<p class="swap">🔁 '+esc(r.note)+'</p>':'')+
+ (r.uses&&r.uses.length?'<p class="note"><b>From your fridge:</b> '+esc(r.uses.join(", "))+'</p>':'')+(r.extra&&r.extra.length?'<p class="note"><b>You may need:</b> '+esc(r.extra.join(", "))+'</p>':'')+
+ recipeHtml(r)+
+ '<div class="row"><button class="btn'+(saved?' ghost':'')+'" id="rsave" type="button">'+(saved?'✓ In your recipe box':'❤️ Save to recipe box')+'</button>'+(r.q&&!opt.saved?'<button class="btn ghost" id="ragain" type="button">🔁 Try another</button>':'')+'</div>'+
+ '<div class="pills center"><a class="pill" href="'+yt+'" target="_blank" rel="noopener">📺 Watch how it’s made</a><a class="pill" href="'+gg+'" target="_blank" rel="noopener">🔎 More recipes on Google</a></div>'+
+ '<p class="note">Recipe written by Claude. Double-check ingredients for allergies.'+(RCP.left!=null&&!opt.saved?' '+RCP.left+' of '+RECIPE_MAX+' recipes left today.':'')+'</p>'+
+ (saved&&opt.saved?'<p class="note"><button class="link" id="rdel" type="button">Remove from recipe box</button></p>':'')+
+ '<div class="row"><button class="btn ghost" id="rback" type="button">'+(opt.saved?'Back to recipes':'New recipe search')+'</button></div></div>';
+ document.getElementById("rsave").addEventListener("click",()=>{if(saved){renderRecipes();return;}saveRecipe(r);confetti(30);toast("Saved to your recipe box!");renderRecipe(r,opt);});
+ const ag=document.getElementById("ragain");if(ag)ag.addEventListener("click",()=>RCP.run(r.mode||"dish",r.q,true,opt.back));
+ const rd=document.getElementById("rdel");if(rd)rd.addEventListener("click",()=>{MEM.taste.recipes=box.filter(x=>x.name!==r.name);saveTaste();renderRecipes("Removed from your recipe box.");});
+ document.getElementById("rback").addEventListener("click",()=>opt.saved?renderRecipes():(opt.back||renderRecipes)());}
+async function renderRecipes(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=null;SCREEN="recipes";window.scrollTo(0,0);const box=MEM.taste.recipes||[];
+ const leftTxt=()=>RCP.left!=null?RCP.left+" of "+RECIPE_MAX+" recipes left today":"";
+ app.innerHTML='<div class="print">'+host(box.length?"What are we cooking today?":"Tell me a dish, or what’s in your fridge, and I’ll write you a recipe.","happy","wave")+
+ '<p class="qt">Recipes</p>'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+recipeSearchHtml("tab",1)+
+ '<div class="pills">'+RQUICK.map(q=>'<button class="pill" type="button" data-rq="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
+ '<p class="note" id="rleft">'+leftTxt()+'</p>'+
+ '<p class="sh">📖 Your recipe box</p>'+(box.length?'<div class="flist">'+box.map((r,i)=>'<button type="button" class="fcard" data-rb="'+i+'"><span class="fav" aria-hidden="true"><svg><use href="#i-'+(ICON[r.cat]||"pot")+'"/></svg></span><span class="fm"><b>'+esc(r.name)+'</b><span>'+esc([r.time,r.serves?"serves "+r.serves:""].filter(Boolean).join(" · ")||"Saved recipe")+'</span></span><span class="fgo" aria-hidden="true">›</span></button>').join('')+'</div>':'<p class="note">Recipes you save show up here.</p>')+'</div>';
+ bindRecipeSearch(renderRecipes);
+ app.querySelectorAll("[data-rq]").forEach(b=>b.addEventListener("click",()=>{store.set("craving-rmode","dish");RCP.run("dish",b.dataset.rq,false,renderRecipes);}));
+ app.querySelectorAll("[data-rb]").forEach(b=>b.addEventListener("click",()=>renderRecipe(box[+b.dataset.rb],{saved:true,back:renderRecipes})));
+ if(FR.on()&&RCP.left==null){const r=await CRV.api("/api/group?recipes=1");if(r.ok){RCP.left=r.j.left;const el=document.getElementById("rleft");if(el&&SCREEN==="recipes")el.textContent=leftTxt();}}}
+/* ---------- food map: a street map in fog; every place you rate colors in the area around it ---------- */
+const TILE=256,MAPZ=[4,17],REVEAL_MI=1.5;
+function wpx(lat,lng,z){const S=TILE*2**z,sn=Math.sin(lat*Math.PI/180);return [(lng+180)/360*S,(.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*S];}
+function wll(x,y,z){const S=TILE*2**z,n=Math.PI-2*Math.PI*y/S;return [180/Math.PI*Math.atan(Math.sinh(n)),x/S*360-180];}
+function mapLayers(){const d={mine:true,fog:true,towns:true,friends:true};try{return Object.assign(d,JSON.parse(LS.get("cravings-maplayers")||"{}"));}catch(e){return d;}}
+function myMapSpots(){const by=new Map();for(const x of (MEM.taste.rated||[]))if(x.ll){const k=x.ll.join(",");const o=by.get(k)||{ll:x.ll,rest:x.rest,items:[]};o.items.push(x);by.set(k,o);}return [...by.values()];}
+function sqMiColored(spots){const g=new Set(),st=.25;for(const s of spots){const [la,ln]=s.ll,dLa=st/69,dLn=st/(69*Math.cos(la*Math.PI/180)),n=Math.ceil(REVEAL_MI/st);
+ for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)if((i*i+j*j)*st*st<=REVEAL_MI*REVEAL_MI)g.add(Math.round(la/dLa+i)+":"+Math.round(ln/dLn+j));}return Math.round(g.size*st*st);}
+function makeMap(box,opt){const st={lat:opt.lat,lng:opt.lng,z:opt.z,w:0,h:0},tiles=new Map();
+ box.innerHTML='<div class="mtiles"></div><canvas class="mfog" aria-hidden="true"></canvas><div class="mpins"></div><div class="mctl"><button type="button" data-mz="1" aria-label="Zoom in">+</button><button type="button" data-mz="-1" aria-label="Zoom out">−</button><button type="button" data-mme aria-label="Back to my area">◎</button></div><div class="mpop" hidden></div><p class="mattr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>';
+ const tl=box.querySelector(".mtiles"),cv=box.querySelector(".mfog"),pl=box.querySelector(".mpins"),pop=box.querySelector(".mpop");
+ const size=()=>{st.w=box.clientWidth;st.h=box.clientHeight;const d=window.devicePixelRatio||1;cv.width=Math.round(st.w*d);cv.height=Math.round(st.h*d);};
+ const origin=()=>{const c=wpx(st.lat,st.lng,st.z);return [c[0]-st.w/2,c[1]-st.h/2];};
+ const ppm=()=>1609.34/(156543.03392*Math.cos(st.lat*Math.PI/180)/2**st.z);
+ function draw(){const [ox,oy]=origin(),n=2**st.z,seen=new Set();
+  for(let tx=Math.floor(ox/TILE);tx<=Math.floor((ox+st.w)/TILE);tx++)for(let ty=Math.max(0,Math.floor(oy/TILE));ty<=Math.min(n-1,Math.floor((oy+st.h)/TILE));ty++){
+   const k=st.z+"/"+tx+"/"+ty;seen.add(k);let im=tiles.get(k);
+   if(!im){im=new Image();im.alt="";im.draggable=false;im.className="mt";im.decoding="async";im.src="https://tile.openstreetmap.org/"+st.z+"/"+(((tx%n)+n)%n)+"/"+ty+".png";tiles.set(k,im);tl.appendChild(im);}
+   im.style.transform="translate("+(tx*TILE-ox)+"px,"+(ty*TILE-oy)+"px)";}
+  for(const [k,im] of tiles)if(!seen.has(k)){im.remove();tiles.delete(k);}
+  const px=(la,ln)=>{const p=wpx(la,ln,st.z);return [p[0]-ox,p[1]-oy];},ctx=cv.getContext("2d"),d=window.devicePixelRatio||1;
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,st.w,st.h);opt.paint(ctx,px,ppm(),st);
+  pl.querySelectorAll("[data-ll]").forEach(el=>{const [a,b]=el.dataset.ll.split(",").map(Number),[x,y]=px(a,b);el.style.transform="translate("+x+"px,"+y+"px)";el.hidden=x<-30||y<-30||x>st.w+30||y>st.h+30;});
+  if(!pop.hidden&&pop.dataset.ll){const [a,b]=pop.dataset.ll.split(",").map(Number),[x,y]=px(a,b);pop.style.transform="translate("+x+"px,"+y+"px)";}}
+ let moveT=0;const moved=()=>{clearTimeout(moveT);moveT=setTimeout(()=>opt.moved&&opt.moved(api.bounds()),350);};
+ function zoomAt(dz,cx,cy){const nz=clamp(st.z+dz,MAPZ[0],MAPZ[1]);if(nz===st.z)return;const r=box.getBoundingClientRect(),mx=cx==null?st.w/2:cx-r.left,my=cy==null?st.h/2:cy-r.top,[ox,oy]=origin(),[la,ln]=wll(ox+mx,oy+my,st.z),p=wpx(la,ln,nz);
+  st.z=nz;[st.lat,st.lng]=wll(p[0]-mx+st.w/2,p[1]-my+st.h/2,nz);draw();moved();}
+ const pts=new Map();let drag=null,pinch=null,movedPx=0;
+ box.addEventListener("pointerdown",e=>{if(e.target.closest(".mctl,.mpop,.mattr"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);try{box.setPointerCapture(e.pointerId);}catch(x){}
+  if(pts.size===1){drag={x:e.clientX,y:e.clientY,c:wpx(st.lat,st.lng,st.z)};movedPx=0;}else if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:st.z};drag=null;}});
+ box.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;movedPx=Math.max(movedPx,Math.abs(dx)+Math.abs(dy));[st.lat,st.lng]=wll(drag.c[0]-dx,drag.c[1]-dy,st.z);draw();}
+  else if(pinch&&pts.size===2){const [a,b]=[...pts.values()],dz=Math.round(Math.log2(Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));if(pinch.z+dz!==st.z)zoomAt(pinch.z+dz-st.z,(a[0]+b[0])/2,(a[1]+b[1])/2);}});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(!pts.size&&drag){const tap=movedPx<6;drag=null;if(tap){const pin=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains("mpin"));if(pin)showPop(pin);else pop.hidden=true;}else moved();}};
+ box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+ box.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1:-1,e.clientX,e.clientY);},{passive:false});
+ box.addEventListener("dblclick",e=>{if(!e.target.closest(".mctl"))zoomAt(1,e.clientX,e.clientY);});
+ box.querySelectorAll("[data-mz]").forEach(b=>b.addEventListener("click",()=>zoomAt(+b.dataset.mz)));
+ box.querySelector("[data-mme]").addEventListener("click",()=>{st.lat=opt.lat;st.lng=opt.lng;st.z=opt.z;draw();moved();});
+ function showPop(pin){pop.innerHTML=pin.dataset.pop;pop.dataset.ll=pin.dataset.ll;pop.hidden=false;draw();}
+ const api={st,draw,bounds(){const [ox,oy]=origin(),[n,w]=wll(ox,oy,st.z),[s2,e]=wll(ox+st.w,oy+st.h,st.z);return {s:s2,w,n,e,z:st.z};},
+  pins(list){pl.innerHTML=list.map(p=>'<span class="mpin '+p.cls+'" data-ll="'+p.ll.join(",")+'" data-pop="'+esc(p.pop)+'" role="img" aria-label="'+esc(p.label)+'">'+p.txt+'</span>').join('');pop.hidden=true;draw();}};
+ size();new ResizeObserver(()=>{size();draw();}).observe(box);draw();moved();return api;}
+const FMAP={cells:[],friends:[],lastB:null};
+async function renderMap(){document.onkeydown=null;SCREEN="map";window.scrollTo(0,0);
+ const L=mapLayers(),spots=myMapSpots(),sq=sqMiColored(spots),nr=(MEM.taste.rated||[]).length,noLL=nr-spots.reduce((a,s2)=>a+s2.items.length,0);
+ const c=spots[0]?spots[0].ll:CRV.area?[CRV.area.lat,CRV.area.lng]:CRV.lastArea&&CRV.lastArea.lat!=null?[CRV.lastArea.lat,CRV.lastArea.lng]:[35.3063,-78.6089];
+ const tg=(k,l)=>'<button class="pill tg" type="button" data-ml="'+k+'" aria-pressed="'+!!L[k]+'">'+(L[k]?"✓ ":"")+l+'</button>';
+ app.innerHTML='<div class="print">'+host(spots.length?"Your food map! Every place you rate colors in more of it.":"Rate a dish and watch the fog clear around it. Let’s color in this map!","happy","point")+
+ '<div class="pstats three"><span><b>'+spots.length+'</b>places rated</span><span><b>'+sq+'</b>sq mi colored in</span><span><b id="mfr">'+FMAP.friends.length+'</b>friends’ spots</span></div>'+
+ '<div class="pills mtoggles" role="group" aria-label="Show on the map">'+tg("mine","⭐ My places")+tg("fog","🌫️ Fog")+tg("towns","🗺️ Loaded towns")+tg("friends","👥 Friends")+'</div>'+
+ '<div class="fmap" id="fmap"></div>'+
+ '<p class="note mleg"><span class="lg mine"></span> your places <span class="lg fr"></span> friends’ favorites <span class="lg town"></span> towns Cravings has loaded</p>'+
+ (noLL>0?'<p class="note">'+noLL+' older rating'+(noLL===1?'':'s')+' from before the map can’t be placed. New ratings will show up.</p>':'')+
+ (!nr?'<div class="row"><button class="btn" id="mrate" type="button">⭐ Rate a dish</button></div>':'')+'</div>';
+ app.querySelectorAll("[data-ml]").forEach(b=>b.addEventListener("click",()=>{const l=mapLayers();l[b.dataset.ml]=!l[b.dataset.ml];LS.set("cravings-maplayers",JSON.stringify(l));renderMap();}));
+ const mr=document.getElementById("mrate");if(mr)mr.addEventListener("click",renderRatePick);
+ const stars=r=>"★".repeat(r)+"☆".repeat(5-r);
+ const view=makeMap(document.getElementById("fmap"),{lat:c[0],lng:c[1],z:spots.length?13:12,
+  paint(ctx,px,ppm,st){const L2=mapLayers();
+   if(L2.mine&&L2.fog){ctx.fillStyle="rgba(46,37,72,.46)";ctx.fillRect(0,0,st.w,st.h);ctx.globalCompositeOperation="destination-out";const R0=REVEAL_MI*ppm;
+    for(const sp of spots){const [x,y]=px(sp.ll[0],sp.ll[1]);if(x<-R0||y<-R0||x>st.w+R0||y>st.h+R0)continue;const g=ctx.createRadialGradient(x,y,R0*.55,x,y,R0);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();}
+    ctx.globalCompositeOperation="source-over";}
+   if(L2.towns&&FMAP.cells.length){ctx.fillStyle="rgba(123,82,207,.13)";ctx.strokeStyle="rgba(123,82,207,.28)";ctx.lineWidth=1;
+    for(const b of FMAP.cells){const [x1,y1]=px(b[2],b[1]),[x2,y2]=px(b[0],b[3]);if(x2<0||y2<0||x1>st.w||y1>st.h)continue;ctx.fillRect(x1,y1,x2-x1,y2-y1);if(st.z>=12)ctx.strokeRect(x1+.5,y1+.5,x2-x1-1,y2-y1-1);}}},
+  moved:async b=>{if(!mapLayers().towns||b.z<10)return;const k=[b.s,b.w,b.n,b.e].map(v=>v.toFixed(2)).join(",");if(k===FMAP.lastB)return;FMAP.lastB=k;
+   const r=await CRV.api("/api/nearby?cover=1&s="+b.s.toFixed(4)+"&w="+b.w.toFixed(4)+"&n="+b.n.toFixed(4)+"&e="+b.e.toFixed(4));
+   if(r.ok&&SCREEN==="map"){const seen=new Set(FMAP.cells.map(x=>x.join(",")));for(const x of r.j.cells||[])if(!seen.has(x.join(",")))FMAP.cells.push(x);if(FMAP.cells.length>6000)FMAP.cells=FMAP.cells.slice(-6000);view.draw();}}});
+ const setPins=()=>{const L3=mapLayers(),list=[];
+  if(L3.mine)for(const sp of spots){const best=sp.items.slice().sort((a,b)=>b.r-a.r)[0];list.push({ll:sp.ll,cls:"me",txt:best.r+"★",label:sp.rest||best.n,pop:'<b>'+esc(sp.rest||"A spot you tried")+'</b>'+sp.items.slice(0,4).map(x=>'<span>'+esc(x.n)+' <em>'+stars(x.r)+'</em></span>').join('')});}
+  if(L3.friends)for(const f of FMAP.friends)list.push({ll:f.ll,cls:"fr",txt:esc(String(f.who||"?").charAt(0).toUpperCase()),label:f.who+"’s favorite",pop:'<b>'+esc(f.who)+'’s favorite</b><span>'+esc(f.n)+(f.rest?' at '+esc(f.rest):'')+' <em>'+stars(f.r)+'</em></span>'});
+  view.pins(list);};
+ setPins();
+ if(FR.on()&&mapLayers().friends){const r=await CRV.api("/api/group?fmap=1");if(r.ok&&SCREEN==="map"){FMAP.friends=(r.j.spots||[]).filter(x=>Array.isArray(x.ll));const m=document.getElementById("mfr");if(m)m.textContent=FMAP.friends.length;
+  if(!spots.length&&!CRV.area&&FMAP.friends.length){view.st.lat=FMAP.friends[0].ll[0];view.st.lng=FMAP.friends[0].ll[1];}setPins();}}}
 function friends(){return ((MEM.taste&&MEM.taste.friends)||[]).slice();}
 function myPerson(){return friends().find(f=>f.partner)||null;}
 function myName(){const n=(MEM.taste.me&&MEM.taste.me.name)||((CRV.user&&CRV.user.email)||"Me").split("@")[0].replace(/[._-]+/g," ").slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1);}
@@ -1802,7 +2042,7 @@ const CRV={mode:"server",cfg:null,sess:null,tok:null,user:null,area:null,lastAre
 const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}},del:k=>{try{localStorage.removeItem(k);}catch(e){}}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const today=()=>new Date().toISOString().slice(0,10);
-function waitScreen(title,sub,extra){app.innerHTML='<div class="wait print"><div class="orbwait" aria-hidden="true"></div><p class="qt sm">'+esc(title)+'</p>'+(sub?'<p class="note" id="wsub">'+esc(sub)+'</p>':'')+(extra||'')+'</div>';}
+function waitScreen(title,sub,extra){SCREEN="wait";app.innerHTML='<div class="wait print"><div class="orbwait" aria-hidden="true"></div><p class="qt sm">'+esc(title)+'</p>'+(sub?'<p class="note" id="wsub">'+esc(sub)+'</p>':'')+(extra||'')+'</div>';}
 const WAITJOKES=["Counting every french fry in town…","Asking the pizza places how cheesy they really are…","Reading menus so you don't have to.","Interrogating the taco trucks…","Checking which wings are actually hot…","Smelling the barbecue from here…","Still faster than deciding on your own. Probably.","Sorting the great fries from the just-okay fries…","Your stomach called. I told it I'm working on it.","Peeking into every kitchen. Politely.","Rating the gravy. Professionally.","Making a list. Checking it twice. Food list.","Asking the sushi place if it's fresh. It said yes. Rude to ask, really.","Untangling the spaghetti menus…","Grading biscuits on a curve…","Finding the sauce. There's always a sauce."];
 CRV.funWait=function(a,pct,msg){const place=a.label==="you"?"your area":a.label;
  if(!document.getElementById("wbar")){
@@ -2043,7 +2283,7 @@ CRV.trendHtml=function(){const a=CRV.area||CRV.lastArea;if(!CRV.trend.length||!a
 CRV.homeExtras=function(){const left=CRV.remaining;
  return (CRV.homeMsg?'<p class="status">'+esc(CRV.homeMsg)+'</p>':'')+CRV.trendHtml()+'<p class="note who">'+(CRV.user?'Signed in'+(CRV.user.email&&CRV.user.email!=="google-preview"?' as '+esc(CRV.user.email):'')+' · ':'')+(left!=null?'<b>'+left+'</b> free pick'+(left===1?'':'s')+' left today · ':'')+'<button class="link" id="sout" type="button">Sign out</button></p>';};
 CRV.afterHome=function(){
- GRP.home();FR.load();FR.publish();const lv=document.getElementById("lvcard");if(lv)lv.addEventListener("click",renderProfile);
+ GRP.home();FR.load();FR.publish();if(AV.me==null)AV.loadMe();const lv=document.getElementById("lvcard");if(lv)lv.addEventListener("click",renderProfile);
  const keep=()=>{const l=document.getElementById("loc");if(l&&l.value.trim())HOMEWHERE=l.value.trim();};
  const flip=key=>{keep();const f=Object.assign({noFast:false,noChain:false,mi:5},filters());f[key]=!f[key];MEM.taste.filters=f;saveTaste();renderLocation();toast(key==="noFast"?(f.noFast?"No fast food. Got it.":"Fast food is back on the menu."):(f.noChain?"No chains. Local spots only.":"Chains are back on."));};
  document.querySelectorAll(".seg.far .segb").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.mi;if(m===CRV.mi())return;const f=Object.assign({noFast:false,noChain:false,mi:5},filters());f.mi=m;MEM.taste.filters=f;saveTaste();keep();renderLocation();toast(m===20?"20 miles. More choices; the first visit to a town takes longer.":m===5?"5 miles. Close by and quick.":"10 miles. More to pick from.");}));
