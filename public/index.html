@@ -332,7 +332,7 @@ textarea{width:100%;min-height:120px;font:15px "DM Sans",sans-serif;padding:12px
 .note.center{text-align:center}
 
 /* tab bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--edge);box-shadow:0 -6px 20px rgba(46,37,72,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid var(--edge);box-shadow:0 -6px 20px rgba(46,37,72,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .tabbar[hidden]{display:none}
 .tabbar button{display:grid;justify-items:center;gap:2px;min-height:54px;padding:4px 0;border:0;background:none;color:var(--mute);font:700 12.5px "DM Sans",sans-serif;cursor:pointer;border-radius:14px}
 .tabbar .ti{display:grid;place-items:center;width:30px;height:30px;font-size:22px;line-height:1}
@@ -373,7 +373,7 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.dots i{animation:none}}
 
 /* food map */
-.fmap{position:relative;height:min(62vh,520px);min-height:340px;margin:10px 0 6px;border-radius:22px;overflow:hidden;border:1.5px solid var(--edge);background:#e8e4f0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.fmap{position:relative;height:min(58vh,520px);min-height:340px;margin:10px 0 6px;border-radius:22px;overflow:hidden;border:1.5px solid var(--edge);background:#e8e4f0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .fmap:active{cursor:grabbing}
 .mtiles,.mpins{position:absolute;inset:0}.mt{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
 .mfog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -385,6 +385,38 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .mattr{position:absolute;right:6px;bottom:4px;z-index:4;margin:0;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.85);font-size:10.5px;color:#444}.mattr a{color:#444}
 .mpin[hidden],.mpop[hidden]{display:none}.mtoggles{margin:6px 0 0}.pstats.three{grid-template-columns:repeat(3,1fr)}
 .mleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.lg{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:middle}.lg.mine{background:var(--clay)}.lg.fr{background:var(--sage)}.lg.town{background:rgba(123,82,207,.18);border:1px solid rgba(123,82,207,.4)}
+
+/* food feed */
+.feed{display:grid;gap:16px;margin-top:14px}
+.post{border:1px solid var(--edge);border-radius:22px;background:var(--paper);overflow:hidden}
+.post header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px}.post .fav{width:38px;height:38px;font-size:17px;font-weight:800;color:var(--clay)}
+.pw{display:grid}.pw b{font-size:15px}.pw span{font-size:12.5px;color:var(--mute)}
+.pimg{display:grid;place-items:center;min-height:220px;background:var(--soft)}.pimg img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}.pph{font-size:30px;color:var(--mute);opacity:.6}
+.pbody{padding:10px 14px 12px}.pd{margin:0}.pd b{font-size:16.5px}.pd span{color:var(--mute)}.pd em{font-style:normal;color:#e0a100;letter-spacing:1px;margin-left:4px}.pc{margin:4px 0 0}
+.pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pa{min-height:38px;padding:6px 12px;border:1.5px solid var(--edge);border-radius:999px;background:var(--paper);color:var(--ink);font:700 13.5px "DM Sans",sans-serif;cursor:pointer}
+.pa[aria-pressed=true]{border-color:var(--clay);background:var(--clay-t);color:var(--clay)}
+.pickph{display:grid;justify-items:center;gap:4px;width:100%;min-height:180px;padding:18px;border:2px dashed var(--edge);border-radius:22px;background:var(--chip);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.pickph .pe{font-size:40px}.pickph.has{padding:0;border-style:solid}.pickph img{display:block;width:100%;max-height:420px;object-fit:cover}
+/* taste swipe */
+.swcard{position:relative;margin:8px auto 14px;max-width:360px;border:1px solid var(--edge);border-radius:26px;background:var(--paper);overflow:hidden;box-shadow:0 10px 26px rgba(46,37,72,.14);touch-action:pan-y;transition:transform .2s ease}
+.swcard .pimg{min-height:300px}.swcard .pimg img{max-height:380px}
+.swtx{display:grid;padding:12px 16px}.swtx b{font-size:19px}.swtx span{color:var(--mute);font-size:14px}
+.swl{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:10px;font:900 22px "DM Sans",sans-serif;opacity:0;transition:opacity .15s}.swl.nah{right:16px;color:#c4553d;transform:rotate(12deg)}.swl.yes{left:16px;color:#2e9b63;transform:rotate(-12deg)}
+.swcard.lean-r .swl.yes,.swcard.lean-l .swl.nah{opacity:1}
+.swcard.goR{transform:translateX(130%) rotate(18deg)!important}.swcard.goL{transform:translateX(-130%) rotate(-18deg)!important}
+.wcard{cursor:default}.wact{display:flex;align-items:center;gap:6px}
+
+/* hex board */
+.rankcard{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;margin:4px 0 10px;padding:12px 16px;border:1.5px solid var(--edge);border-radius:20px;background:linear-gradient(135deg,var(--clay-t),#fff3e6)}
+.rankcard .ri{font-size:30px;grid-row:1/3}.rankcard .rm{display:grid}.rankcard .rm b{font-size:17px}.rankcard .rm span{font-size:13.5px;color:var(--mute)}
+.rankcard .lvb{grid-column:2;display:block;height:9px;border-radius:9px;background:rgba(255,255,255,.8);overflow:hidden}.rankcard .lvb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f2c14e,#f08a3c,#e0568d,var(--clay))}
+.pill.tg.sm{min-height:34px;padding:4px 11px;font-size:13px}
+.mpin.want{background:#fff;color:var(--ink);border-color:#f2c14e}.lg.want{background:#fff;border:2px solid #f2c14e}
+.lg.town{background:rgba(251,248,255,.6);border:1px solid rgba(123,82,207,.5)}
+
+.pstats.sm{margin:8px 0 6px}.pstats.sm span{padding:6px 2px;font-size:11.5px}.pstats.sm b{font-size:17px}
+.mtoggles{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mtoggles::-webkit-scrollbar{display:none}.mtoggles .pill{flex:none}
+.mboard{margin:4px 0}
 </style>
 </head>
 <body>
@@ -419,7 +451,7 @@ body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <p>Hungry but can’t decide? A few fun taps and I’ll find the exact dish you’re craving nearby.</p>
 </header>
 <main class="card" id="app" aria-live="polite"><p>Warming up the grill…</p></main>
-<nav class="tabbar" id="tabbar" aria-label="Main" hidden><button type="button" data-tab="home" id="tabhome"><span class="ti" aria-hidden="true">🏠</span><span>Home</span></button><button type="button" data-tab="recipes" id="tabrec"><span class="ti" aria-hidden="true">🍳</span><span>Recipes</span></button><button type="button" data-tab="map" id="tabmap"><span class="ti" aria-hidden="true">🗺️</span><span>Map</span></button><button type="button" data-tab="profile" id="prof"><span class="ti tav" id="tav" aria-hidden="true">👤</span><span>Profile</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Main" hidden><button type="button" data-tab="home" id="tabhome"><span class="ti" aria-hidden="true">🏠</span><span>Home</span></button><button type="button" data-tab="feed" id="tabfeed"><span class="ti" aria-hidden="true">📸</span><span>Feed</span></button><button type="button" data-tab="recipes" id="tabrec"><span class="ti" aria-hidden="true">🍳</span><span>Recipes</span></button><button type="button" data-tab="map" id="tabmap"><span class="ti" aria-hidden="true">🗺️</span><span>Map</span></button><button type="button" data-tab="profile" id="prof"><span class="ti tav" id="tav" aria-hidden="true">👤</span><span>Profile</span></button></nav>
 <p class="foot">Cravings looks at every restaurant and coffee shop near you. Dish lists come from each place’s own online menu, and player ratings are about the food, not the restaurant. Hours, addresses and Google ratings come from Google Maps when you pick. Confirm hours before you go. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
 
 <script>
@@ -681,8 +713,9 @@ function normTaste(d){const t=d&&typeof d==="object"?d:{},tags={},dish={};
  const em=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,fr=(Array.isArray(t.friends)?t.friends:[]).filter(f=>f&&typeof f==="object"&&em.test(String(f.email||""))).slice(0,20).map(f=>({name:str(f.name).slice(0,24)||String(f.email).split("@")[0],email:String(f.email).toLowerCase().slice(0,254),partner:!!f.partner}));
  const sl=(v,n,len)=>(Array.isArray(v)?v:[]).filter(x=>typeof x==="string").slice(0,n).map(x=>x.trim().slice(0,len)).filter(Boolean);
  const recipes=(Array.isArray(t.recipes)?t.recipes:[]).filter(x=>x&&typeof x==="object").slice(0,30).map(x=>({id:String(x.id||"").slice(0,80),name:String(x.name||"").trim().slice(0,70),time:String(x.time||"").slice(0,20),serves:String(x.serves||"").slice(0,12),desc:String(x.desc||"").slice(0,200),ing:sl(x.ing,16,120),st:sl(x.st,10,400),note:String(x.note||"").slice(0,200),uses:sl(x.uses,16,60),extra:sl(x.extra,16,60),cat:String(x.cat||"").slice(0,12),q:String(x.q||"").slice(0,240),mode:x.mode==="fridge"?"fridge":"dish",at:+x.at||0})).filter(x=>x.name&&x.ing.length&&x.st.length);
+ const want=(Array.isArray(t.want)?t.want:[]).filter(x=>x&&typeof x==="object"&&x.n).slice(0,50).map(x=>({n:String(x.n).slice(0,60),rest:String(x.rest||"").slice(0,60),who:String(x.who||"").slice(0,24),at:+x.at||0,ll:Array.isArray(x.ll)&&x.ll.length===2&&Math.abs(+x.ll[0])<=85&&Math.abs(+x.ll[1])<=180?[+x.ll[0],+x.ll[1]]:null}));
  const picks=(Array.isArray(t.picks)?t.picks:[]).filter(x=>x&&typeof x==="object").slice(0,30).map(x=>({n:str(x.n),rest:str(x.rest),f:str(x.f),at:+x.at||0}));
- return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted,picks,recipes};}
+ return {tags,dish,rated,games:Math.max(0,Math.round(+t.games||0)),pending:pd,nogo:ng,me,partner:pa,filters:fl,friends:fr,streak:sk,seen,hosted,picks,recipes,want};}
 function regMeta(x){if(x&&x.k&&!META[x.k])META[x.k]={n:x.n||"Dish",rest:x.rest||"",tags:x.tags||[],f:x.f||"",loc:x.loc||"",ll:x.ll||null};}
 function saveTaste(){
  if(MEM.mode==="local"){store.set("craving-taste",JSON.stringify(MEM.taste));return;}
@@ -882,7 +915,7 @@ function renderProfile(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=
   '<p class="sh">Loves</p><div class="chips">'+(loves.length?loves.map(e=>'<span class="chip">'+esc(tagWord(e[0]))+'</span>').join(''):'<span class="note">Nothing yet. Play a few games or rate a dish.</span>')+'</div>'+
   '<p class="sh">Not a fan</p><div class="chips">'+(nopes.length?nopes.map(e=>'<span class="chip off">'+esc(tagWord(e[0]))+'</span>').join(''):'<span class="note">Nothing yet.</span>')+'</div></div></details>'+
  '<details class="setrow dt"><summary><span class="si" aria-hidden="true">⭐</span><span class="sm"><b>Your ratings</b><span>'+t.rated.length+' dish'+(t.rated.length===1?'':'es')+' rated</span></span></summary><div class="dtin">'+
-  (t.rated.length?'<ul class="board">'+t.rated.map(x=>{regMeta(x);const d=whyDesc(x.w);return '<li><h3 style="margin:0;font-size:17px">'+esc(x.n)+'</h3><p class="note" style="margin:0">'+esc(x.rest)+'</p>'+starsHtml(x.k)+(d||x.note?'<p class="desc" style="margin:4px 0">'+esc(d)+(x.note?' Note: '+esc(x.note):'')+'</p>':'')+'<button class="link" type="button" data-ew="'+esc(x.k)+'">'+(d?'Edit why':'Add why (3 quick taps)')+'</button></li>';}).join('')+'</ul>':'<p class="note">No ratings yet. After you eat, come back and rate your pick!</p>')+'</div></details>'+
+  (t.rated.length?'<ul class="board">'+t.rated.map(x=>{regMeta(x);const d=whyDesc(x.w);return '<li><h3 style="margin:0;font-size:17px">'+esc(x.n)+'</h3><p class="note" style="margin:0">'+esc(x.rest)+'</p>'+starsHtml(x.k)+(d||x.note?'<p class="desc" style="margin:4px 0">'+esc(d)+(x.note?' Note: '+esc(x.note):'')+'</p>':'')+'<button class="link" type="button" data-ew="'+esc(x.k)+'">'+(d?'Edit why':'Add why (3 quick taps)')+'</button> · <button class="link" type="button" data-pp="'+esc(x.k)+'">📸 Post a pic</button></li>';}).join('')+'</ul>':'<p class="note">No ratings yet. After you eat, come back and rate your pick!</p>')+'</div></details>'+
  row("preset","🔄","Reset my taste profile","Keeps your never-eats and allergies","")+
  '<a class="setrow" href="/privacy.html"><span class="si" aria-hidden="true">🔒</span><span class="sm"><b>Privacy</b></span><span class="fgo" aria-hidden="true">›</span></a>'+
  '<a class="setrow" href="/terms.html"><span class="si" aria-hidden="true">📄</span><span class="sm"><b>Terms</b></span><span class="fgo" aria-hidden="true">›</span></a>'+
@@ -893,6 +926,7 @@ function renderProfile(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=
  document.getElementById("fpme").addEventListener("click",()=>renderFoodSetup(0,renderProfile));
  document.getElementById("cyc").addEventListener("change",e=>{MEM.taste.me=Object.assign({set:true,heat:1},MEM.taste.me||{},{cycle:e.target.checked});saveTaste();store.set("craving-cycle",e.target.checked?"1":"0");toast(e.target.checked?"Got it. I'll offer it in the body check.":"Turned off.");});
  app.querySelectorAll("[data-ew]").forEach(b=>b.addEventListener("click",()=>startRate(b.dataset.ew,myRating(b.dataset.ew),"profile")));
+ app.querySelectorAll("[data-pp]").forEach(b=>b.addEventListener("click",()=>{const x=t.rated.find(y=>y.k===b.dataset.pp);if(x)renderPost({dish:x.n,rest:x.rest,ll:x.ll,r:x.r,f:x.f});}));
  const so=document.getElementById("psout");if(so)so.addEventListener("click",()=>CRV.signOut());
  const rb=document.getElementById("preset");let armed=false;rb.addEventListener("click",()=>{if(!armed){armed=true;rb.querySelector("b").textContent="Tap again to erase it all";return;}
   const keepNogo=MEM.taste.nogo,keepR=MEM.taste.recipes,keepF=MEM.taste.friends;MEM.taste=normTaste(null);MEM.taste.nogo=keepNogo;MEM.taste.recipes=keepR;MEM.taste.friends=keepF;MEM.votes={};saveTaste();saveVotes();toast("Fresh start. I forgot everything.");renderProfile();});
@@ -1457,12 +1491,12 @@ async function renderFriend(uid){document.onkeydown=null;SCREEN="friend";window.
  document.getElementById("frm").addEventListener("click",async()=>{if(!confirmRemove())return;const x=await FR.api({action:"fdel",uid:f.uid});renderFriends(x.ok?f.name+" was removed.":"That didn’t work. Try again.");});}
 function confirmRemove(){const b=document.getElementById("frm");if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to remove";return false;}
 /* ---------- tab bar: Home · Recipes · Profile ---------- */
-const TABOF={home:"home",results:"home",board:"home",ratepick:"home",rate:"home",limit:"home",recipes:"recipes",recipe:"recipes",map:"map",profile:"profile",friends:"profile",friend:"profile"};
+const TABOF={home:"home",results:"home",board:"home",ratepick:"home",rate:"home",limit:"home",feed:"feed",post:"feed",swipe:"feed",want:"feed",recipes:"recipes",recipe:"recipes",map:"map",profile:"profile",friends:"profile",friend:"profile"};
 function navSync(){const n=document.getElementById("tabbar");if(!n)return;const t=TABOF[SCREEN],on=!!t&&!CRV.needSignIn();n.hidden=!on;document.body.classList.toggle("tabs",on);
  if(on)n.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===t?"page":"false"));}
 new MutationObserver(()=>navSync()).observe(app,{childList:true});
 document.getElementById("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)goTab(b.dataset.tab);});
-function goTab(t){if(t==="home"){if(SCREEN==="home"){window.scrollTo({top:0,behavior:RM()?"auto":"smooth"});return;}renderLocation();}else if(t==="recipes")renderRecipes();else if(t==="map")renderMap();else renderProfile();}
+function goTab(t){if(t==="home"){if(SCREEN==="home"){window.scrollTo({top:0,behavior:RM()?"auto":"smooth"});return;}renderLocation();}else if(t==="feed")renderFeed();else if(t==="recipes")renderRecipes();else if(t==="map")renderMap();else renderProfile();}
 
 /* ---------- profile photos: shrunk on the phone, checked before saving, friends-only ---------- */
 const AV={me:null,cache:{},
@@ -1475,10 +1509,11 @@ const AV={me:null,cache:{},
  async friend(uid,v,el){if(!v||!el)return;const k=uid+":"+v;let img=AV.cache[k];if(img==null){const r=await CRV.api("/api/group?av="+encodeURIComponent(uid));img=r.ok&&AV.ok(r.j.img)?r.j.img:"";AV.cache[k]=img;}
   if(img&&el.isConnected)el.innerHTML='<img src="'+img+'" alt="">';},
  fill(){app.querySelectorAll("[data-avu]").forEach(el=>AV.friend(el.dataset.avu,+el.dataset.avv,el));}};
-async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
- const S=320,c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight);
- g.fillStyle="#fff";g.fillRect(0,0,S,S);g.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);
- let q=.85,d=c.toDataURL("image/jpeg",q);while(d.length>140000&&q>.45){q-=.1;d=c.toDataURL("image/jpeg",q);}return d;}finally{URL.revokeObjectURL(url);}}
+async function shrinkPhoto(file,o){o=o||{};const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
+ const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas"),g=c.getContext("2d");
+ if(o.max){const k=Math.min(1,o.max/Math.max(W,H));c.width=Math.round(W*k);c.height=Math.round(H*k);g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);}
+ else{const S=320,m=Math.min(W,H);c.width=c.height=S;g.fillStyle="#fff";g.fillRect(0,0,S,S);g.drawImage(im,(W-m)/2,(H-m)/2,m,m,0,0,S,S);}
+ const lim=o.limit||140000;let q=.85,d=c.toDataURL("image/jpeg",q);while(d.length>lim&&q>.35){q-=.1;d=c.toDataURL("image/jpeg",q);}return d;}finally{URL.revokeObjectURL(url);}}
 
 /* ---------- recipe search: a dish or what's in your fridge. Claude writes it (10 a day), skipping never-eats and allergies ---------- */
 const RECIPE_MAX=10,RQUICK=["Chicken alfredo","Banana bread","Fried rice","Chili","Pancakes","Chicken tacos"];
@@ -1539,7 +1574,7 @@ async function renderRecipes(msg){msg=typeof msg==="string"?msg:"";document.onke
 const TILE=256,MAPZ=[4,17],REVEAL_MI=1.5;
 function wpx(lat,lng,z){const S=TILE*2**z,sn=Math.sin(lat*Math.PI/180);return [(lng+180)/360*S,(.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*S];}
 function wll(x,y,z){const S=TILE*2**z,n=Math.PI-2*Math.PI*y/S;return [180/Math.PI*Math.atan(Math.sinh(n)),x/S*360-180];}
-function mapLayers(){const d={mine:true,fog:true,towns:true,friends:true};try{return Object.assign(d,JSON.parse(LS.get("cravings-maplayers")||"{}"));}catch(e){return d;}}
+function mapLayers(){const d={mine:true,fog:true,towns:true,friends:true,want:true};try{return Object.assign(d,JSON.parse(LS.get("cravings-maplayers")||"{}"));}catch(e){return d;}}
 function myMapSpots(){const by=new Map();for(const x of (MEM.taste.rated||[]))if(x.ll){const k=x.ll.join(",");const o=by.get(k)||{ll:x.ll,rest:x.rest,items:[]};o.items.push(x);by.set(k,o);}return [...by.values()];}
 function sqMiColored(spots){const g=new Set(),st=.25;for(const s of spots){const [la,ln]=s.ll,dLa=st/69,dLn=st/(69*Math.cos(la*Math.PI/180)),n=Math.ceil(REVEAL_MI/st);
  for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++)if((i*i+j*j)*st*st<=REVEAL_MI*REVEAL_MI)g.add(Math.round(la/dLa+i)+":"+Math.round(ln/dLn+j));}return Math.round(g.size*st*st);}
@@ -1556,7 +1591,7 @@ function makeMap(box,opt){const st={lat:opt.lat,lng:opt.lng,z:opt.z,w:0,h:0},til
    im.style.transform="translate("+(tx*TILE-ox)+"px,"+(ty*TILE-oy)+"px)";}
   for(const [k,im] of tiles)if(!seen.has(k)){im.remove();tiles.delete(k);}
   const px=(la,ln)=>{const p=wpx(la,ln,st.z);return [p[0]-ox,p[1]-oy];},ctx=cv.getContext("2d"),d=window.devicePixelRatio||1;
-  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,st.w,st.h);opt.paint(ctx,px,ppm(),st);
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,st.w,st.h);opt.paint(ctx,px,ppm(),st,ox,oy);
   pl.querySelectorAll("[data-ll]").forEach(el=>{const [a,b]=el.dataset.ll.split(",").map(Number),[x,y]=px(a,b);el.style.transform="translate("+x+"px,"+y+"px)";el.hidden=x<-30||y<-30||x>st.w+30||y>st.h+30;});
   if(!pop.hidden&&pop.dataset.ll){const [a,b]=pop.dataset.ll.split(",").map(Number),[x,y]=px(a,b);pop.style.transform="translate("+x+"px,"+y+"px)";}}
  let moveT=0;const moved=()=>{clearTimeout(moveT);moveT=setTimeout(()=>opt.moved&&opt.moved(api.bounds()),350);};
@@ -1579,38 +1614,167 @@ function makeMap(box,opt){const st={lat:opt.lat,lng:opt.lng,z:opt.z,w:0,h:0},til
  const api={st,draw,bounds(){const [ox,oy]=origin(),[n,w]=wll(ox,oy,st.z),[s2,e]=wll(ox+st.w,oy+st.h,st.z);return {s:s2,w,n,e,z:st.z};},
   pins(list){pl.innerHTML=list.map(p=>'<span class="mpin '+p.cls+'" data-ll="'+p.ll.join(",")+'" data-pop="'+esc(p.pop)+'" role="img" aria-label="'+esc(p.label)+'">'+p.txt+'</span>').join('');pop.hidden=true;draw();}};
  size();new ResizeObserver(()=>{size();draw();}).observe(box);draw();moved();return api;}
-const FMAP={cells:[],friends:[],lastB:null};
+const FMAP={cells:[],cellSet:new Set(),friends:[],lastB:null,seen:{b:0,c:0}};
+// The board: hexes about a mile across. Squares Cravings has loaded are the playable board; every place you rate paints its hex in that food's color.
+const HEXS=96,HEXZ=14,CLAT=.025,CLNG=.03,SQ3=Math.sqrt(3);
+const FAMCOL={mexican:"#f08a3c",latin:"#f0a03c",pizza:"#e5534b",burger:"#c97a3a",hotdog:"#d9822b",wings:"#e2683c",bbq:"#9b5a36",seafood:"#2fa5b8",asian:"#e0568d",italian:"#d2453f",european:"#c75a6a",greek:"#4c8fd6",steak:"#a24d2c",sub:"#d8a430",chicken:"#e6a23c",southern:"#c06a2b",sweets:"#ef7fb5",coffee:"#8b5e3c",bfast:"#f2c14e",healthy:"#55b06b",snack:"#b48be8"};
+const RANKS=[[0,"Couch Taster"],[3,"Street Snacker"],[8,"Block Explorer"],[15,"Town Trailblazer"],[30,"County Conqueror"],[60,"Flavor Cartographer"]];
+function hexRound(q,r){let s3=-q-r,rq=Math.round(q),rr=Math.round(r),rs=Math.round(s3);const dq=Math.abs(rq-q),dr=Math.abs(rr-r),ds=Math.abs(rs-s3);if(dq>dr&&dq>ds)rq=-rr-rs;else if(dr>ds)rr=-rq-rs;return [rq,rr];}
+function hexOf(lat,lng){const [x,y]=wpx(lat,lng,HEXZ);return hexRound((SQ3/3*x-y/3)/HEXS,(2/3*y)/HEXS);}
+const hexXY=(q,r)=>[HEXS*SQ3*(q+r/2),HEXS*1.5*r];
+const HEXN=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+function myHexes(spots){const m=new Map();for(const sp of spots){const k=hexOf(sp.ll[0],sp.ll[1]).join(","),o=m.get(k)||{n:0,fam:{}};o.n+=sp.items.length;for(const x of sp.items)if(x.f)o.fam[x.f]=(o.fam[x.f]||0)+1;m.set(k,o);}
+ for(const o of m.values())o.f=Object.entries(o.fam).sort((a,b)=>b[1]-a[1]).map(e=>e[0])[0]||"";return m;}
+function rankOf(n){let i=0;while(i+1<RANKS.length&&n>=RANKS[i+1][0])i++;return {i,name:RANKS[i][1],next:RANKS[i+1]||null,lo:RANKS[i][0]};}
 async function renderMap(){document.onkeydown=null;SCREEN="map";window.scrollTo(0,0);
- const L=mapLayers(),spots=myMapSpots(),sq=sqMiColored(spots),nr=(MEM.taste.rated||[]).length,noLL=nr-spots.reduce((a,s2)=>a+s2.items.length,0);
+ const L=mapLayers(),spots=myMapSpots(),HX=myHexes(spots),nh=HX.size,nr=(MEM.taste.rated||[]).length,noLL=nr-spots.reduce((a,s2)=>a+s2.items.length,0),kinds=new Set([...HX.values()].map(o=>o.f).filter(Boolean)).size,rk=rankOf(nh);
  const c=spots[0]?spots[0].ll:CRV.area?[CRV.area.lat,CRV.area.lng]:CRV.lastArea&&CRV.lastArea.lat!=null?[CRV.lastArea.lat,CRV.lastArea.lng]:[35.3063,-78.6089];
- const tg=(k,l)=>'<button class="pill tg" type="button" data-ml="'+k+'" aria-pressed="'+!!L[k]+'">'+(L[k]?"✓ ":"")+l+'</button>';
- app.innerHTML='<div class="print">'+host(spots.length?"Your food map! Every place you rate colors in more of it.":"Rate a dish and watch the fog clear around it. Let’s color in this map!","happy","point")+
- '<div class="pstats three"><span><b>'+spots.length+'</b>places rated</span><span><b>'+sq+'</b>sq mi colored in</span><span><b id="mfr">'+FMAP.friends.length+'</b>friends’ spots</span></div>'+
- '<div class="pills mtoggles" role="group" aria-label="Show on the map">'+tg("mine","⭐ My places")+tg("fog","🌫️ Fog")+tg("towns","🗺️ Loaded towns")+tg("friends","👥 Friends")+'</div>'+
+ const tg=(k,l)=>'<button class="pill tg sm" type="button" data-ml="'+k+'" aria-pressed="'+!!L[k]+'">'+(L[k]?"✓ ":"")+l+'</button>';
+ const pct=rk.next?Math.round((nh-rk.lo)/(rk.next[0]-rk.lo)*100):100;
+ app.innerHTML='<div class="print">'+
+ '<div class="rankcard"><span class="ri" aria-hidden="true">🧭</span><span class="rm"><b>'+esc(rk.name)+'</b><span>'+(rk.next?(rk.next[0]-nh)+' more hex'+(rk.next[0]-nh===1?'':'es')+' to '+esc(rk.next[1]):'Top rank. Legend!')+'</span></span><span class="lvb" aria-hidden="true"><i style="width:'+pct+'%"></i></span></div>'+
+ '<div class="pstats sm"><span><b>'+nh+'</b>hexes painted</span><span><b>'+spots.length+'</b>places</span><span><b>'+kinds+'</b>kinds of food</span><span><b id="mfr">'+FMAP.friends.length+'</b>friends’ spots</span></div>'+
+ '<div class="pills mtoggles" role="group" aria-label="Show on the map">'+tg("mine","⭐ Mine")+tg("fog","🌫️ Fog")+tg("towns","🗺️ Loaded towns")+tg("friends","👥 Friends")+tg("want","🔖 Want to try")+'</div>'+
  '<div class="fmap" id="fmap"></div>'+
- '<p class="note mleg"><span class="lg mine"></span> your places <span class="lg fr"></span> friends’ favorites <span class="lg town"></span> towns Cravings has loaded</p>'+
+ '<p class="note center mboard" id="mboard">'+(nh?"":"Rate a dish and its hex lights up in its food’s color. Can you fill the whole board?")+'</p>'+
+ '<p class="note mleg"><span class="lg mine"></span> your places <span class="lg fr"></span> friends’ favorites <span class="lg want"></span> want to try <span class="lg town"></span> board to explore</p>'+
  (noLL>0?'<p class="note">'+noLL+' older rating'+(noLL===1?'':'s')+' from before the map can’t be placed. New ratings will show up.</p>':'')+
  (!nr?'<div class="row"><button class="btn" id="mrate" type="button">⭐ Rate a dish</button></div>':'')+'</div>';
  app.querySelectorAll("[data-ml]").forEach(b=>b.addEventListener("click",()=>{const l=mapLayers();l[b.dataset.ml]=!l[b.dataset.ml];LS.set("cravings-maplayers",JSON.stringify(l));renderMap();}));
  const mr=document.getElementById("mrate");if(mr)mr.addEventListener("click",renderRatePick);
- const stars=r=>"★".repeat(r)+"☆".repeat(5-r);
- const view=makeMap(document.getElementById("fmap"),{lat:c[0],lng:c[1],z:spots.length?13:12,
-  paint(ctx,px,ppm,st){const L2=mapLayers();
-   if(L2.mine&&L2.fog){ctx.fillStyle="rgba(46,37,72,.46)";ctx.fillRect(0,0,st.w,st.h);ctx.globalCompositeOperation="destination-out";const R0=REVEAL_MI*ppm;
-    for(const sp of spots){const [x,y]=px(sp.ll[0],sp.ll[1]);if(x<-R0||y<-R0||x>st.w+R0||y>st.h+R0)continue;const g=ctx.createRadialGradient(x,y,R0*.55,x,y,R0);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();}
-    ctx.globalCompositeOperation="source-over";}
-   if(L2.towns&&FMAP.cells.length){ctx.fillStyle="rgba(123,82,207,.13)";ctx.strokeStyle="rgba(123,82,207,.28)";ctx.lineWidth=1;
-    for(const b of FMAP.cells){const [x1,y1]=px(b[2],b[1]),[x2,y2]=px(b[0],b[3]);if(x2<0||y2<0||x1>st.w||y1>st.h)continue;ctx.fillRect(x1,y1,x2-x1,y2-y1);if(st.z>=12)ctx.strokeRect(x1+.5,y1+.5,x2-x1-1,y2-y1-1);}}},
-  moved:async b=>{if(!mapLayers().towns||b.z<10)return;const k=[b.s,b.w,b.n,b.e].map(v=>v.toFixed(2)).join(",");if(k===FMAP.lastB)return;FMAP.lastB=k;
+ const stars=r=>"★".repeat(r)+"☆".repeat(5-r);let boardT=0;
+ const hexPath=(ctx,x,y,R)=>{ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);ctx[i?"lineTo":"moveTo"](x+R*Math.cos(a),y+R*Math.sin(a));}ctx.closePath();};
+ const view=makeMap(document.getElementById("fmap"),{lat:c[0],lng:c[1],z:12,
+  paint(ctx,px,ppm,st,ox,oy){const L2=mapLayers(),fog=L2.fog,towns=L2.towns,mine=L2.mine;
+   if(st.z<10){ // zoomed way out: fog with a dot for each painted hex
+    if(fog){ctx.fillStyle="rgba(46,37,72,.5)";ctx.fillRect(0,0,st.w,st.h);}
+    if(mine)for(const [k,o] of HX){const [q,r]=k.split(",").map(Number),[hx,hy]=hexXY(q,r),[la,ln]=wll(hx,hy,HEXZ),[x,y]=px(la,ln);ctx.fillStyle=FAMCOL[o.f]||"#7b52cf";ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();}
+    const mb=document.getElementById("mboard");if(mb)mb.textContent="Zoom in to see the hex board.";return;}
+   const k=2**(HEXZ-st.z),R=HEXS/k,X0=ox*k,Y0=oy*k,X1=(ox+st.w)*k,Y1=(oy+st.h)*k;
+   const r0=Math.floor(Y0/(1.5*HEXS))-1,r1=Math.ceil(Y1/(1.5*HEXS))+1;
+   if(fog){ctx.fillStyle="rgba(46,37,72,.55)";ctx.fillRect(0,0,st.w,st.h);}
+   let board=0,painted=0;const front=new Set();
+   if(mine)for(const key of HX.keys()){const [q,r]=key.split(",").map(Number);for(const [a,b] of HEXN){const nk=(q+a)+","+(r+b);if(!HX.has(nk))front.add(nk);}}
+   for(let r=r0;r<=r1;r++){const q0=Math.floor(X0/(SQ3*HEXS)-r/2)-1,q1=Math.ceil(X1/(SQ3*HEXS)-r/2)+1;
+    for(let q=q0;q<=q1;q++){const [hx,hy]=hexXY(q,r),x=hx/k-ox,y=hy/k-oy;if(x<-R||y<-R||x>st.w+R||y>st.h+R)continue;
+     const key=q+","+r,mineH=mine&&HX.get(key);let onBoard=false;
+     if(towns){const [la,ln]=wll(hx,hy,HEXZ);onBoard=FMAP.cellSet.has(Math.floor(la/CLAT)+":"+Math.floor(ln/CLNG));}
+     if(onBoard)board++;if(onBoard&&mineH)painted++;
+     if(mineH){hexPath(ctx,x,y,R*.96);if(fog){ctx.globalCompositeOperation="destination-out";ctx.fillStyle="#000";ctx.fill();ctx.globalCompositeOperation="source-over";}
+      ctx.fillStyle=(FAMCOL[mineH.f]||"#7b52cf")+(mineH.n>=3?"d9":"a6");ctx.fill();ctx.lineWidth=Math.max(1.5,R/22);ctx.strokeStyle="#ffffff";ctx.stroke();
+      if(R>=22){ctx.fillStyle="#fff";ctx.font="800 "+Math.round(Math.min(R*.55,22))+"px DM Sans, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(mineH.n>1?"★"+mineH.n:"★",x,y);}}
+     else if(onBoard){hexPath(ctx,x,y,R*.94);if(fog){ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,.62)";ctx.fill();ctx.globalCompositeOperation="source-over";}
+      ctx.fillStyle="rgba(251,248,255,.22)";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(123,82,207,.45)";ctx.stroke();}
+     else if(R>=8){hexPath(ctx,x,y,R*.94);ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.1)";ctx.stroke();}
+     if(front.has(key)&&R>=8){hexPath(ctx,x,y,R*.9);ctx.setLineDash([Math.max(3,R/6),Math.max(3,R/8)]);ctx.lineWidth=Math.max(1.5,R/20);ctx.strokeStyle="rgba(255,214,102,.95)";ctx.stroke();ctx.setLineDash([]);}}}
+   clearTimeout(boardT);boardT=setTimeout(()=>{const mb=document.getElementById("mboard");if(!mb)return;
+    mb.textContent=towns&&board?"On this map: "+painted+" of "+board+" hexes painted ("+Math.round(painted/board*100)+"%). Gold edges are next to explore!":nh?"Gold edges are next to explore!":"";},120);},
+  moved:async b=>{if(!mapLayers().towns||b.z<10)return;const key=[b.s,b.w,b.n,b.e].map(v=>v.toFixed(2)).join(",");if(key===FMAP.lastB)return;FMAP.lastB=key;
    const r=await CRV.api("/api/nearby?cover=1&s="+b.s.toFixed(4)+"&w="+b.w.toFixed(4)+"&n="+b.n.toFixed(4)+"&e="+b.e.toFixed(4));
-   if(r.ok&&SCREEN==="map"){const seen=new Set(FMAP.cells.map(x=>x.join(",")));for(const x of r.j.cells||[])if(!seen.has(x.join(",")))FMAP.cells.push(x);if(FMAP.cells.length>6000)FMAP.cells=FMAP.cells.slice(-6000);view.draw();}}});
+   if(r.ok&&SCREEN==="map"){for(const x of r.j.cells||[]){const id=Math.round(x[0]/CLAT)+":"+Math.round(x[1]/CLNG);if(!FMAP.cellSet.has(id)){FMAP.cellSet.add(id);FMAP.cells.push(x);}}view.draw();}}});
  const setPins=()=>{const L3=mapLayers(),list=[];
   if(L3.mine)for(const sp of spots){const best=sp.items.slice().sort((a,b)=>b.r-a.r)[0];list.push({ll:sp.ll,cls:"me",txt:best.r+"★",label:sp.rest||best.n,pop:'<b>'+esc(sp.rest||"A spot you tried")+'</b>'+sp.items.slice(0,4).map(x=>'<span>'+esc(x.n)+' <em>'+stars(x.r)+'</em></span>').join('')});}
+  if(L3.want)for(const w of wantList())if(w.ll)list.push({ll:w.ll,cls:"want",txt:"🔖",label:"Want to try: "+w.n,pop:'<b>🔖 Want to try</b><span>'+esc(w.n)+(w.rest?' at '+esc(w.rest):'')+'</span>'});
   if(L3.friends)for(const f of FMAP.friends)list.push({ll:f.ll,cls:"fr",txt:esc(String(f.who||"?").charAt(0).toUpperCase()),label:f.who+"’s favorite",pop:'<b>'+esc(f.who)+'’s favorite</b><span>'+esc(f.n)+(f.rest?' at '+esc(f.rest):'')+' <em>'+stars(f.r)+'</em></span>'});
   view.pins(list);};
  setPins();
  if(FR.on()&&mapLayers().friends){const r=await CRV.api("/api/group?fmap=1");if(r.ok&&SCREEN==="map"){FMAP.friends=(r.j.spots||[]).filter(x=>Array.isArray(x.ll));const m=document.getElementById("mfr");if(m)m.textContent=FMAP.friends.length;
   if(!spots.length&&!CRV.area&&FMAP.friends.length){view.st.lat=FMAP.friends[0].ll[0];view.st.lng=FMAP.friends[0].ll[1];}setPins();}}}
+/* ---------- food feed (friends only) + Match it: find near me, want to try, taste swipe ---------- */
+const FAMWORDS=[["mexican",/taco|burrito|quesadilla|enchilada|nacho|birria|tamale|fajita|churro/],["pizza",/pizza|calzone|stromboli/],["burger",/burger|slider/],["hotdog",/hot ?dog|corn ?dog|\bbrat/],["wings",/wing/],["bbq",/bbq|barbecue|brisket|pulled pork|\bribs\b/],["seafood",/shrimp|crab|fish|salmon|lobster|oyster|clam|scallop|seafood|calamari/],["asian",/sushi|ramen|pho\b|noodle|dumpling|fried rice|lo mein|teriyaki|curry|pad thai|\bbao\b|poke|kimchi|bibimbap/],["italian",/pasta|spaghetti|lasagna|alfredo|ravioli|gnocchi|risotto|\bparm/],["steak",/steak|ribeye|sirloin|filet/],["chicken",/chicken|tender|nugget/],["sub",/\bsub\b|hoagie|sandwich|panini|\bwrap\b|cheesesteak/],["sweets",/cake|cookie|donut|doughnut|ice cream|brownie|\bpie\b|cupcake|pastry|sundae|milkshake|candy|chocolate/],["coffee",/coffee|latte|espresso|cappuccino|mocha|frapp|cold brew|macchiato/],["bfast",/pancake|waffle|omelet|biscuit|bagel|breakfast|french toast/],["healthy",/salad|\bbowl|smoothie|acai|veggie|vegan/],["southern",/fried chicken|mac and cheese|mac n cheese|collard|grits|cornbread|gravy/]];
+const TAGWORDS=[["spicy",/spicy|buffalo|jalape|nashville|sriracha|hot sauce/],["cheese",/chees|queso|mozz|cheddar|parm/],["fried",/fried|tender|fries/],["sweet",/sweet|honey|glaze|syrup|caramel/],["smoky",/smoked|bbq|smoky/],["grilled",/grill/],["creamy",/cream|alfredo|queso/],["crunchy",/crunch|crisp|chip/],["chocolate",/chocolate|cocoa|fudge|brownie/],["seafood",/shrimp|crab|fish|salmon|lobster|seafood/],["beef",/beef|steak|burger|brisket/],["chicken",/chicken|wing|tender/],["pork",/pork|bacon|\bham\b|sausage|ribs/],["fresh",/salad|fresh|poke|veggie/],["hot",/soup|ramen|pho\b/],["cold",/\bice\b|iced|frozen|smoothie/]];
+function guessTaste(name){const h=String(name||"").toLowerCase(),f=(FAMWORDS.find(x=>x[1].test(h))||[""])[0];return {f,tags:TAGWORDS.filter(t=>t[1].test(h)&&LEARN.has(t[0])).map(t=>t[0])};}
+function ago(at){const m=Math.max(0,(Date.now()-at)/6e4);return m<1?"just now":m<60?Math.floor(m)+"m ago":m<1440?Math.floor(m/60)+"h ago":Math.floor(m/1440)+"d ago";}
+const FEED={data:null,img:{}};
+const wantList=()=>MEM.taste.want||[];
+function isWanted(n,rest){return wantList().some(w=>w.n===n&&w.rest===rest);}
+function toggleWant(x){const l=wantList();if(isWanted(x.n,x.rest))MEM.taste.want=l.filter(w=>!(w.n===x.n&&w.rest===x.rest));else MEM.taste.want=[{n:x.n,rest:x.rest||"",ll:x.ll||null,who:x.who||"",at:Date.now()}].concat(l).slice(0,50);saveTaste();return isWanted(x.n,x.rest);}
+function findNear(dish){const l=homeWhere();if(CRV.area)doSearch(dish);else setLoc(l,()=>doSearch(dish));}
+function loadPostImgs(){const els=[...app.querySelectorAll(".pimg[data-pid]")];if(!els.length)return;
+ const load=async el=>{const k=el.dataset.o+"/"+el.dataset.pid;let img=FEED.img[k];if(img==null){const r=await CRV.api("/api/group?pimg="+encodeURIComponent(el.dataset.pid)+"&o="+encodeURIComponent(el.dataset.o));img=r.ok&&AV.ok(r.j.img)?r.j.img:"";FEED.img[k]=img;}
+  if(el.isConnected)el.innerHTML=img?'<img src="'+img+'" alt="'+esc(el.dataset.alt||"Food photo")+'">':'<span class="pph">Photo unavailable</span>';};
+ if(!("IntersectionObserver" in window)){els.forEach(load);return;}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target);}}),{rootMargin:"300px"});els.forEach(el=>io.observe(el));}
+function postCard(p){const w=isWanted(p.dish,p.rest);
+ return '<article class="post" data-pid="'+esc(p.pid)+'" data-o="'+esc(p.uid)+'"><header><span class="fav" aria-hidden="true"'+(p.av&&!p.mine?' data-avu="'+esc(p.uid)+'" data-avv="'+(+p.av)+'"':'')+'>'+(p.mine&&AV.me?'<img src="'+AV.me+'" alt="">':esc(String(p.who||"?").charAt(0).toUpperCase()))+'</span><div class="pw"><b>'+esc(p.mine?"You":p.who)+'</b><span>'+ago(p.at)+'</span></div>'+(p.mine?'<button class="link pdel" type="button">Delete</button>':'')+'</header>'+
+ '<div class="pimg" data-pid="'+esc(p.pid)+'" data-o="'+esc(p.uid)+'" data-alt="'+esc(p.dish)+'"><span class="pph" aria-hidden="true">📷</span></div>'+
+ '<div class="pbody"><p class="pd"><b>'+esc(p.dish)+'</b>'+(p.rest?' <span>at '+esc(p.rest)+'</span>':'')+(p.r?' <em aria-label="'+p.r+' stars">'+"★".repeat(p.r)+'</em>':'')+'</p>'+(p.cap?'<p class="pc">'+esc(p.cap)+'</p>':'')+
+ '<div class="pact"><button class="pa yum" type="button" aria-pressed="'+!!p.yummed+'">❤️ Yum'+(p.yums?' · '+p.yums:'')+'</button><button class="pa near" type="button">📍 Find it near me</button><button class="pa want" type="button" aria-pressed="'+w+'">🔖 '+(w?'Saved':'Want to try')+'</button></div></div></article>';}
+async function renderFeed(msg){msg=typeof msg==="string"?msg:"";document.onkeydown=null;SCREEN="feed";window.scrollTo(0,0);
+ if(!FR.on()){app.innerHTML='<div class="print">'+host("Sign in to see your friends’ food.")+'</div>';return;}
+ if(!FEED.data)app.innerHTML='<div class="print">'+host("Loading your friends’ food…","","think")+'</div>';
+ const r=await CRV.api("/api/group?feed=1");if(SCREEN!=="feed")return;if(r.ok)FEED.data=r.j.posts||[];
+ const ps=FEED.data||[],want=wantList().length,left=swipeLeft().length;
+ app.innerHTML='<div class="print">'+host(ps.some(p=>!p.mine)?"Fresh food from your friends!":"Post your first food pic, and add friends to see theirs.","happy","wave")+
+ '<p class="qt">Food feed</p>'+(msg?'<p class="status">'+esc(msg)+'</p>':'')+(!r.ok&&!FEED.data?'<p class="status">I couldn’t load the feed. Check your connection.</p>':'')+
+ '<button class="btn gobtn" id="fpost" type="button">📸 Post a food pic</button>'+
+ '<div class="row"><button class="pill" id="fswipe" type="button">👆 Taste swipe'+(left?' <span class="dot">'+left+'</span>':'')+'</button><button class="pill" id="fwant" type="button">🔖 Want to try'+(want?' · '+want:'')+'</button><button class="pill" id="ffr" type="button">👥 Friends</button></div>'+
+ (ps.length?'<div class="feed">'+ps.map(postCard).join('')+'</div>':'<p class="note center">Nothing here yet. Your friends’ food pics will show up here. Only food friends can see posts.</p>')+'</div>';
+ document.getElementById("fpost").addEventListener("click",()=>renderPost());
+ document.getElementById("fswipe").addEventListener("click",renderSwipe);
+ document.getElementById("fwant").addEventListener("click",renderWant);
+ document.getElementById("ffr").addEventListener("click",()=>renderFriends());
+ app.querySelectorAll(".post").forEach(el=>{const p=ps.find(x=>x.pid===el.dataset.pid&&x.uid===el.dataset.o);if(!p)return;
+  el.querySelector(".yum").addEventListener("click",async e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));p.yummed=on;p.yums=Math.max(0,(p.yums||0)+(on?1:-1));b.textContent="❤️ Yum"+(p.yums?" · "+p.yums:"");
+   const x=await CRV.api("/api/group",{method:"POST",body:{action:"yum",o:p.uid,pid:p.pid,on}});if(x.ok){p.yums=x.j.yums;b.textContent="❤️ Yum"+(p.yums?" · "+p.yums:"");}});
+  el.querySelector(".near").addEventListener("click",()=>findNear(p.dish));
+  el.querySelector(".want").addEventListener("click",e=>{const on=toggleWant({n:p.dish,rest:p.rest,ll:p.ll,who:p.mine?"":p.who});e.currentTarget.setAttribute("aria-pressed",String(on));e.currentTarget.textContent="🔖 "+(on?"Saved":"Want to try");toast(on?"Added to your want-to-try list.":"Removed from your list.");});
+  const d=el.querySelector(".pdel");if(d)d.addEventListener("click",async()=>{if(!d.dataset.sure){d.dataset.sure="1";d.textContent="Tap again to delete";return;}
+   const x=await CRV.api("/api/group",{method:"POST",body:{action:"unpost",pid:p.pid}});if(x.ok)FEED.data=ps.filter(y=>y!==p);renderFeed(x.ok?"Post deleted.":"That didn’t work. Try again.");});});
+ AV.fill();loadPostImgs();}
+function renderPost(pre){pre=pre&&typeof pre==="object"&&!pre.target?pre:{};document.onkeydown=null;SCREEN="post";window.scrollTo(0,0);
+ let img=null,stars=pre.r||0,ll=pre.ll||null;const recent=(MEM.taste.rated||[]).slice(0,6);
+ app.innerHTML='<div class="print">'+host("Show off what you ate!","happy","cheer")+'<p class="qt">Post a food pic</p>'+
+ '<button class="pickph" id="pph" type="button"><span class="pe" aria-hidden="true">📸</span><b>Tap to add a photo</b><span class="note">Take one or pick from your photos</span></button><input type="file" id="pfile" accept="image/*" hidden>'+
+ (recent.length?'<p class="sh">From a dish you rated</p><div class="pills">'+recent.map((x,i)=>'<button class="pill" type="button" data-rk="'+i+'">'+esc(x.n)+'</button>').join('')+'</div>':'')+
+ '<p class="sh"><label for="pdish">Dish</label></p><input class="tin" id="pdish" maxlength="60" autocomplete="off" placeholder="e.g. Birria tacos" value="'+esc(pre.dish||"")+'">'+
+ '<p class="sh"><label for="prest">Where</label></p><input class="tin" id="prest" maxlength="60" autocomplete="off" placeholder="Restaurant (optional)" value="'+esc(pre.rest||"")+'">'+
+ '<p class="sh">Your stars (optional)</p><div class="stars" id="pstars" role="group" aria-label="Your stars">'+[1,2,3,4,5].map(n=>'<button type="button" class="star'+(n<=stars?' on':'')+'" data-ps="'+n+'" aria-label="'+n+' stars">★</button>').join('')+'</div>'+
+ '<p class="sh"><label for="pcap">Caption</label></p><input class="tin" id="pcap" maxlength="140" autocomplete="off" placeholder="Say something (optional)">'+
+ '<p class="note">Only your food friends see your posts. Every photo is checked automatically before it’s posted.</p>'+
+ '<div class="row"><button class="btn" id="pgo" type="button">Post it</button><button class="btn ghost" id="pcancel" type="button">Cancel</button></div></div>';
+ const f=document.getElementById("pfile"),ph=document.getElementById("pph");
+ ph.addEventListener("click",()=>f.click());
+ f.addEventListener("change",async()=>{const file=f.files&&f.files[0];if(!file)return;try{img=await shrinkPhoto(file,{max:540,limit:110000});ph.innerHTML='<img src="'+img+'" alt="Your photo">';ph.classList.add("has");}catch(e){toast("I couldn’t open that photo. Try a different one.");}});
+ const setStars=n=>{stars=n;app.querySelectorAll("[data-ps]").forEach(b=>b.classList.toggle("on",+b.dataset.ps<=n));};
+ app.querySelectorAll("[data-ps]").forEach(b=>b.addEventListener("click",()=>setStars(+b.dataset.ps===stars?0:+b.dataset.ps)));
+ app.querySelectorAll("[data-rk]").forEach(b=>b.addEventListener("click",()=>{const x=recent[+b.dataset.rk];document.getElementById("pdish").value=x.n;document.getElementById("prest").value=x.rest||"";ll=x.ll||null;setStars(x.r||0);}));
+ document.getElementById("pcancel").addEventListener("click",()=>renderFeed());
+ document.getElementById("pgo").addEventListener("click",async e=>{const dish=document.getElementById("pdish").value.trim(),rest=document.getElementById("prest").value.trim(),cap=document.getElementById("pcap").value.trim();
+  if(!img){toast("Add a photo first.");return;}if(dish.length<2){toast("What’s the dish? Add its name.");document.getElementById("pdish").focus();return;}
+  const b=e.currentTarget;b.disabled=true;b.textContent="Checking your photo…";const g=guessTaste(dish);
+  const r=await CRV.api("/api/group",{method:"POST",body:{action:"post",img,dish,rest,cap,r:stars,ll,f:pre.f||g.f,tags:g.tags}});if(SCREEN!=="post")return;
+  if(!r.ok){b.disabled=false;b.textContent="Post it";toast((r.j&&r.j.error)||"That didn’t post. Try again.");return;}
+  FEED.data=null;confetti(40);renderFeed("Posted! Your friends will see it.");});}
+function swipeSeen(){try{return new Set(JSON.parse(LS.get("cravings-swiped")||"[]"));}catch(e){return new Set();}}
+function swipeLeft(){const seen=swipeSeen();return (FEED.data||[]).filter(p=>!p.mine&&!seen.has(p.pid));}
+function renderSwipe(){document.onkeydown=null;SCREEN="swipe";window.scrollTo(0,0);const deck=swipeLeft();
+ if(!deck.length){app.innerHTML='<div class="print">'+host("You’ve swiped every pic! When friends post more, they’ll show up here.","happy","cheer")+'<div class="row"><button class="btn ghost" id="sback" type="button">Back to the feed</button></div></div>';document.getElementById("sback").addEventListener("click",()=>renderFeed());return;}
+ const p=deck[0];
+ app.innerHTML='<div class="print">'+host("Would you eat it? Swipe to teach me your taste.","","point")+'<p class="note center">'+deck.length+' to go</p>'+
+ '<div class="swcard" id="swcard"><div class="pimg" data-pid="'+esc(p.pid)+'" data-o="'+esc(p.uid)+'" data-alt="'+esc(p.dish)+'"><span class="pph" aria-hidden="true">📷</span></div><div class="swtx"><b>'+esc(p.dish)+'</b><span>'+esc(p.who)+(p.rest?' · '+esc(p.rest):'')+'</span></div><span class="swl nah" aria-hidden="true">NAH</span><span class="swl yes" aria-hidden="true">YUM</span></div>'+
+ '<div class="row center"><button class="btn ghost" id="snah" type="button">👎 Nah</button><button class="btn" id="syes" type="button">😋 Yum</button></div>'+
+ '<div class="row center"><button class="link" id="sback" type="button">Back to the feed</button></div></div>';
+ loadPostImgs();
+ const answer=yes=>{const g=guessTaste(p.dish),tags=(p.tags&&p.tags.length?p.tags:g.tags).filter(t=>LEARN.has(t)),f=p.f||g.f,sg=yes?1:-.5;
+  for(const t of tags)nudge(t,sg*.2);if(f)nudge("f:"+f,sg*.25);saveTaste();
+  const seen=swipeSeen();seen.add(p.pid);LS.set("cravings-swiped",JSON.stringify([...seen].slice(-500)));
+  const c=document.getElementById("swcard");if(c&&!RM()){c.classList.add(yes?"goR":"goL");setTimeout(renderSwipe,220);}else renderSwipe();};
+ document.getElementById("syes").addEventListener("click",()=>answer(true));document.getElementById("snah").addEventListener("click",()=>answer(false));
+ document.getElementById("sback").addEventListener("click",()=>renderFeed());
+ const c=document.getElementById("swcard");let x0=null,dx=0;
+ c.addEventListener("pointerdown",e=>{x0=e.clientX;dx=0;try{c.setPointerCapture(e.pointerId);}catch(z){}});
+ c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform="translateX("+dx+"px) rotate("+(dx/18)+"deg)";c.classList.toggle("lean-r",dx>40);c.classList.toggle("lean-l",dx<-40);});
+ const end=()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>90)answer(dx>0);else{c.style.transform="";c.classList.remove("lean-r","lean-l");}};
+ c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+ document.onkeydown=e=>{if(e.key==="ArrowRight")answer(true);else if(e.key==="ArrowLeft")answer(false);};}
+function renderWant(){document.onkeydown=null;SCREEN="want";window.scrollTo(0,0);const l=wantList();
+ app.innerHTML='<div class="print">'+host(l.length?"Your want-to-try list. Let’s go get one!":"Tap 🔖 Want to try on a friend’s food pic to save it here.","happy")+'<p class="qt">🔖 Want to try</p>'+
+ (l.length?'<div class="flist">'+l.map((w,i)=>'<div class="fcard wcard"><span class="fav" aria-hidden="true">🔖</span><span class="fm"><b>'+esc(w.n)+'</b><span>'+esc([w.rest?"at "+w.rest:"",w.who?"from "+w.who:""].filter(Boolean).join(" · ")||"Saved")+'</span></span><span class="wact"><button class="pill" type="button" data-wf="'+i+'">📍 Find it</button><button class="fx" type="button" data-wx="'+i+'" aria-label="Remove '+esc(w.n)+'">×</button></span></div>').join('')+'</div>':'')+
+ '<div class="row"><button class="btn ghost" id="wback" type="button">Back to the feed</button></div></div>';
+ app.querySelectorAll("[data-wf]").forEach(b=>b.addEventListener("click",()=>findNear(l[+b.dataset.wf].n)));
+ app.querySelectorAll("[data-wx]").forEach(b=>b.addEventListener("click",()=>{toggleWant(l[+b.dataset.wx]);renderWant();}));
+ document.getElementById("wback").addEventListener("click",()=>renderFeed());}
 function friends(){return ((MEM.taste&&MEM.taste.friends)||[]).slice();}
 function myPerson(){return friends().find(f=>f.partner)||null;}
 function myName(){const n=(MEM.taste.me&&MEM.taste.me.name)||((CRV.user&&CRV.user.email)||"Me").split("@")[0].replace(/[._-]+/g," ").slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1);}

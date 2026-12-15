@@ -32,10 +32,10 @@ async function play(pg, until) {
 let ok = 0; const t = async (n, fn) => { await fn(); ok++; console.log("  ✓ " + n); };
 let pg, pal;
 
-await t("tab bar: Home · Recipes · Map · Profile, hidden mid-game", async () => {
+await t("tab bar: Home · Feed · Recipes · Map · Profile, hidden mid-game", async () => {
   pg = await phone("tabs@example.com");
   assert.ok(await pg.isVisible("#tabbar"));
-  assert.deepEqual(await pg.$$eval("#tabbar [data-tab]", b => b.map(x => x.lastElementChild.textContent.trim())), ["Home", "Recipes", "Map", "Profile"]);
+  assert.deepEqual(await pg.$$eval("#tabbar [data-tab]", b => b.map(x => x.lastElementChild.textContent.trim())), ["Home", "Feed", "Recipes", "Map", "Profile"]);
   assert.equal(await pg.getAttribute("#tabhome", "aria-current"), "page");
   await pg.click("#go"); await pg.waitForSelector(".opt, #scard, #fps"); assert.ok(!(await pg.isVisible("#tabbar")), "no tabs while playing");
   await play(pg, ".wn"); assert.ok(await pg.isVisible("#tabbar"), "back on the result");
@@ -44,8 +44,8 @@ await t("rating a dish puts it on the map and clears the fog around it", async (
   await pg.click('.rate .star[data-r="5"]'); await pg.waitForTimeout(600);
   for (let i = 0; i < 6 && !(await pg.$("#tabmap:visible")); i++) { const s = await pg.$("#wskip, #skipwhy, .link"); if (s) await s.click().catch(() => {}); await pg.waitForTimeout(300); }
   await pg.click("#tabmap"); await pg.waitForSelector(".fmap .mpin.me");
-  const stats = await pg.textContent(".pstats"); assert.match(stats, /1places rated/); assert.ok(!/ 0sq mi|^0sq/.test(stats.replace(/places rated/, " ")), stats);
-  const sq = +stats.match(/(\d+)sq mi/)[1]; assert.ok(sq >= 5, "colored in about 7 sq mi: " + sq);
+  const stats = await pg.textContent(".pstats"); assert.match(stats, /1hexes painted/); assert.match(stats, /1places/);
+  assert.match(await pg.textContent(".rankcard"), /Couch Taster/); await pg.waitForFunction(() => /hexes painted/.test(document.getElementById("mboard").textContent), null, { timeout: 8000 });
   await pg.click(".fmap .mpin.me"); await pg.waitForSelector(".mpop:not([hidden])"); assert.match(await pg.textContent(".mpop"), /★/);
 });
 await t("map switches stick", async () => {
@@ -93,6 +93,36 @@ await t("a food friend sees your photo and your favorite on their map", async ()
   await pal.goto(B); await pal.waitForSelector("#locf"); await pal.click("#frpage"); await pal.waitForSelector(".fcard");
   await pal.waitForSelector(".fcard .fav img", { timeout: 8000 });
   await pal.click("#tabmap"); await pal.waitForSelector(".fmap .mpin.fr", { timeout: 8000 });
+});
+await t("feed: post a food pic (checked), friends see it, Yum it, save it to want-to-try", async () => {
+  await pal.click("#tabfeed"); await pal.waitForSelector("#fpost"); await pal.click("#fpost"); await pal.waitForSelector("#pph");
+  await pal.click("#pgo"); await pal.waitForTimeout(300); assert.ok(await pal.$("#pgo"), "needs a photo first");
+  await pal.setInputFiles("#pfile", new URL("./food.jpg", import.meta.url).pathname); await pal.waitForSelector(".pickph.has img");
+  await pal.fill("#pdish", "Nashville Hot Chicken Sandwich"); await pal.fill("#prest", "Hen House"); await pal.click('[data-ps="5"]');
+  await pal.click("#pgo"); await pal.waitForSelector(".post"); assert.match(await pal.textContent(".status"), /Posted/);
+  await pg.goto(B); await pg.waitForSelector("#locf"); await pg.click("#tabfeed"); await pg.waitForSelector(".post .pimg img", { timeout: 8000 });
+  assert.match(await pg.textContent(".post"), /Pal[\s\S]*Nashville Hot Chicken Sandwich[\s\S]*Hen House/);
+  await pg.click(".post .yum"); await pg.waitForFunction(() => /Yum · 1/.test(document.querySelector(".post .yum").textContent));
+  await pg.click(".post .want"); assert.equal(await pg.getAttribute(".post .want", "aria-pressed"), "true");
+  await pg.click("#tabfeed"); await pg.waitForSelector(".post"); assert.match(await pg.textContent(".post .yum"), /Yum · 1/, "the Yum was saved");
+});
+await t("taste swipe: Yum teaches your taste; then the deck is empty", async () => {
+  const before = await pg.evaluate(() => window.CRAVINGS_T.tags());
+  await pg.click("#fswipe"); await pg.waitForSelector("#swcard"); await pg.click("#syes"); await pg.waitForFunction(() => /swiped every pic/.test(document.getElementById("app").textContent), null, { timeout: 5000 });
+  const after = await pg.evaluate(() => window.CRAVINGS_T.tags());
+  assert.ok((after["f:chicken"] || 0) > (before["f:chicken"] || 0), "chicken went up: " + JSON.stringify(after));
+  assert.match(await pg.textContent("#app"), /swiped every pic/);
+});
+await t("want-to-try list: find it near me", async () => {
+  await pg.click("#sback"); await pg.waitForSelector("#fwant"); await pg.click("#fwant"); await pg.waitForSelector("[data-wf]");
+  assert.match(await pg.textContent(".wcard"), /Nashville Hot Chicken Sandwich/);
+  await pg.click("[data-wf]"); await pg.waitForSelector(".board, .status, #locf", { timeout: 15000 });
+});
+await t("a stranger can't see the post; you can delete your own", async () => {
+  const s1 = await phone("stranger@example.com"); await s1.click("#tabfeed"); await s1.waitForSelector("#fpost");
+  assert.ok(!(await s1.$(".post")), "not friends, no posts");
+  await pal.click("#tabfeed"); await pal.waitForSelector(".post .pdel"); await pal.click(".post .pdel"); await pal.click(".post .pdel");
+  await pal.waitForSelector(".status"); assert.match(await pal.textContent(".status"), /deleted/); assert.ok(!(await pal.$(".post")));
 });
 console.log("\n" + ok + " tab, recipe, photo and map checks passed. Page errors: " + (errs.length ? errs.join(" | ") : "none"));
 await browser.close(); server.close(); process.exit(errs.length ? 1 : 0);

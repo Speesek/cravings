@@ -4,7 +4,8 @@ import { createGroup, viewGroup, joinGroup, submitScores, saveResult, myInvites 
 import { savePub, listFriends, viewFriend, requestFriend, answerRequest, removeFriend, friendMap } from "../lib/friends.js";
 import { writeRecipe, recipesLeft } from "../lib/recipes.js";
 import { saveAvatar, getAvatar } from "../lib/avatars.js";
-// (food friends and recipe search share this endpoint: the free Vercel plan allows 12 server functions)
+import { createPost, feed, postImage, yum, deletePost } from "../lib/posts.js";
+// (food friends, recipes, photos and the feed share this endpoint: the free Vercel plan allows 12 server functions)
 export default handler(async (req, res) => {
   const u = await requireUser(req);
   if (req.method === "GET") {
@@ -14,6 +15,8 @@ export default handler(async (req, res) => {
     if (q.recipes) return send(res, 200, { left: await recipesLeft(u) });
     if (q.av) return send(res, 200, await getAvatar(u, q.av));
     if (q.fmap) return send(res, 200, await friendMap(u));
+    if (q.feed) return send(res, 200, await feed(u));
+    if (q.pimg) return send(res, 200, await postImage(u, q.o, q.pimg));
     if (q.friend) return send(res, 200, await viewFriend(u, String(q.friend)));
     return send(res, 200, await viewGroup(u, String(q.id || ""), String(q.t || ""), !!q.scores));
   }
@@ -26,6 +29,9 @@ export default handler(async (req, res) => {
   if (a === "fpub") return send(res, 200, await savePub(u, b.pub));
   if (a === "recipe") return send(res, 200, await writeRecipe(u, b));
   if (a === "avatar") return send(res, 200, await saveAvatar(u, b.img == null ? null : b.img));
+  if (a === "post") return send(res, 200, await createPost(u, b));
+  if (a === "yum") return send(res, 200, await yum(u, b.o, b.pid, !!b.on));
+  if (a === "unpost") return send(res, 200, await deletePost(u, b.pid));
   if (a === "freq") return send(res, 200, await requestFriend(u, b.email, b.name, b.me));
   if (a === "fyes" || a === "fno") return send(res, 200, await answerRequest(u, String(b.uid || ""), a === "fyes", b.me));
   if (a === "fdel") return send(res, 200, await removeFriend(u, String(b.uid || "")));

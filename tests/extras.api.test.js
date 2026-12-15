@@ -1,7 +1,7 @@
 // Recipe search, profile photos and the food map, server side: node tests/extras.api.test.js
 import assert from "node:assert/strict";
 process.env.MOCK = "1"; process.env.DB_FILE = ":memory:";
-const R = await import("../lib/recipes.js"), A = await import("../lib/avatars.js"), F = await import("../lib/friends.js"), C = await import("../lib/core.js");
+const P = await import("../lib/posts.js"), R = await import("../lib/recipes.js"), A = await import("../lib/avatars.js"), F = await import("../lib/friends.js"), C = await import("../lib/core.js");
 const U = (n, e) => ({ id: "00000000-0000-4000-8000-00000000010" + n, email: e });
 const me = U(1, "cook@example.com"), pal = U(2, "pal@example.com"), stranger = U(3, "nope@example.com");
 let ok = 0; const t = async (n, fn) => { await fn(); ok++; console.log("  ✓ " + n); };
@@ -57,5 +57,20 @@ await t("map: loaded squares show up after an area is scanned", async () => {
   const c = await C.coverage(38.55, -75.25, 38.7, -75.05); assert.ok(c.cells.length > 0, "some squares");
   assert.equal(c.cells[0].length, 4);
   assert.equal((await C.coverage(20, -120, 50, -70)).tooBig, true, "too far zoomed out");
+});
+await t("feed: friends-only posts and photos, Yum, delete, 10 a day", async () => {
+  assert.equal(await code(P.createPost(me, { img: jpeg })), 400, "needs a dish name");
+  const { pid } = await P.createPost(me, { img: jpeg, dish: "Birria Tacos", rest: "El Toro", r: 5, cap: "<b>so good</b>", ll: [35.3, -78.6], f: "mexican", tags: ["spicy", "bad tag!"] });
+  const f = await P.feed(pal); assert.equal(f.posts.length, 1); assert.equal(f.posts[0].who, "Cook"); assert.ok(!/[<>]/.test(f.posts[0].cap), "no HTML in captions"); assert.deepEqual(f.posts[0].tags, ["spicy"]);
+  assert.equal((await P.postImage(pal, me.id, pid)).img, jpeg, "friend sees the photo");
+  assert.equal(await code(P.postImage(stranger, me.id, pid)), 403, "a stranger can't");
+  assert.equal((await P.feed(stranger)).posts.length, 0);
+  assert.equal((await P.yum(pal, me.id, pid, true)).yums, 1); assert.equal((await P.yum(pal, me.id, pid, true)).yums, 1, "one Yum per person");
+  assert.equal(await code(P.yum(stranger, me.id, pid, true)), 403);
+  process.env.MOCK_REJECT_PHOTOS = "1"; assert.equal(await code(P.createPost(me, { img: jpeg, dish: "Card" })), 400); process.env.MOCK_REJECT_PHOTOS = "";
+  await P.deletePost(me, pid); assert.equal((await P.feed(pal)).posts.length, 0); assert.equal(await code(P.postImage(pal, me.id, pid)), 404);
+  const u = U(8, "poster@example.com"); for (let i = 0; i < 10; i++) await P.createPost(u, { img: jpeg, dish: "Dish " + i });
+  assert.equal(await code(P.createPost(u, { img: jpeg, dish: "One more" })), 429);
+  const mine = await P.feed(u); assert.equal(mine.posts.length, 10); assert.equal(mine.posts[0].dish, "Dish 9", "newest first");
 });
 console.log("\n" + ok + " recipe, photo and map server checks passed.");

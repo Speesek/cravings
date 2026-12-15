@@ -77,6 +77,7 @@ export const claude = {
   async read(system, content) {
     await slow();
     calls.claude++;
+    if (String(system).startsWith("You check food photos")) return process.env.MOCK_REJECT_PHOTOS === "1" ? '{"ok":false,"why":"it shows a card number"}' : '{"ok":true}';
     if (String(system).startsWith("You check profile pictures")) return process.env.MOCK_REJECT_PHOTOS === "1" ? '{"ok":false,"why":"it looks like a photo of an ID card"}' : '{"ok":true}';
     if (String(system).startsWith("You write home recipes")) {
       // Pretend recipe writer: echoes the request, and swaps peanuts out when they're an allergy
